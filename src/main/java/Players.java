@@ -42,6 +42,9 @@ public class Players {
         this.allPlayersCryptogramsCompleted = allPlayersCryptogramsCompleted;
     }
 
+    public void addPlayer(Player p){
+        allPlayers.add(p);
+    }
 
 
 }
