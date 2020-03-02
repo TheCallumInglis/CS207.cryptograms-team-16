@@ -1,59 +1,46 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class NumberCryptogram implements Cryptogram {
 
-    private final ArrayList<Character> phrase;
-    private final ArrayList<Character> cryptogramAlphabet;
+// Each letter is assigned a number
+public class NumberCryptogram extends Cryptogram {
+
+    /**
+     * Generate a new cryptogram randomly from the bank of available cryptograms
+     */
+    public NumberCryptogram() {
+        new NumberCryptogram("number-cryptograms.txt");
+    }
+
 
     /**
      * Open an existing cryptogram from a file
      * @param file File from which to open cryptogram
      */
     public NumberCryptogram(String file) {
-        ArrayList<ArrayList<Character>> cryptogram = loadCryptogramFile(file);
+        // Choose a phrase from the file, this is deciphered
+        ArrayList<Character> deciphered = loadCryptogramFile(file);
 
-        this.phrase = cryptogram.get(0); // Decrypted Alphabet
-        this.cryptogramAlphabet = cryptogram.get(1); // Encrypted Alphabet
+        // Generate encrypted cryptogram - Use a HashMap to map an encrypted number to it's real value
+        cryptogramAlphabet = encipherCryptogram(deciphered);
     }
 
     /**
-     * Generate a new cryptogram
+     * Select a unique character from our alphabet
+     * @param cryptogram Current mapping from enciphered to deciphered characters
+     * @return A unique character not already in the cryptogram mapping
      */
-    public NumberCryptogram() {
-        ArrayList<ArrayList<Character>> cryptogram = loadCryptogramFile("number-cryptogram");
+    protected Character encipherCharacter(HashMap<Character, Character> cryptogram) {
+        int MIN = 10;
+        int MAX = 99;
 
-        this.phrase = cryptogram.get(0); // Decrypted Alphabet
-        this.cryptogramAlphabet = cryptogram.get(1); // Encrypted Alphabet
-    }
+        char enciphered = (char) getRandomNumber(MIN, MAX);
 
-    /**
-     * @return Frequencies of each letter
-     */
-    public HashMap<Character, Integer> getFrequencies() {
-        // @TODO Implement
-        return null;
-    }
-
-    public ArrayList<ArrayList<Character>> loadCryptogramFile(String filename) {
-        // @TODO Implement
-        return null;
-    }
-
-    /**
-     * Return the unencrypted value of this integer
-     * @param cryptoNumber The encrypted integer
-     * @return Decrypted character
-     */
-    public char getPlainLetter(int cryptoNumber) throws IntegerNotFoundException {
-
-        int index = cryptogramAlphabet.indexOf(cryptoNumber);
-
-        if (index == -1) {
-            throw new IntegerNotFoundException(cryptoNumber);
-
-        } else {
-            return phrase.get(index);
+        // Check this character does not already have a mapping
+        while (cryptogram.containsKey(enciphered)) {
+            enciphered = (char) getRandomNumber(MIN, MAX);
         }
+
+        return enciphered;
     }
 }
