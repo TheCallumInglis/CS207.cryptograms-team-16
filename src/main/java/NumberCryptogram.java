@@ -1,30 +1,26 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class NumberCryptogram implements Cryptogram {
+public class NumberCryptogram extends Cryptogram {
 
-    private final ArrayList<Character> phrase;
-    private final ArrayList<Character> cryptogramAlphabet;
+    private final ArrayList<Character> cryptogramAlphabet = null;
 
     /**
      * Open an existing cryptogram from a file
      * @param file File from which to open cryptogram
      */
     public NumberCryptogram(String file) {
-        ArrayList<ArrayList<Character>> cryptogram = loadCryptogramFile(file);
+        ArrayList<Character> cryptogram = loadCryptogramFile(file);
 
-        this.phrase = cryptogram.get(0); // Decrypted Alphabet
-        this.cryptogramAlphabet = cryptogram.get(1); // Encrypted Alphabet
     }
 
     /**
      * Generate a new cryptogram
      */
     public NumberCryptogram() {
-        ArrayList<ArrayList<Character>> cryptogram = loadCryptogramFile("number-cryptogram");
+        ArrayList<Character> cryptogram = loadCryptogramFile("number-cryptogram");
 
-        this.phrase = cryptogram.get(0); // Decrypted Alphabet
-        this.cryptogramAlphabet = cryptogram.get(1); // Encrypted Alphabet
+
     }
 
     /**
@@ -35,7 +31,7 @@ public class NumberCryptogram implements Cryptogram {
         return null;
     }
 
-    public ArrayList<ArrayList<Character>> loadCryptogramFile(String filename) {
+    public ArrayList<Character> loadCryptogramFile(String filename) {
         // @TODO Implement
         return null;
     }
@@ -45,15 +41,18 @@ public class NumberCryptogram implements Cryptogram {
      * @param cryptoNumber The encrypted integer
      * @return Decrypted character
      */
-    public char getPlainLetter(int cryptoNumber) throws IntegerNotFoundException {
+    public char getPlainLetter(char cryptoNumber) throws CharacterNotFoundException {
 
-        int index = cryptogramAlphabet.indexOf(cryptoNumber);
-
-        if (index == -1) {
-            throw new IntegerNotFoundException(cryptoNumber);
-
-        } else {
-            return phrase.get(index);
-        }
+        return ' ';
+//        int index = cryptogramAlphabet.indexOf(cryptoNumber);
+//
+//        if (index == -1) {
+//            throw new IntegerNotFoundException(cryptoNumber);
+//
+//        } else {
+//            return phrase.get(index);
+//        }
     }
+
+
 }
