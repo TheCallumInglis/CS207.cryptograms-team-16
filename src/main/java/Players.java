@@ -1,4 +1,4 @@
-import java.io.File;
+import java.io.*;
 import java.util.ArrayList;
 
 public class Players {
@@ -42,20 +42,26 @@ public class Players {
         this.allPlayersCryptogramsCompleted = allPlayersCryptogramsCompleted;
     }
 
-    public void addPlayer(Player p){
+    public void addPlayer(Player p) {
         allPlayers.add(p);
     }
 
-    public void savePlayers(ArrayList<Player> allPlayers, File playersFile){
+    public void savePlayers(ArrayList<Player> allPlayers) throws IOException {
+        File fout = new File("../resources/players.txt");
+        FileOutputStream fos = new FileOutputStream(fout);
 
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(fos));
+
+        for (Player p : allPlayers) {
+            bw.write(p.getUsername()+","+ p.getAccuracy()+","+p.getCryptogramsCompleted()+","+p.getCryptogramsPlayed()+","+p.getTotalGuesses());
+            bw.newLine();
+        }
+
+        bw.close();
     }
 
-    public void findPlayer(Player p){
+    public boolean findPlayer(Player p) {
 
-        for(Player c : allPlayers){
-            if(c.equals(p)){
-                System.out.println("Player Found!!");
-            }
-        }
+        return ( allPlayers.contains(p) );
     }
 }
