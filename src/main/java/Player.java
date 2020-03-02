@@ -1,7 +1,5 @@
 public class Player {
 
-
-
     private String username;
     private int accuracy;
     private int totalGuesses;
@@ -58,12 +56,12 @@ public class Player {
 
     }
 
-   public void incrementCryptogramsCompleted(int cryptogramsCompleted){
-          cryptogramsCompleted = cryptogramsCompleted + 1;
+    public void incrementCryptogramsCompleted(int cryptogramsCompleted){
+        cryptogramsCompleted = cryptogramsCompleted + 1;
     }
 
     public void incrementCryptogramsPlayed(int cryptogramsPlayed){
-            cryptogramsPlayed = cryptogramsPlayed + 1;
+        cryptogramsPlayed = cryptogramsPlayed + 1;
     }
 
 }
