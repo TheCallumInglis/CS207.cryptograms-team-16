@@ -8,7 +8,7 @@ public class Players {
     private ArrayList<Integer> allPlayersCryptogramsPlayed;
     private ArrayList<Integer> allPlayersCryptogramsCompleted;
 
-    File playerFile;
+    File playersFile;
 
     public ArrayList<Player> getAllPlayers() {
         return allPlayers;
@@ -46,5 +46,16 @@ public class Players {
         allPlayers.add(p);
     }
 
+    public void savePlayers(ArrayList<Player> allPlayers, File playersFile){
 
+    }
+
+    public void findPlayer(Player p){
+
+        for(Player c : allPlayers){
+            if(c.equals(p)){
+                System.out.println("Player Found!!");
+            }
+        }
+    }
 }
