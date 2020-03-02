@@ -6,7 +6,7 @@ public class Player {
     private int accuracy;
     private int totalGuesses;
     private int cryptogramsPlayed;
-    private int getCryptogramsCompleted;
+    private int cryptogramsCompleted;
 
     public Player(){
 
@@ -44,24 +44,26 @@ public class Player {
         this.cryptogramsPlayed = cryptogramsPlayed;
     }
 
-    public int getGetCryptogramsCompleted() {
-        return getCryptogramsCompleted;
+    public int getCryptogramsCompleted() {
+        return cryptogramsCompleted;
     }
 
-    public void setGetCryptogramsCompleted(int getCryptogramsCompleted) {
-        this.getCryptogramsCompleted = getCryptogramsCompleted;
+    public void setCryptogramsCompleted(int cryptogramsCompleted) {
+        this.cryptogramsCompleted = cryptogramsCompleted;
     }
 
-    public void updateAccuracy(){
+    public void updateAccuracy(int cryptogramsPlayed, int cryptogramsCompleted){
+
+        accuracy = cryptogramsCompleted * 100/ cryptogramsPlayed;
 
     }
 
-   public void incrementCryptogramsCompleted(){
-
+   public void incrementCryptogramsCompleted(int cryptogramsCompleted){
+          cryptogramsCompleted = cryptogramsCompleted + 1;
     }
 
-    public void incrementCryptogramsPlayed(){
-
+    public void incrementCryptogramsPlayed(int cryptogramsPlayed){
+            cryptogramsPlayed = cryptogramsPlayed + 1;
     }
 
 }
