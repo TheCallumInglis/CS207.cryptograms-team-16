@@ -26,10 +26,18 @@ public class LetterCryptogram extends Cryptogram {
         cryptogramAlphabet = encipherCryptogram(deciphered);
     }
 
+
+    /**
+     * @return Encrypted phrase
+     */
     public ArrayList<Character> getPhrase() {
         return phrase;
     }
 
+
+    /**
+     * @return Mapping from enciphered to deciphered characters
+     */
     public HashMap<Character, Character> getCryptogramAlphabet() {
         return cryptogramAlphabet;
     }
@@ -78,7 +86,7 @@ public class LetterCryptogram extends Cryptogram {
     }
 
     /**
-     * Select a unique character from our alphabet
+     * Select a unique character to use as and encrypted value
      * @param cryptogram Current mapping from enciphered to deciphered characters
      * @return A unique character not already in the cryptogram mapping
      */
