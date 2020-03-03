@@ -1,6 +1,5 @@
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.GenericArrayType;
 import java.text.CharacterIterator;
 import java.text.StringCharacterIterator;
 import java.util.ArrayList;
@@ -10,28 +9,12 @@ import java.util.Scanner;
 
 abstract class Cryptogram {
 
-    private static final String filepath = "src/main/resources/";
-
-    // Available alphabet
-    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrztuvwxyz";
-
-    /**
-     * Generate a random number between two given values
-     * @param min Minimum value
-     * @param max Maximum value
-     * @return A random number between min & max
-     */
-    int getRandomNumber(int min, int max) {
-        Random r = new Random();
-        return r.nextInt((max - min) + 1) + min;
-    }
-
+    private static final String filepath = "src/main/resources/"; // Path to cryptogram files
+    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrztuvwxyz"; // Available alphabet
 
     abstract public ArrayList<?> getPhrase();
     abstract public HashMap<?, Character> getCryptogramAlphabet();
-
-//    abstract protected Character encipherCharacter(HashMap<?, Character> cryptogram);
-
+    abstract public HashMap<?, Integer> getFrequencies();
 
     /**
      * Load all cryptograms from the file and choose a random cryptogram to play
@@ -88,9 +71,6 @@ abstract class Cryptogram {
     }
 
 
-    abstract public HashMap<?, Integer> getFrequencies();
-
-
     /**
      * Return the unencrypted value of this character
      * @param cryptoLetter The encrypted character
@@ -103,5 +83,16 @@ abstract class Cryptogram {
         }
 
         return getCryptogramAlphabet().get(cryptoLetter);
+    }
+
+    /**
+     * Generate a random number between two given values
+     * @param min Minimum value
+     * @param max Maximum value
+     * @return A random number between min & max
+     */
+    int getRandomNumber(int min, int max) {
+        Random r = new Random();
+        return r.nextInt((max - min) + 1) + min;
     }
 }

@@ -1,8 +1,6 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 
-
-// Each letter is assigned a number
 public class NumberCryptogram extends Cryptogram {
 
     private static ArrayList<Integer> phrase; // Deciphered phrase
@@ -29,10 +27,18 @@ public class NumberCryptogram extends Cryptogram {
         cryptogramAlphabet = encipherCryptogram(deciphered);
     }
 
+
+    /**
+     * @return Encrypted phrase
+     */
     public ArrayList<Integer> getPhrase() {
         return phrase;
     }
 
+
+    /**
+     * @return Mapping from enciphered integer to deciphered character
+     */
     public HashMap<Integer, Character> getCryptogramAlphabet() {
         return cryptogramAlphabet;
     }
@@ -60,7 +66,6 @@ public class NumberCryptogram extends Cryptogram {
                 continue;
             }
 
-
             // Generate a random character to map this to
             Integer enciphered = encipherCharacter(cryptogram);
 
@@ -73,10 +78,11 @@ public class NumberCryptogram extends Cryptogram {
         return cryptogram;
     }
 
+
     /**
-     * Select a unique character from our alphabet
+     * Select a unique integer to use as encrypted value
      * @param cryptogram Current mapping from enciphered to deciphered characters
-     * @return A unique character not already in the cryptogram mapping
+     * @return A unique integer not already in the cryptogram mapping
      */
     private Integer encipherCharacter(HashMap<Integer, Character> cryptogram) {
         int MIN = 10;
