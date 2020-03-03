@@ -16,19 +16,22 @@ public class driver {
 
         System.out.print("Enciphered Puzzle: ");
 
-        for (Character c : cryptogram.getPhrase()) {
+        for (Object c : cryptogram.getPhrase()) {
             System.out.print(c);
+            if (cryptogram.getClass() == NumberCryptogram.class) {
+                System.out.print(",");
+            }
         }
 
         System.out.print("\nFrequencies      : ");
 
-        for (Character c : cryptogram.getPhrase()) {
+        for (Object c : cryptogram.getPhrase()) {
             System.out.print(c + "=" + cryptogram.getFrequencies().get(c) + ", ");
         }
 
         System.out.print("\nMAPPINGS         : ");
 
-        for (Character c : cryptogram.getPhrase()) {
+        for (Object c : cryptogram.getPhrase()) {
             try {
                 System.out.print(cryptogram.getPlainLetter(c));
 
