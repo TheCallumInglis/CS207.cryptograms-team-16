@@ -2,8 +2,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public interface Cryptogram {
-//    ArrayList<Character> phrase = null;
-//    ArrayList<Character> cryptogramAlphabet = new ArrayList<>();
 
     String filepath = "src/main/resources/";
 
