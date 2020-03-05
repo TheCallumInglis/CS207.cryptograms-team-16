@@ -18,7 +18,7 @@ public class LetterCryptogram extends Cryptogram {
      * Open an existing cryptogram from a file
      * @param file File from which to open cryptogram
      */
-    private LetterCryptogram(String file) {
+    LetterCryptogram(String file) {
         // Choose a phrase from the file, this is deciphered
         ArrayList<Character> deciphered = loadCryptogramFile(file);
 
