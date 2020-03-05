@@ -1,9 +1,9 @@
 public class CharacterNotFoundException extends Exception {
 
-    char c;
+    private String c;
 
-    public CharacterNotFoundException(Character c) {
-        this.c = c;
+    CharacterNotFoundException(Object c) {
+        this.c = c.toString();
     }
 
     public String toString() {
