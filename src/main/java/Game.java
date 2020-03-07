@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -6,20 +7,24 @@ import java.util.Scanner;
 public class Game {
 
     private Cryptogram cryptogram;
+    private String filepath;
+
     private boolean playing = true;
 
-    Player currentPlayer;
-
-    private ArrayList<?> cypheredAlphabet; // @TODO Huh?
-    private HashMap<Character, Character> playerGameMapping; // Cipher, Guess
+    private HashMap<Character, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
     private int correctGuesses;
     private int incorrectGuesses;
 
-    Game(String cryptType){
+    /**
+     * Create a new game with the specified type
+     * @param cryptogramType Type of cryptogram to be played, letter or cryptogram
+     * @param filepath Path to our cryptogram puzzles
+     */
+    Game(String cryptogramType, String filepath){
         try {
-            this.cryptogram = generateCryptogram(cryptType);  // Make our cryptogram
-            this.cypheredAlphabet = cryptogram.getPhrase();
-            this.playerGameMapping = new HashMap<>(); // Initialise user gusses
+            this.filepath = filepath;
+            this.cryptogram = generateCryptogram(cryptogramType);  // Make our cryptogram
+
             Running();
 
         } catch (IllegalAccessException e) {
@@ -28,72 +33,94 @@ public class Game {
 
     }
 
+    /**
+     * Main game loop. We will keep going until the player wins the game
+     */
     private void Running() {
         while (playing) {
-            // Display current game state
-            for (Object character : cypheredAlphabet) {
-                System.out.print(character);
-            }
+            // Display enciphered phrase
+            System.out.println(cryptogram.displayEncryptedPhrase());
 
-            System.out.print("\n");
-
-            for (Object character : cypheredAlphabet) {
-                if (character.toString().equals(" ")) {
-                    System.out.print(" ");
-                } else {
-                    if (playerGameMapping.containsKey(character)) {
-                        System.out.print(playerGameMapping.get(character));
-                    } else {
-                        System.out.print("-");
-
-                    }
-                }
-            }
-
-            System.out.print("\n");
-
-            // Get a user input
-            enterLetter();
+            displayGuesses();
 
             checkWon();
+
+            if (playing) {
+                enterLetter(); // Get a user input
+            }
         }
 
-        System.out.println("Congrats! You've won\n" +correctGuesses+ " Correct guesses\n"+incorrectGuesses+" Incorrect Guesses");
+        System.out.println("\nCongrats! You've won\n" +correctGuesses+ " Correct guesses\n"+incorrectGuesses+" Incorrect Guesses");
         System.exit(0);
     }
 
+    private void displayGuesses() {
+        // Display current guesses
+        for (Object character : cryptogram.getPhrase()) {
+            if (character.toString().equals(" ")) {
+                System.out.print(" ");
+            } else {
+                if (playerGameMapping.containsKey(character.toString().toCharArray()[0])) {
+                    System.out.print(playerGameMapping.get(character.toString().toCharArray()[0]));
+                } else {
+                    System.out.print("-");
+                }
+
+                if (cryptogram.getClass() == NumberCryptogram.class) {
+                    System.out.print(" ");
+                }
+            }
+        }
+    }
+
     private void checkWon() {
+        System.out.println();
         // Check user has entered all letters
         if (playerGameMapping.size() != cryptogram.getCryptogramAlphabet().size()) {
             return;
         }
 
         // Check if the user has won the game
-        for(Object c:cypheredAlphabet){
+        for(Object c:cryptogram.getPhrase()){
             try {
-                if (playerGameMapping.containsKey(c)) {
-                    if (playerGameMapping.get(c) != cryptogram.getPlainLetter(c)) {
+                if (playerGameMapping.containsKey(c.toString().toCharArray()[0])) {
+                    if (playerGameMapping.get(c.toString().toCharArray()[0]) != cryptogram.getPlainLetter(c)) {
                         return; // At least one letter not correct
                     }
                 }
-
-                playing = false;
 
             } catch (CharacterNotFoundException e) {
                 e.printStackTrace(); // @TODO
             }
         }
+
+        playing = false;
     }
 
     /**
     * Read an input from the user and add it to the list of characters the user has stored
     */
     private void enterLetter(){
+        System.out.print("\n");
+
         Scanner in = new Scanner(System.in);
 
         // Character the user wants to try and decipher
         System.out.print("Enter a character to decipher: ");
-        Character input = in.nextLine().toCharArray()[0];
+        char input = in.nextLine().toCharArray()[0];
+
+        boolean exists = false;
+        for (Object o:cryptogram.getPhrase()) {
+            if (o.toString().charAt(0) == input) {
+                exists = true;
+            }
+        }
+
+        if (!exists) {
+            System.out.println("Error, this character does not exist in our cryptogram.\n\n");
+            return;
+        }
+
 
         // Character the user thinks this represents
         System.out.print("Enter the value you think this represents: ");
@@ -115,7 +142,9 @@ public class Game {
         System.out.print("\n\n");
     }
 
+
     private void checkLetter(Character input, Character guess) {
+
         try {
             if (cryptogram.getPlainLetter(input) == guess) {
                 correctGuesses ++;
@@ -124,8 +153,6 @@ public class Game {
             }
         } catch (CharacterNotFoundException e) {
             incorrectGuesses ++;
-            // @TODO This should never happen. We're trying to check if a character in our
-            //  cryptogram exists but it can't be found
         }
     }
 
@@ -136,37 +163,31 @@ public class Game {
      * @return if this guess has already been made
      */
     private boolean hasGuessBeenUsed(Character guess){
-        return (playerGameMapping.containsValue(guess));
+        return (playerGameMapping.containsValue(guess.toString().charAt(0)));
     }
+
 
     public String getHint(){
         return "";
     }
 
+    public void loadPlayer(){}
 
-    public void loadPlayer(){
-
-    }
-
-
-    public void playGame(Game g){
-
-
-    }
+    public void playGame(Game g){}
 
 
     /**
      * Create a new cryptogram of the correct type
-     * @param cryptType Letter or number cyptogram
+     * @param cryptType Letter or number cryptogram
      * @return A new cryptogram
      * @throws IllegalAccessException Invalid type supplied
      */
     private Cryptogram generateCryptogram(String cryptType) throws IllegalAccessException{
         if(cryptType.equals("letter")){
-            return new LetterCryptogram("test.txt");
+            return new LetterCryptogram(filepath);
 
         } else if(cryptType.equals("number")){
-            return new NumberCryptogram();
+            return new NumberCryptogram(filepath);
 
         } else{
             throw new IllegalAccessException("Please enter a valid type: 'letter' or 'number'");
@@ -174,8 +195,12 @@ public class Game {
     }
 
 
-
-
+    /**
+     * Check if the user is trying to undo a letter
+     * @param input The character they are currently guessing
+     * @param guess The guess made for this character
+     * @return If this is an undo move
+     */
     private boolean isUndoLetter(Character input, Character guess){
         if(playerGameMapping.containsKey(input) && playerGameMapping.get(input) == guess){
             playerGameMapping.remove(input);
@@ -185,25 +210,13 @@ public class Game {
     }
 
 
-    public void viewFrequencies(){
+    public void viewFrequencies(){}
 
-    }
+    public void saveGame(){}
 
+    public Game loadGame(){ return null; }
 
-    public void saveGame(){
-        // write to file
-    }
-
-
-    public Game loadGame(){
-        // load from file
-        return new Game("letter");
-    }
-
-
-    public void showSolution(){
-
-    }
+    public void showSolution(){}
 
 }
 

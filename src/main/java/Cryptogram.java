@@ -95,4 +95,21 @@ abstract class Cryptogram {
         Random r = new Random();
         return r.nextInt((max - min) + 1) + min;
     }
+
+    /**
+     * @return Enciphered phrase as a string
+     */
+    String displayEncryptedPhrase() {
+        StringBuilder response = new StringBuilder();
+
+        for (Object character : getPhrase()) {
+            response.append(character);
+
+            if (getClass() == NumberCryptogram.class) {
+                response.append(" ");
+            }
+        }
+
+        return response.toString();
+    }
 }
