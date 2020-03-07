@@ -19,7 +19,7 @@ public class NumberCryptogram extends Cryptogram {
      * Open an existing cryptogram from a file
      * @param file File from which to open cryptogram
      */
-    private NumberCryptogram(String file) {
+    NumberCryptogram(String file) {
         // Choose a phrase from the file, this is deciphered
         ArrayList<Character> deciphered = loadCryptogramFile(file);
 
@@ -85,8 +85,8 @@ public class NumberCryptogram extends Cryptogram {
      * @return A unique integer not already in the cryptogram mapping
      */
     private Integer encipherCharacter(HashMap<Integer, Character> cryptogram) {
-        int MIN = 10;
-        int MAX = 99;
+        int MIN = 0;
+        int MAX = 9;
 
         int enciphered = getRandomNumber(MIN, MAX);
 
@@ -115,5 +115,4 @@ public class NumberCryptogram extends Cryptogram {
 
         return frequencies;
     }
-
 }

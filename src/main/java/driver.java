@@ -1,44 +1,25 @@
-public class driver {
-    // @TODO Testing only
-    public static void main(String[] args) {
+import java.util.Scanner;
 
-        System.out.println("\n==============================\nLETTERS\n==============================");
-        Cryptogram letterCryptogram = new LetterCryptogram();
+public class Driver {
 
-        display(letterCryptogram);
+    public static void main(String[] args){
+        Scanner in = new Scanner(System.in);
+        System.out.print("Would you like to play a letter [1] or number [2] cryptogram? ");
+        char cryptogramType = in.nextLine().toCharArray()[0];
 
-        System.out.println("\n\n==============================\nNUMBERS\n==============================");
-        Cryptogram numberCryptogram = new NumberCryptogram();
-
-        display(numberCryptogram);
-    }
-
-    private static void display(Cryptogram cryptogram) {
-
-        System.out.print("Enciphered Puzzle: ");
-
-        for (Object c : cryptogram.getPhrase()) {
-            System.out.print(c);
-            if (cryptogram.getClass() == NumberCryptogram.class) {
-                System.out.print(",");
-            }
+        while (cryptogramType != '1' && cryptogramType != '2') {
+            System.out.println("Please choose either a letter [1] or number [2] cryptogram: ");
+            cryptogramType = in.nextLine().toCharArray()[0];
         }
 
-        System.out.print("\nFrequencies      : ");
+        String filepath = "test.txt";
 
-        for (Object c : cryptogram.getPhrase()) {
-            System.out.print(c + "=" + cryptogram.getFrequencies().get(c) + ", ");
-        }
+        if (cryptogramType == '1') {
+            new Game("letter", filepath);
 
-        System.out.print("\nMAPPINGS         : ");
-
-        for (Object c : cryptogram.getPhrase()) {
-            try {
-                System.out.print(cryptogram.getPlainLetter(c));
-
-            } catch (CharacterNotFoundException e) {
-                System.out.print("*");
-            }
+        } else if (cryptogramType == '2') {
+            new Game("number", filepath);
         }
     }
+
 }
