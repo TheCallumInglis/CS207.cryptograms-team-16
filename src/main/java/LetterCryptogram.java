@@ -3,9 +3,6 @@ import java.util.HashMap;
 
 public class LetterCryptogram extends Cryptogram {
 
-
-    private static HashMap<String, Character> cryptogramAlphabet; // Mapping from phrase to enciphered
-
     /* Generate a new cryptogram randomly from the bank of available cryptograms */
     LetterCryptogram() {
         new LetterCryptogram("cryptograms.txt");
@@ -22,22 +19,6 @@ public class LetterCryptogram extends Cryptogram {
 
         // Generate encrypted cryptogram - Use a HashMap to map an encrypted letter to it's real value
         cryptogramAlphabet = encipherCryptogram(deciphered);
-    }
-
-
-    /**
-     * @return Encrypted phrase
-     */
-    public ArrayList<String> getPhrase() {
-        return phrase;
-    }
-
-
-    /**
-     * @return Mapping from enciphered to deciphered characters
-     */
-    public HashMap<String, Character> getCryptogramAlphabet() {
-        return cryptogramAlphabet;
     }
 
 
@@ -60,23 +41,6 @@ public class LetterCryptogram extends Cryptogram {
         return enciphered;
     }
 
-
-    /**
-     * @return Number of times each character is used in cryptogram
-     */
-    public HashMap<String, Integer> getFrequencies() {
-        HashMap<String, Integer> frequencies = new HashMap<>();
-
-        for (String c:getPhrase()) {
-            if (frequencies.containsKey(c)) {
-                frequencies.put(c, frequencies.get(c) + 1);
-            } else {
-                frequencies.put(c, 1);
-            }
-        }
-
-        return frequencies;
-    }
 
     public ArrayList<String> getAlphabet() {
         char[] temp = ALPHABET.toCharArray();

@@ -3,8 +3,6 @@ import java.util.HashMap;
 
 public class NumberCryptogram extends Cryptogram {
 
-    private static HashMap<String, Character> cryptogramAlphabet; // Mapping from phrase to enciphered
-
     private static final int MIN_NUMBER = 10;
     private static final int MAX_NUMBER = 99;
 
@@ -31,22 +29,6 @@ public class NumberCryptogram extends Cryptogram {
 
 
     /**
-     * @return Encrypted phrase
-     */
-    public ArrayList<String> getPhrase() {
-        return phrase;
-    }
-
-
-    /**
-     * @return Mapping from enciphered integer to deciphered character
-     */
-    public HashMap<String, Character> getCryptogramAlphabet() {
-        return cryptogramAlphabet;
-    }
-
-
-    /**
      * Select a unique integer to use as encrypted value
      * @param cryptogram Current mapping from enciphered to deciphered characters
      * @return A unique integer not already in the cryptogram mapping
@@ -61,24 +43,6 @@ public class NumberCryptogram extends Cryptogram {
         }
 
         return String.valueOf(enciphered);
-    }
-
-
-    /**
-     * @return Number of times each integer is used in cryptogram
-     */
-    public HashMap<String, Integer> getFrequencies() {
-        HashMap<String, Integer> frequencies = new HashMap<>();
-
-        for (String c:getPhrase()) {
-            if (frequencies.containsKey(c)) {
-                frequencies.put(String.valueOf(c), frequencies.get(c) + 1);
-            } else {
-                frequencies.put(String.valueOf(c), 1);
-            }
-        }
-
-        return frequencies;
     }
 
 

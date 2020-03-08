@@ -9,15 +9,13 @@ import java.util.Scanner;
 
 abstract class Cryptogram {
 
-    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrztuvwxyz"; // Available alphabet - Characters that we can encrypt?
+    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrztuvwxyz"; // Available alphabet - Characters that we can encrypt
     static ArrayList<String> phrase; // Deciphered phrase
 
     private static final String filepath = "src/main/resources/"; // Path to cryptogram file
     protected int numberEncipheredChars; // Number of distinct characters enciphered in this cryptogram
+    protected HashMap<String, Character> cryptogramAlphabet; // Mapping from phrase to enciphered
 
-    abstract public ArrayList<String> getPhrase();
-    abstract public HashMap<String, Character> getCryptogramAlphabet();
-    abstract public HashMap<String, Integer> getFrequencies();
     abstract public ArrayList<String> getAlphabet();
     protected abstract String encipherCharacter(HashMap<String, Character> cryptogram);
 
@@ -57,7 +55,7 @@ abstract class Cryptogram {
      * @param filename File where cryptogram(s) are stored
      * @return ArrayList of cryptograms from this file
      */
-    private ArrayList<String> loadCryptograms(String filename) {
+    protected ArrayList<String> loadCryptograms(String filename) {
         ArrayList<String> cryptograms = new ArrayList<>();
 
         File file = new File(filepath + filename);
@@ -168,5 +166,37 @@ abstract class Cryptogram {
         }
 
         return cryptogram;
+    }
+
+    /**
+     * @return Encrypted phrase
+     */
+    public ArrayList<String> getPhrase() {
+        return phrase;
+    }
+
+
+    /**
+     * @return Number of times each character is used in cryptogram
+     */
+    public HashMap<String, Integer> getFrequencies() {
+        HashMap<String, Integer> frequencies = new HashMap<>();
+
+        for (String c:getPhrase()) {
+            if (frequencies.containsKey(c)) {
+                frequencies.put(c, frequencies.get(c) + 1);
+            } else {
+                frequencies.put(c, 1);
+            }
+        }
+
+        return frequencies;
+    }
+
+    /**
+     * @return Mapping from enciphered character to deciphered character
+     */
+    public HashMap<String, Character> getCryptogramAlphabet() {
+        return cryptogramAlphabet;
     }
 }
