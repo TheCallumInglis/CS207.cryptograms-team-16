@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -10,6 +11,7 @@ public class Game {
     private HashMap<String, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
     private int correctGuesses;
     private int incorrectGuesses;
+    private ArrayList<String> charactersPlayed = new ArrayList<>();
 
     /**
      * Create a new game with the specified type
@@ -149,6 +151,18 @@ public class Game {
         // Character the user wants to try and decipher
         System.out.print("Enter a character to decipher: ");
         String input = in.nextLine();
+        
+        if (input.equals("undo")) {
+            if (charactersPlayed.size() > 0) {
+                playerGameMapping.remove(charactersPlayed.get(charactersPlayed.size() - 1));
+                charactersPlayed.remove(charactersPlayed.size() - 1);
+            } else {
+                System.out.println("You must first play a letter before you can undo it!");
+            }
+            return;
+        } else {
+            charactersPlayed.add(input);
+        }
 
         // Check if this is a character exists in our cryptogram
         try {

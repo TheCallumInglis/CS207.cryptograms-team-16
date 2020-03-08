@@ -3,6 +3,9 @@ import java.util.Scanner;
 public class driver {
 
     public static void main(String[] args){
+        System.out.print("To guess a letter/number, you should first enter the letter/number for which you are guessing, then enter the guess you are making.\n" +
+                "To undo a guess, you can either enter the letter/number you guessed for, and the guess you made again; or type \"undo\" when asked for a character to decipher.\n\n");
+
         Scanner in = new Scanner(System.in);
         System.out.print("Would you like to play with the test [1] or demo [2] dataset? ");
         char dataSet = in.nextLine().toCharArray()[0];
