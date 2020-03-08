@@ -15,14 +15,14 @@ public class Game {
 
     /**
      * Create a new game with the specified type
+     *
      * @param cryptogramType Type of cryptogram to be played, letter or cryptogram
-     * @param filepath Path to our cryptogram puzzles
+     * @param filepath       Path to our cryptogram puzzles
      */
-    Game(String cryptogramType, String filepath){
+    Game(String cryptogramType, String filepath) {
         try {
             this.filepath = filepath;
             this.cryptogram = generateCryptogram(cryptogramType);  // Make our cryptogram
-            Running();
 
         } catch (IllegalAccessException e) {
             e.printStackTrace();
@@ -32,25 +32,26 @@ public class Game {
 
     /**
      * Create a new cryptogram of the correct type
+     *
      * @param cryptType Letter or number cryptogram
      * @return A new cryptogram
      * @throws IllegalAccessException Invalid type supplied
      */
-    private Cryptogram generateCryptogram(String cryptType) throws IllegalAccessException{
-        if(cryptType.equals("letter")){
+    protected Cryptogram generateCryptogram(String cryptType) throws IllegalAccessException {
+        if (cryptType.equals("letter")) {
             return new LetterCryptogram(filepath);
 
-        } else if(cryptType.equals("number")){
+        } else if (cryptType.equals("number")) {
             return new NumberCryptogram(filepath);
 
-        } else{
+        } else {
             throw new IllegalAccessException("Please enter a valid type: 'letter' or 'number'");
         }
     }
 
 
     /* Main game loop. We will keep going until the player wins the game */
-    private void Running() {
+    void running() {
         while (playing) {
             System.out.println(cryptogram.displayEncryptedPhrase());
             displayGuesses();
@@ -61,7 +62,7 @@ public class Game {
             }
         }
 
-        System.out.println("\nCongrats! You've won\n" +correctGuesses+ " Correct guesses\n"+incorrectGuesses+" Incorrect Guesses");
+        System.out.println("\nCongrats! You've won\n" + correctGuesses + " Correct guesses\n" + incorrectGuesses + " Incorrect Guesses");
         System.exit(0);
     }
 
@@ -71,7 +72,7 @@ public class Game {
      * If the user has made a guess for a character, display their guess
      * If the user hasn't made a guess for a character, display a placeholder "-"
      * We also check to see if this character could have actually been encrypted, if not, then we will just display its unencrypted value to the user
-     *
+     * <p>
      * NOTE: displayNumericSpace() is purely here to add padding for a 2-digit enciphered number and serves no logical purpose
      */
     private void displayGuesses() {
@@ -122,7 +123,7 @@ public class Game {
         }
 
         // Check if the user has won the game
-        for(String c:cryptogram.getPhrase()){
+        for (String c : cryptogram.getPhrase()) {
             try {
                 if (playerGameMapping.containsKey(c)) {
                     if (playerGameMapping.get(c) != cryptogram.getPlainLetter(c)) {
@@ -142,7 +143,7 @@ public class Game {
 
 
     /* Read an input from the user and add it to the list of characters the user has stored */
-    private void enterLetter(){
+    private void enterLetter() {
         // @TODO No input validation here as this is purely a proof of concept that the system works. We will of course be making use a GUI in the next stage
         System.out.print("\n");
 
@@ -176,7 +177,7 @@ public class Game {
         System.out.print("Enter the value you think this represents: ");
         Character guess = in.nextLine().toCharArray()[0];
 
-        if(!isUndoLetter(input, guess)){
+        if (!isUndoLetter(input, guess)) {
 
             if (hasGuessBeenUsed(guess)) {
                 System.out.println("Error, this guess has already been used. Please un-assign this letter or try again.\n\n");
@@ -195,12 +196,13 @@ public class Game {
 
     /**
      * Check if the user is trying to undo a letter
+     *
      * @param input The character they are currently guessing
      * @param guess The guess made for this character
      * @return If this is an undo move
      */
-    private boolean isUndoLetter(String input, Character guess){
-        if(playerGameMapping.containsKey(input) && playerGameMapping.get(input) == guess){
+    protected boolean isUndoLetter(String input, Character guess) {
+        if (playerGameMapping.containsKey(input) && playerGameMapping.get(input) == guess) {
             playerGameMapping.remove(input);
             return true;
         }
@@ -210,6 +212,7 @@ public class Game {
 
     /**
      * Check if the user made a correct guess, increment appropriate counter
+     *
      * @param input The character for which they are making the guess
      * @param guess Their answer
      */
@@ -217,37 +220,40 @@ public class Game {
 
         try {
             if (cryptogram.getPlainLetter(input) == guess) {
-                correctGuesses ++;
+                correctGuesses++;
             } else {
-                incorrectGuesses ++;
+                incorrectGuesses++;
             }
 
             // If the character does not exist, then it was obviously wrong
         } catch (CharacterNotFoundException e) {
-            incorrectGuesses ++;
+            incorrectGuesses++;
         }
     }
 
 
     /**
      * Has the user already used this character as a guess?
+     *
      * @param guess The character already entered
      * @return if this guess has already been made
      */
-    private boolean hasGuessBeenUsed(Character guess){
+    protected boolean hasGuessBeenUsed(Character guess) {
         return (playerGameMapping.containsValue(guess.toString().charAt(0)));
     }
 
 
-    // @TODO Future sprint
-    public String getHint(){
-        return "";
+    // @TODO Future sprints
+    public String getHint() {return "";}
+    public void loadPlayer() {}
+    public void playGame(Game g) {}
+    public void viewFrequencies() {}
+    public void saveGame() {}
+    public Game loadGame() {return null;}
+    public void showSolution() {}
+
+    public void addPlayerGameMapping(String input, Character guess) {
+        playerGameMapping.put(input, guess);
     }
-    public void loadPlayer(){}
-    public void playGame(Game g){}
-    public void viewFrequencies(){}
-    public void saveGame(){}
-    public Game loadGame(){ return null; }
-    public void showSolution(){}
 }
 

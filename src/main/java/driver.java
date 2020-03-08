@@ -21,12 +21,15 @@ public class driver {
             cryptogramType = in.nextLine().toCharArray()[0];
         }
 
+        Game game;
         if (cryptogramType == '1') {
-            new Game("letter", filepath);
+            game = new Game("letter", filepath);
 
         } else {
-            new Game("number", filepath);
+            game =new Game("number", filepath);
         }
+
+        game.running();
     }
 
 }
