@@ -130,7 +130,7 @@ public class Game {
                     }
                 }
 
-            // Should never end up here
+                // Should never end up here
             } catch (CharacterNotFoundException e) {
                 System.out.println("That's odd, you shouldn't have ended up here!");
             }
@@ -151,7 +151,7 @@ public class Game {
         // Character the user wants to try and decipher
         System.out.print("Enter a character to decipher: ");
         String input = in.nextLine();
-        
+
         if (input.equals("undo")) {
             if (charactersPlayed.size() > 0) {
                 playerGameMapping.remove(charactersPlayed.get(charactersPlayed.size() - 1));
@@ -222,7 +222,7 @@ public class Game {
                 incorrectGuesses ++;
             }
 
-        // If the character does not exist, then it was obviously wrong
+            // If the character does not exist, then it was obviously wrong
         } catch (CharacterNotFoundException e) {
             incorrectGuesses ++;
         }
