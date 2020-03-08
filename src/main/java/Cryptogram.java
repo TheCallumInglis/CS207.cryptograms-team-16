@@ -10,6 +10,7 @@ import java.util.Scanner;
 abstract class Cryptogram {
 
     final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrztuvwxyz"; // Available alphabet - Characters that we can encrypt?
+    static ArrayList<String> phrase; // Deciphered phrase
 
     private static final String filepath = "src/main/resources/"; // Path to cryptogram file
     protected int numberEncipheredChars; // Number of distinct characters enciphered in this cryptogram
@@ -18,6 +19,7 @@ abstract class Cryptogram {
     abstract public HashMap<String, Character> getCryptogramAlphabet();
     abstract public HashMap<String, Integer> getFrequencies();
     abstract public ArrayList<String> getAlphabet();
+    protected abstract String encipherCharacter(HashMap<String, Character> cryptogram);
 
 
     /**
@@ -120,5 +122,51 @@ abstract class Cryptogram {
     /* Return number of distinct characters enciphered */
     public int getNumberEncipheredChars(){
         return this.numberEncipheredChars;
+    }
+
+
+    /**
+     * Encipher a phrase and return the mappings of the numbers as a HashMap
+     * CryptogramReverse is used to keep a temp record of what deciphered numbers have already been used
+     *
+     * @param phraseToEncrypt Array of numbers that make up the deciphered phrase
+     * @return A mapping from enciphered to deciphered characters
+     */
+    HashMap<String, Character> encipherCryptogram(ArrayList<Character> phraseToEncrypt) {
+        HashMap<String, Character> cryptogram = new HashMap<>(); // Enciphered > Deciphered
+        HashMap<Character, String> cryptogramReverse = new HashMap<>(); // Deciphered > Enciphered
+
+        phrase = new ArrayList<>(); // Encrypted Phrase
+
+        // For each character, assign it an enciphered value
+        for (Character c:phraseToEncrypt) {
+
+            // Ensure this does not already exist
+            if (cryptogram.containsValue(c)) {
+                phrase.add(cryptogramReverse.get(c));
+                continue;
+            }
+
+            // We will only modify what we consider to be a character
+            if (ALPHABET.indexOf(c) == -1) {
+                cryptogram.put(String.valueOf(c), c);
+                cryptogramReverse.put(c, String.valueOf(c));
+                phrase.add(String.valueOf(c));
+                continue;
+            }
+
+            // Generate a random character to map this to
+            String enciphered = encipherCharacter(cryptogram);
+
+            // Add this to our mappings
+            cryptogram.put(enciphered, c); // Enciphered > Actual Value
+            cryptogramReverse.put(c, enciphered);
+            phrase.add(enciphered);
+
+            // Increment number of distinct characters enciphered
+            numberEncipheredChars++;
+        }
+
+        return cryptogram;
     }
 }
