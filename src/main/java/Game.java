@@ -1,7 +1,4 @@
-import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
 import java.util.Scanner;
 
 public class Game {
@@ -10,8 +7,7 @@ public class Game {
     private String filepath;
 
     private boolean playing = true;
-
-    private HashMap<Character, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
+    private HashMap<String, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
     private int correctGuesses;
     private int incorrectGuesses;
 
@@ -24,156 +20,12 @@ public class Game {
         try {
             this.filepath = filepath;
             this.cryptogram = generateCryptogram(cryptogramType);  // Make our cryptogram
-
             Running();
 
         } catch (IllegalAccessException e) {
             e.printStackTrace();
         }
-
     }
-
-    /**
-     * Main game loop. We will keep going until the player wins the game
-     */
-    private void Running() {
-        while (playing) {
-            // Display enciphered phrase
-            System.out.println(cryptogram.displayEncryptedPhrase());
-
-            displayGuesses();
-
-            checkWon();
-
-            if (playing) {
-                enterLetter(); // Get a user input
-            }
-        }
-
-        System.out.println("\nCongrats! You've won\n" +correctGuesses+ " Correct guesses\n"+incorrectGuesses+" Incorrect Guesses");
-        System.exit(0);
-    }
-
-    private void displayGuesses() {
-        // Display current guesses
-        for (Object character : cryptogram.getPhrase()) {
-            if (character.toString().equals(" ")) {
-                System.out.print(" ");
-            } else {
-                if (playerGameMapping.containsKey(character.toString().toCharArray()[0])) {
-                    System.out.print(playerGameMapping.get(character.toString().toCharArray()[0]));
-                } else {
-                    System.out.print("-");
-                }
-
-                if (cryptogram.getClass() == NumberCryptogram.class) {
-                    System.out.print(" ");
-                }
-            }
-        }
-    }
-
-    private void checkWon() {
-        System.out.println();
-        // Check user has entered all letters
-        if (playerGameMapping.size() != cryptogram.getCryptogramAlphabet().size()) {
-            return;
-        }
-
-        // Check if the user has won the game
-        for(Object c:cryptogram.getPhrase()){
-            try {
-                if (playerGameMapping.containsKey(c.toString().toCharArray()[0])) {
-                    if (playerGameMapping.get(c.toString().toCharArray()[0]) != cryptogram.getPlainLetter(c)) {
-                        return; // At least one letter not correct
-                    }
-                }
-
-            } catch (CharacterNotFoundException e) {
-                e.printStackTrace(); // @TODO
-            }
-        }
-
-        playing = false;
-    }
-
-    /**
-    * Read an input from the user and add it to the list of characters the user has stored
-    */
-    private void enterLetter(){
-        System.out.print("\n");
-
-        Scanner in = new Scanner(System.in);
-
-        // Character the user wants to try and decipher
-        System.out.print("Enter a character to decipher: ");
-        char input = in.nextLine().toCharArray()[0];
-
-        boolean exists = false;
-        for (Object o:cryptogram.getPhrase()) {
-            if (o.toString().charAt(0) == input) {
-                exists = true;
-            }
-        }
-
-        if (!exists) {
-            System.out.println("Error, this character does not exist in our cryptogram.\n\n");
-            return;
-        }
-
-
-        // Character the user thinks this represents
-        System.out.print("Enter the value you think this represents: ");
-        Character guess = in.nextLine().toCharArray()[0];
-
-        if(!isUndoLetter(input, guess)){
-
-            if (hasGuessBeenUsed(guess)) {
-                System.out.println("Error, this guess has already been used. Please un-assign this letter or try again.\n\n");
-                return;
-            }
-
-            // Add this to the user guesses
-            playerGameMapping.put(input, guess);
-        }
-
-        checkLetter(input, guess);
-
-        System.out.print("\n\n");
-    }
-
-
-    private void checkLetter(Character input, Character guess) {
-
-        try {
-            if (cryptogram.getPlainLetter(input) == guess) {
-                correctGuesses ++;
-            } else {
-                incorrectGuesses ++;
-            }
-        } catch (CharacterNotFoundException e) {
-            incorrectGuesses ++;
-        }
-    }
-
-
-    /**
-     * Has the user already used this character as a guess?
-     * @param guess The character already entered
-     * @return if this guess has already been made
-     */
-    private boolean hasGuessBeenUsed(Character guess){
-        return (playerGameMapping.containsValue(guess.toString().charAt(0)));
-    }
-
-
-    public String getHint(){
-        return "";
-    }
-
-    public void loadPlayer(){}
-
-    public void playGame(Game g){}
 
 
     /**
@@ -195,13 +47,145 @@ public class Game {
     }
 
 
+    /* Main game loop. We will keep going until the player wins the game */
+    private void Running() {
+        while (playing) {
+            System.out.println(cryptogram.displayEncryptedPhrase());
+            displayGuesses();
+            checkWon();
+
+            if (playing) {
+                enterLetter(); // Get a user input
+            }
+        }
+
+        System.out.println("\nCongrats! You've won\n" +correctGuesses+ " Correct guesses\n"+incorrectGuesses+" Incorrect Guesses");
+        System.exit(0);
+    }
+
+
+    /**
+     * Display the current state of the cryptogram
+     * If the user has made a guess for a character, display their guess
+     * If the user hasn't made a guess for a character, display a placeholder "-"
+     * We also check to see if this character could have actually been encrypted, if not, then we will just display its unencrypted value to the user
+     *
+     * NOTE: displayNumericSpace() is purely here to add padding for a 2-digit enciphered number and serves no logical purpose
+     */
+    private void displayGuesses() {
+        // Display current guesses
+        for (String character : cryptogram.getPhrase()) {
+
+            // Is this a character that could have been enciphered? If not, then just display its normal value
+            if (!cryptogram.getAlphabet().contains(character)) {
+                System.out.print(character);
+                displayNumericSpace(); // Display an extra space if playing a numeric cryptogram
+                continue;
+            }
+
+            // Has the user already made a guess for this character? If so, display their guess
+            if (playerGameMapping.containsKey(character)) {
+                System.out.print(playerGameMapping.get(character));
+                displayNumericSpace(); // Display an extra space if playing a numeric cryptogram
+
+            } else { // They've not yet made a guess
+                System.out.print("-");
+                displayNumericSpace(); // Display an extra space if playing a numeric cryptogram
+            }
+
+            displayNumericSpace(); // Display an extra space if playing a numeric cryptogram
+        }
+    }
+
+
+    /* Display an extra space if we are playing a numeric cryptogram */
+    private void displayNumericSpace() {
+        if (cryptogram.getClass() == NumberCryptogram.class) {
+            System.out.print(" ");
+        }
+    }
+
+
+    /**
+     * Check if the user has won the cryptogram
+     * Have they provided a guess for each character?
+     * Check each guess, if any guess is wrong, the user has not yet won the game
+     */
+    private void checkWon() {
+        System.out.println();
+
+        // Check user has entered all letters
+        if (playerGameMapping.size() != cryptogram.getNumberEncipheredChars()) {
+            return;
+        }
+
+        // Check if the user has won the game
+        for(String c:cryptogram.getPhrase()){
+            try {
+                if (playerGameMapping.containsKey(c)) {
+                    if (playerGameMapping.get(c) != cryptogram.getPlainLetter(c)) {
+                        return; // At least one letter not correct
+                    }
+                }
+
+            // Should never end up here
+            } catch (CharacterNotFoundException e) {
+                System.out.println("That's odd, you shouldn't have ended up here!");
+            }
+        }
+
+        // The player has won the game
+        playing = false;
+    }
+
+
+    /* Read an input from the user and add it to the list of characters the user has stored */
+    private void enterLetter(){
+        // @TODO No input validation here as this is purely a proof of concept that the system works. We will of course be making use a GUI in the next stage
+        System.out.print("\n");
+
+        Scanner in = new Scanner(System.in);
+
+        // Character the user wants to try and decipher
+        System.out.print("Enter a character to decipher: ");
+        String input = in.nextLine();
+
+        // Check if this is a character exists in our cryptogram
+        try {
+            cryptogram.getPlainLetter(input);
+        } catch (CharacterNotFoundException e) {
+            System.out.println("Error, this character does not exist in our cryptogram.\n\n");
+            return;
+        }
+
+        // Character the user thinks this represents
+        System.out.print("Enter the value you think this represents: ");
+        Character guess = in.nextLine().toCharArray()[0];
+
+        if(!isUndoLetter(input, guess)){
+
+            if (hasGuessBeenUsed(guess)) {
+                System.out.println("Error, this guess has already been used. Please un-assign this letter or try again.\n\n");
+                return;
+            }
+
+            // Add this to the user guesses
+            playerGameMapping.put(input, guess);
+        }
+
+        // Check if this guess was correct
+        checkLetter(input, guess);
+        System.out.print("\n\n");
+    }
+
+
     /**
      * Check if the user is trying to undo a letter
      * @param input The character they are currently guessing
      * @param guess The guess made for this character
      * @return If this is an undo move
      */
-    private boolean isUndoLetter(Character input, Character guess){
+    private boolean isUndoLetter(String input, Character guess){
         if(playerGameMapping.containsKey(input) && playerGameMapping.get(input) == guess){
             playerGameMapping.remove(input);
             return true;
@@ -210,13 +194,46 @@ public class Game {
     }
 
 
+    /**
+     * Check if the user made a correct guess, increment appropriate counter
+     * @param input The character for which they are making the guess
+     * @param guess Their answer
+     */
+    private void checkLetter(String input, Character guess) {
+
+        try {
+            if (cryptogram.getPlainLetter(input) == guess) {
+                correctGuesses ++;
+            } else {
+                incorrectGuesses ++;
+            }
+
+        // If the character does not exist, then it was obviously wrong
+        } catch (CharacterNotFoundException e) {
+            incorrectGuesses ++;
+        }
+    }
+
+
+    /**
+     * Has the user already used this character as a guess?
+     * @param guess The character already entered
+     * @return if this guess has already been made
+     */
+    private boolean hasGuessBeenUsed(Character guess){
+        return (playerGameMapping.containsValue(guess.toString().charAt(0)));
+    }
+
+
+    // @TODO Future sprint
+    public String getHint(){
+        return "";
+    }
+    public void loadPlayer(){}
+    public void playGame(Game g){}
     public void viewFrequencies(){}
-
     public void saveGame(){}
-
     public Game loadGame(){ return null; }
-
     public void showSolution(){}
-
 }
 

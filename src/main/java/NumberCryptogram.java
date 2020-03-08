@@ -3,8 +3,8 @@ import java.util.HashMap;
 
 public class NumberCryptogram extends Cryptogram {
 
-    private static ArrayList<Integer> phrase; // Deciphered phrase
-    private static HashMap<Integer, Character> cryptogramAlphabet; // Mapping from phrase to enciphered
+    private static final int MIN_NUMBER = 10;
+    private static final int MAX_NUMBER = 99;
 
 
     /**
@@ -29,90 +29,30 @@ public class NumberCryptogram extends Cryptogram {
 
 
     /**
-     * @return Encrypted phrase
-     */
-    public ArrayList<Integer> getPhrase() {
-        return phrase;
-    }
-
-
-    /**
-     * @return Mapping from enciphered integer to deciphered character
-     */
-    public HashMap<Integer, Character> getCryptogramAlphabet() {
-        return cryptogramAlphabet;
-    }
-
-
-    /**
-     * Encipher a phrase and return the mappings of the numbers as a HashMap
-     * CryptogramReverse is used to keep a temp record of what deciphered numbers have already been used
-     *
-     * @param phraseToEncrypt Array of numbers that make up the deciphered phrase
-     * @return A mapping from enciphered to deciphered characters
-     */
-    private HashMap<Integer, Character> encipherCryptogram(ArrayList<Character> phraseToEncrypt) {
-        HashMap<Integer, Character> cryptogram = new HashMap<>(); // Enciphered > Deciphered
-        HashMap<Character, Integer> cryptogramReverse = new HashMap<>(); // Deciphered > Enciphered
-
-        phrase = new ArrayList<>(); // Encrypted Phrase
-
-        // For each character, assign it an enciphered value
-        for (Character c:phraseToEncrypt) {
-
-            // Ensure this does not already exist
-            if (cryptogram.containsValue(c)) {
-                phrase.add(cryptogramReverse.get(c));
-                continue;
-            }
-
-            // Generate a random character to map this to
-            Integer enciphered = encipherCharacter(cryptogram);
-
-            // Add this to our mappings
-            cryptogram.put(enciphered, c); // Enciphered > Actual Value
-            cryptogramReverse.put(c, enciphered);
-            phrase.add(enciphered);
-        }
-
-        return cryptogram;
-    }
-
-
-    /**
      * Select a unique integer to use as encrypted value
      * @param cryptogram Current mapping from enciphered to deciphered characters
      * @return A unique integer not already in the cryptogram mapping
      */
-    private Integer encipherCharacter(HashMap<Integer, Character> cryptogram) {
-        int MIN = 0;
-        int MAX = 9;
+    public String encipherCharacter(HashMap<String, Character> cryptogram) {
 
-        int enciphered = getRandomNumber(MIN, MAX);
+        int enciphered = getRandomNumber(MIN_NUMBER, MAX_NUMBER);
 
         // Check this character does not already have a mapping
-        while (cryptogram.containsKey(enciphered)) {
-            enciphered = getRandomNumber(MIN, MAX);
+        while (cryptogram.containsKey(String.valueOf(enciphered))) {
+            enciphered = getRandomNumber(MIN_NUMBER, MAX_NUMBER);
         }
 
-        return enciphered;
+        return String.valueOf(enciphered);
     }
 
 
-    /**
-     * @return Number of times each integer is used in cryptogram
-     */
-    public HashMap<?, Integer> getFrequencies() {
-        HashMap<Integer, Integer> frequencies = new HashMap<>();
+    public ArrayList<String> getAlphabet() {
+        ArrayList<String> alphabet = new ArrayList<>();
 
-        for (Integer c:getPhrase()) {
-            if (frequencies.containsKey(c)) {
-                frequencies.put(c, frequencies.get(c) + 1);
-            } else {
-                frequencies.put(c, 1);
-            }
+        for (int i = MIN_NUMBER; i <= MAX_NUMBER; i++) {
+            alphabet.add(String.valueOf(i));
         }
 
-        return frequencies;
+        return alphabet;
     }
 }

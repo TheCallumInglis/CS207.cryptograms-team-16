@@ -9,12 +9,16 @@ import java.util.Scanner;
 
 abstract class Cryptogram {
 
-    private static final String filepath = "src/main/resources/"; // Path to cryptogram files
-    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrztuvwxyz"; // Available alphabet
+    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrztuvwxyz"; // Available alphabet - Characters that we can encrypt
+    static ArrayList<String> phrase; // Deciphered phrase
 
-    abstract public ArrayList<?> getPhrase();
-    abstract public HashMap<?, Character> getCryptogramAlphabet();
-    abstract public HashMap<?, Integer> getFrequencies();
+    private static final String filepath = "src/main/resources/"; // Path to cryptogram file
+    protected int numberEncipheredChars; // Number of distinct characters enciphered in this cryptogram
+    protected HashMap<String, Character> cryptogramAlphabet; // Mapping from phrase to enciphered
+
+    abstract public ArrayList<String> getAlphabet();
+    protected abstract String encipherCharacter(HashMap<String, Character> cryptogram);
+
 
     /**
      * Load all cryptograms from the file and choose a random cryptogram to play
@@ -51,7 +55,7 @@ abstract class Cryptogram {
      * @param filename File where cryptogram(s) are stored
      * @return ArrayList of cryptograms from this file
      */
-    private ArrayList<String> loadCryptograms(String filename) {
+    protected ArrayList<String> loadCryptograms(String filename) {
         ArrayList<String> cryptograms = new ArrayList<>();
 
         File file = new File(filepath + filename);
@@ -76,7 +80,7 @@ abstract class Cryptogram {
      * @param cryptoLetter The encrypted character
      * @return Decrypted character
      */
-    char getPlainLetter(Object cryptoLetter) throws CharacterNotFoundException {
+    char getPlainLetter(String cryptoLetter) throws CharacterNotFoundException {
 
         if (!getCryptogramAlphabet().containsKey(cryptoLetter)) {
             throw new CharacterNotFoundException(cryptoLetter);
@@ -111,5 +115,88 @@ abstract class Cryptogram {
         }
 
         return response.toString();
+    }
+
+    /* Return number of distinct characters enciphered */
+    public int getNumberEncipheredChars(){
+        return this.numberEncipheredChars;
+    }
+
+
+    /**
+     * Encipher a phrase and return the mappings of the numbers as a HashMap
+     * CryptogramReverse is used to keep a temp record of what deciphered numbers have already been used
+     *
+     * @param phraseToEncrypt Array of numbers that make up the deciphered phrase
+     * @return A mapping from enciphered to deciphered characters
+     */
+    HashMap<String, Character> encipherCryptogram(ArrayList<Character> phraseToEncrypt) {
+        HashMap<String, Character> cryptogram = new HashMap<>(); // Enciphered > Deciphered
+        HashMap<Character, String> cryptogramReverse = new HashMap<>(); // Deciphered > Enciphered
+
+        phrase = new ArrayList<>(); // Encrypted Phrase
+
+        // For each character, assign it an enciphered value
+        for (Character c:phraseToEncrypt) {
+
+            // Ensure this does not already exist
+            if (cryptogram.containsValue(c)) {
+                phrase.add(cryptogramReverse.get(c));
+                continue;
+            }
+
+            // We will only modify what we consider to be a character
+            if (ALPHABET.indexOf(c) == -1) {
+                cryptogram.put(String.valueOf(c), c);
+                cryptogramReverse.put(c, String.valueOf(c));
+                phrase.add(String.valueOf(c));
+                continue;
+            }
+
+            // Generate a random character to map this to
+            String enciphered = encipherCharacter(cryptogram);
+
+            // Add this to our mappings
+            cryptogram.put(enciphered, c); // Enciphered > Actual Value
+            cryptogramReverse.put(c, enciphered);
+            phrase.add(enciphered);
+
+            // Increment number of distinct characters enciphered
+            numberEncipheredChars++;
+        }
+
+        return cryptogram;
+    }
+
+    /**
+     * @return Encrypted phrase
+     */
+    public ArrayList<String> getPhrase() {
+        return phrase;
+    }
+
+
+    /**
+     * @return Number of times each character is used in cryptogram
+     */
+    public HashMap<String, Integer> getFrequencies() {
+        HashMap<String, Integer> frequencies = new HashMap<>();
+
+        for (String c:getPhrase()) {
+            if (frequencies.containsKey(c)) {
+                frequencies.put(c, frequencies.get(c) + 1);
+            } else {
+                frequencies.put(c, 1);
+            }
+        }
+
+        return frequencies;
+    }
+
+    /**
+     * @return Mapping from enciphered character to deciphered character
+     */
+    public HashMap<String, Character> getCryptogramAlphabet() {
+        return cryptogramAlphabet;
     }
 }
