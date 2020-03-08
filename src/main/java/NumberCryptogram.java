@@ -3,8 +3,11 @@ import java.util.HashMap;
 
 public class NumberCryptogram extends Cryptogram {
 
-    private static ArrayList<Integer> phrase; // Deciphered phrase
-    private static HashMap<Integer, Character> cryptogramAlphabet; // Mapping from phrase to enciphered
+    private static ArrayList<String> phrase; // Deciphered phrase
+    private static HashMap<String, Character> cryptogramAlphabet; // Mapping from phrase to enciphered
+
+    private static final int MIN_NUMBER = 10;
+    private static final int MAX_NUMBER = 99;
 
 
     /**
@@ -31,7 +34,7 @@ public class NumberCryptogram extends Cryptogram {
     /**
      * @return Encrypted phrase
      */
-    public ArrayList<Integer> getPhrase() {
+    public ArrayList<String> getPhrase() {
         return phrase;
     }
 
@@ -39,7 +42,7 @@ public class NumberCryptogram extends Cryptogram {
     /**
      * @return Mapping from enciphered integer to deciphered character
      */
-    public HashMap<Integer, Character> getCryptogramAlphabet() {
+    public HashMap<String, Character> getCryptogramAlphabet() {
         return cryptogramAlphabet;
     }
 
@@ -51,9 +54,9 @@ public class NumberCryptogram extends Cryptogram {
      * @param phraseToEncrypt Array of numbers that make up the deciphered phrase
      * @return A mapping from enciphered to deciphered characters
      */
-    private HashMap<Integer, Character> encipherCryptogram(ArrayList<Character> phraseToEncrypt) {
-        HashMap<Integer, Character> cryptogram = new HashMap<>(); // Enciphered > Deciphered
-        HashMap<Character, Integer> cryptogramReverse = new HashMap<>(); // Deciphered > Enciphered
+    private HashMap<String, Character> encipherCryptogram(ArrayList<Character> phraseToEncrypt) {
+        HashMap<String, Character> cryptogram = new HashMap<>(); // Enciphered > Deciphered
+        HashMap<Character, String> cryptogramReverse = new HashMap<>(); // Deciphered > Enciphered
 
         phrase = new ArrayList<>(); // Encrypted Phrase
 
@@ -66,13 +69,25 @@ public class NumberCryptogram extends Cryptogram {
                 continue;
             }
 
+            // @TODO Only encipher certain chars
+            // We will only modify what we consider to be a character
+            if (ALPHABET.indexOf(c) == -1) {
+                cryptogram.put(String.valueOf(c), c);
+                cryptogramReverse.put(c, String.valueOf(c));
+                phrase.add(String.valueOf(c));
+                continue;
+            }
+
             // Generate a random character to map this to
-            Integer enciphered = encipherCharacter(cryptogram);
+            String enciphered = encipherCharacter(cryptogram);
 
             // Add this to our mappings
             cryptogram.put(enciphered, c); // Enciphered > Actual Value
             cryptogramReverse.put(c, enciphered);
             phrase.add(enciphered);
+
+            // Increment number of distinct characters enciphered
+            numberEncipheredChars++;
         }
 
         return cryptogram;
@@ -84,35 +99,44 @@ public class NumberCryptogram extends Cryptogram {
      * @param cryptogram Current mapping from enciphered to deciphered characters
      * @return A unique integer not already in the cryptogram mapping
      */
-    private Integer encipherCharacter(HashMap<Integer, Character> cryptogram) {
-        int MIN = 0;
-        int MAX = 9;
+    private String encipherCharacter(HashMap<String, Character> cryptogram) {
 
-        int enciphered = getRandomNumber(MIN, MAX);
+        int enciphered = getRandomNumber(MIN_NUMBER, MAX_NUMBER);
 
         // Check this character does not already have a mapping
-        while (cryptogram.containsKey(enciphered)) {
-            enciphered = getRandomNumber(MIN, MAX);
+        while (cryptogram.containsKey(String.valueOf(enciphered))) {
+            enciphered = getRandomNumber(MIN_NUMBER, MAX_NUMBER);
         }
 
-        return enciphered;
+        return String.valueOf(enciphered);
     }
 
 
     /**
      * @return Number of times each integer is used in cryptogram
      */
-    public HashMap<?, Integer> getFrequencies() {
-        HashMap<Integer, Integer> frequencies = new HashMap<>();
+    public HashMap<String, Integer> getFrequencies() {
+        HashMap<String, Integer> frequencies = new HashMap<>();
 
-        for (Integer c:getPhrase()) {
+        for (String c:getPhrase()) {
             if (frequencies.containsKey(c)) {
-                frequencies.put(c, frequencies.get(c) + 1);
+                frequencies.put(String.valueOf(c), frequencies.get(c) + 1);
             } else {
-                frequencies.put(c, 1);
+                frequencies.put(String.valueOf(c), 1);
             }
         }
 
         return frequencies;
+    }
+
+
+    public ArrayList<String> getAlphabet() {
+        ArrayList<String> alphabet = new ArrayList<>();
+
+        for (int i = MIN_NUMBER; i <= MAX_NUMBER; i++) {
+            alphabet.add(String.valueOf(i));
+        }
+
+        return alphabet;
     }
 }

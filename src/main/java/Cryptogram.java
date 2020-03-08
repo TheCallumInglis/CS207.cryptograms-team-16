@@ -9,12 +9,16 @@ import java.util.Scanner;
 
 abstract class Cryptogram {
 
-    private static final String filepath = "src/main/resources/"; // Path to cryptogram files
-    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrztuvwxyz"; // Available alphabet
+    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrztuvwxyz"; // Available alphabet - Characters that we can encrypt?
 
-    abstract public ArrayList<?> getPhrase();
-    abstract public HashMap<?, Character> getCryptogramAlphabet();
-    abstract public HashMap<?, Integer> getFrequencies();
+    private static final String filepath = "src/main/resources/"; // Path to cryptogram file
+    protected int numberEncipheredChars; // Number of distinct characters enciphered in this cryptogram
+
+    abstract public ArrayList<String> getPhrase();
+    abstract public HashMap<String, Character> getCryptogramAlphabet();
+    abstract public HashMap<String, Integer> getFrequencies();
+    abstract public ArrayList<String> getAlphabet();
+
 
     /**
      * Load all cryptograms from the file and choose a random cryptogram to play
@@ -76,7 +80,7 @@ abstract class Cryptogram {
      * @param cryptoLetter The encrypted character
      * @return Decrypted character
      */
-    char getPlainLetter(Object cryptoLetter) throws CharacterNotFoundException {
+    char getPlainLetter(String cryptoLetter) throws CharacterNotFoundException {
 
         if (!getCryptogramAlphabet().containsKey(cryptoLetter)) {
             throw new CharacterNotFoundException(cryptoLetter);
@@ -111,5 +115,10 @@ abstract class Cryptogram {
         }
 
         return response.toString();
+    }
+
+    /* Return number of distinct characters enciphered */
+    public int getNumberEncipheredChars(){
+        return this.numberEncipheredChars;
     }
 }
