@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CryptogramTest {
@@ -70,7 +71,7 @@ class CryptogramTest {
                 }
             }
 
-            assertEquals(occourences, frequencies.get(o));
+            assertEquals(java.util.Optional.of(occourences), frequencies.get(o));
         }
     }
 
