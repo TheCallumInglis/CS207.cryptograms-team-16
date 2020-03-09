@@ -77,7 +77,7 @@ class CryptogramTest {
     /* Count how many distinct characters have been enciphered */
     @Test
     void getNumberEncipheredChars() {
-        assertEquals(6, cryptogram.getNumberEncipheredChars());
+        assertEquals(7, cryptogram.getNumberEncipheredChars());
     }
 
     /* Should return an array of characters, containing "This is a test!" */
