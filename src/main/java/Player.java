@@ -10,6 +10,14 @@ public class Player {
 
     }
 
+    public Player(String username, int accuracy, int totalGuesses, int cryptogramsPlayed, int cryptogramsCompleted) {
+        this.username = username;
+        this.accuracy = accuracy;
+        this.totalGuesses = totalGuesses;
+        this.cryptogramsPlayed = cryptogramsPlayed;
+        this.cryptogramsCompleted = cryptogramsCompleted;
+    }
+
     public String getUsername() {
         return username;
     }
