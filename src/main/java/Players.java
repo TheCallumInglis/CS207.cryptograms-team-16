@@ -8,7 +8,12 @@ public class Players {
     private ArrayList<Integer> allPlayersCryptogramsPlayed;
     private ArrayList<Integer> allPlayersCryptogramsCompleted;
 
-    File playersFile;
+    public Players(ArrayList<Player> allPlayers, ArrayList<Integer> allPlayersAccuracy, ArrayList<Integer> allPlayersCryptogramsPlayed, ArrayList<Integer> allPlayersCryptogramsCompleted) {
+        this.allPlayers = allPlayers;
+        this.allPlayersAccuracy = allPlayersAccuracy;
+        this.allPlayersCryptogramsPlayed = allPlayersCryptogramsPlayed;
+        this.allPlayersCryptogramsCompleted = allPlayersCryptogramsCompleted;
+    }
 
     public ArrayList<Player> getAllPlayers() {
         return allPlayers;
