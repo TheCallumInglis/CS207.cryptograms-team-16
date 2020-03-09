@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 abstract class Cryptogram {
 
-    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrztuvwxyz"; // Available alphabet - Characters that we can encrypt
+    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"; // Available alphabet - Characters that we can encrypt
     static ArrayList<String> phrase; // Deciphered phrase
 
     private static final String filepath = "src/main/resources/"; // Path to cryptogram file
