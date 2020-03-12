@@ -37,7 +37,7 @@ public class Game {
      * @return A new cryptogram
      * @throws IllegalAccessException Invalid type supplied
      */
-    protected Cryptogram generateCryptogram(String cryptType) throws IllegalAccessException {
+    Cryptogram generateCryptogram(String cryptType) throws IllegalAccessException {
         if (cryptType.equals("letter")) {
             return new LetterCryptogram(filepath);
 
@@ -153,6 +153,11 @@ public class Game {
         System.out.print("Enter a character to decipher: ");
         String input = in.nextLine();
 
+        if (input.equals("save")) {
+            cryptogram.saveCryptogram(playerGameMapping, correctGuesses, incorrectGuesses, charactersPlayed);
+            System.exit(0);
+        }
+
         if (input.equals("undo")) {
             if (charactersPlayed.size() > 0) {
                 playerGameMapping.remove(charactersPlayed.get(charactersPlayed.size() - 1));
@@ -162,6 +167,7 @@ public class Game {
             }
             return;
         } else {
+            charactersPlayed.removeIf(c -> c.equals(input));
             charactersPlayed.add(input);
         }
 
@@ -201,7 +207,7 @@ public class Game {
      * @param guess The guess made for this character
      * @return If this is an undo move
      */
-    protected boolean isUndoLetter(String input, Character guess) {
+    boolean isUndoLetter(String input, Character guess) {
         if (playerGameMapping.containsKey(input) && playerGameMapping.get(input) == guess) {
             playerGameMapping.remove(input);
             return true;
@@ -238,13 +244,13 @@ public class Game {
      * @param guess The character already entered
      * @return if this guess has already been made
      */
-    protected boolean hasGuessBeenUsed(Character guess) {
+    boolean hasGuessBeenUsed(Character guess) {
         return (playerGameMapping.containsValue(guess.toString().charAt(0)));
     }
 
 
     // @TODO Future sprints
-    public String getHint() {return "";}
+    String getHint() {return "";}
     public void loadPlayer() {}
     public void playGame(Game g) {}
     public void viewFrequencies() {}
@@ -252,7 +258,7 @@ public class Game {
     public Game loadGame() {return null;}
     public void showSolution() {}
 
-    public void addPlayerGameMapping(String input, Character guess) {
+    void addPlayerGameMapping(String input, Character guess) {
         playerGameMapping.put(input, guess);
     }
 }

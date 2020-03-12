@@ -1,3 +1,7 @@
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+
 import java.io.File;
 import java.io.IOException;
 import java.text.CharacterIterator;
@@ -10,11 +14,11 @@ import java.util.Scanner;
 abstract class Cryptogram {
 
     final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"; // Available alphabet - Characters that we can encrypt
-    static ArrayList<String> phrase; // Deciphered phrase
+    private static ArrayList<String> phrase; // Deciphered phrase
 
     private static final String filepath = "src/main/resources/"; // Path to cryptogram file
-    protected int numberEncipheredChars; // Number of distinct characters enciphered in this cryptogram
-    protected HashMap<String, Character> cryptogramAlphabet; // Mapping from phrase to enciphered
+    private int numberEncipheredChars; // Number of distinct characters enciphered in this cryptogram
+    HashMap<String, Character> cryptogramAlphabet; // Mapping from phrase to enciphered
 
     abstract public ArrayList<String> getAlphabet();
     protected abstract String encipherCharacter(HashMap<String, Character> cryptogram);
@@ -55,7 +59,7 @@ abstract class Cryptogram {
      * @param filename File where cryptogram(s) are stored
      * @return ArrayList of cryptograms from this file
      */
-    protected ArrayList<String> loadCryptograms(String filename) {
+    ArrayList<String> loadCryptograms(String filename) {
         ArrayList<String> cryptograms = new ArrayList<>();
 
         File file = new File(filepath + filename);
@@ -118,7 +122,7 @@ abstract class Cryptogram {
     }
 
     /* Return number of distinct characters enciphered */
-    public int getNumberEncipheredChars(){
+    int getNumberEncipheredChars(){
         return this.numberEncipheredChars;
     }
 
@@ -171,7 +175,7 @@ abstract class Cryptogram {
     /**
      * @return Encrypted phrase
      */
-    public ArrayList<String> getPhrase() {
+    ArrayList<String> getPhrase() {
         return phrase;
     }
 
@@ -179,7 +183,7 @@ abstract class Cryptogram {
     /**
      * @return Number of times each character is used in cryptogram
      */
-    public HashMap<String, Integer> getFrequencies() {
+    HashMap<String, Integer> getFrequencies() {
         HashMap<String, Integer> frequencies = new HashMap<>();
 
         for (String c:getPhrase()) {
@@ -196,7 +200,73 @@ abstract class Cryptogram {
     /**
      * @return Mapping from enciphered character to deciphered character
      */
-    public HashMap<String, Character> getCryptogramAlphabet() {
+    HashMap<String, Character> getCryptogramAlphabet() {
         return cryptogramAlphabet;
+    }
+
+
+    /**
+     * Save the current state of the cryptogram to a file
+     * @param playerGameMapping Mapping from Enciphered character to the players' guess for current cryptogram
+     * @param correctGuesses Number of correct guesses made by the player so far
+     * @param incorrectGuesses Number of incorrect guesses made by the player so far
+     * @param charactersPlayed List of characters player by the player, in the order they were played
+     */
+    void saveCryptogram(HashMap<String, Character> playerGameMapping, int correctGuesses, int incorrectGuesses, ArrayList<String> charactersPlayed) {
+
+        String filename = "PLAYER_ID.json"; // @TODO Should be the a unique identifier for the player
+
+        // Create a JSON object to store current game state
+        JsonObject output = new JsonObject();
+        output.addProperty("Player", "PLAYER_ID"); // @TODO Should be the a unique identifier for the player
+        output.addProperty("Type", getClass().getName());
+        output.addProperty("correctGuesses", correctGuesses);
+        output.addProperty("incorrectGuesses", incorrectGuesses);
+
+
+        // Create JSON Object for enciphered phrase & characters that the player has entered so far
+        output.add("Enciphered", arrayToJson(phrase));
+
+
+        // Correct Mappings, ensure we only save once
+        JsonObject mappings = new JsonObject(); // Enciphered: Correct Value
+        for (String p:phrase) {
+            try {
+                mappings.addProperty(p, getPlainLetter(p));
+            } catch (CharacterNotFoundException e){
+                mappings.addProperty(p, p);
+            }
+        }
+        output.add("Mappings", mappings);
+
+
+        // Player guesses
+        JsonObject guesses = new JsonObject(); // Enciphered: Guess
+        playerGameMapping.forEach(guesses::addProperty);
+        output.add("Guesses", guesses);
+
+
+        // Characters the user has played and in the order they have been played - allows for undo-ing a move
+        output.add("CharactersUsed", arrayToJson(charactersPlayed));
+
+        // Save object to file
+        FileService fileService = new FileService(filename);
+        System.out.println("Saving to file: " + fileService.save(output));
+
+        System.out.println(output.toString());
+    }
+
+    /**
+     * @param array Array of string values to be converted to a JSON object
+     * @return JSON Object of array values: Index > Value
+     */
+    private JsonObject arrayToJson(ArrayList<String> array) {
+
+        JsonObject json = new JsonObject();
+        for (int i = 0; i < array.size(); i++) {
+            json.addProperty(String.valueOf(i), array.get(i));
+        }
+
+        return json;
     }
 }
