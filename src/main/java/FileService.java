@@ -1,14 +1,40 @@
 import com.google.gson.JsonObject;
 
 import java.io.*;
+import java.util.ArrayList;
+import java.util.Scanner;
 
 class FileService {
 
-    private final String filepath = "src/main/resources/stateful/";
+    private final String filepath = "src/main/resources/";
     private final String filename;
 
     FileService(String filename) {
         this.filename = filename;
+    }
+
+    /**
+     * Load all lines from given file into an array list
+     * NOTE: If opening a users' saved cryptogram, then there will only be one item in the ArrayList
+     * @return ArrayList of cryptograms from this file
+     */
+    ArrayList<String> read() {
+        ArrayList<String> lines = new ArrayList<>();
+
+        File file = new File(filepath + filename);
+
+        try {
+            Scanner sc = new Scanner(file);
+
+            while (sc.hasNextLine())
+                lines.add(sc.nextLine());
+
+        } catch (IOException e) {
+            System.out.println("Unable to locate file. Please ensure this file exists: " + filepath + filename);
+            return null;
+        }
+
+        return lines;
     }
 
     /**

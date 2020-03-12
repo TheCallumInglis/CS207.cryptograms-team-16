@@ -1,5 +1,3 @@
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 
 import java.io.File;
@@ -60,22 +58,8 @@ abstract class Cryptogram {
      * @return ArrayList of cryptograms from this file
      */
     ArrayList<String> loadCryptograms(String filename) {
-        ArrayList<String> cryptograms = new ArrayList<>();
-
-        File file = new File(filepath + filename);
-
-        try {
-            Scanner sc = new Scanner(file);
-
-            while (sc.hasNextLine())
-                cryptograms.add(sc.nextLine());
-
-        } catch (IOException e) {
-            System.out.println("Unable to locate cryptogram file. Please ensure this file exists: " + filepath + filename);
-            return null;
-        }
-
-        return cryptograms;
+        FileService fileService = new FileService(filename);
+        return fileService.read();
     }
 
 
@@ -214,7 +198,7 @@ abstract class Cryptogram {
      */
     void saveCryptogram(HashMap<String, Character> playerGameMapping, int correctGuesses, int incorrectGuesses, ArrayList<String> charactersPlayed) {
 
-        String filename = "PLAYER_ID.json"; // @TODO Should be the a unique identifier for the player
+        String filename = "stateful/PLAYER_ID.json"; // @TODO Should be the a unique identifier for the player
 
         // Create a JSON object to store current game state
         JsonObject output = new JsonObject();

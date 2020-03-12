@@ -9,9 +9,9 @@ public class driver {
         Scanner in = new Scanner(System.in);
         System.out.print("Would you like to play with the test [1] or demo [2] dataset? ");
         char dataSet = in.nextLine().toCharArray()[0];
-        String filepath = "cryptograms.txt";
+        String filepath = "games/cryptograms.txt";
 
-        if (dataSet == '1') { filepath = "test.txt"; }
+        if (dataSet == '1') { filepath = "games/test.txt"; }
 
         System.out.print("Would you like to play a letter [1] or number [2] cryptogram? ");
         char cryptogramType = in.nextLine().toCharArray()[0];
