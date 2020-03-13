@@ -26,7 +26,10 @@ public class LetterCryptogram extends Cryptogram {
             if (!cryptogramAlphabet.containsKey(enciphered)) {
                 Character deciphered = game.getJSONObject("Mappings").get(enciphered).toString().toCharArray()[0];
                 cryptogramAlphabet.put(enciphered, deciphered); // Enciphered > Actual Value
-                numberEncipheredChars++; // Number of uniquely enciphered characters
+
+                if (ALPHABET.contains(deciphered.toString())) {
+                    numberEncipheredChars++; // Number of uniquely enciphered characters
+                }
             }
         }
     }
