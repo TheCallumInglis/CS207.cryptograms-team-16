@@ -193,12 +193,9 @@ abstract class Cryptogram {
     /**
      * Save the current state of the cryptogram to a file
      * @param player The current player
-     * @param playerGameMapping Mapping from Enciphered character to the players' guess for current cryptogram
-     * @param correctGuesses Number of correct guesses made by the player so far
-     * @param incorrectGuesses Number of incorrect guesses made by the player so far
-     * @param charactersPlayed List of characters player by the player, in the order they were played
+     * @param game The current game instance
      */
-    void saveCryptogram(Player player, HashMap<String, Character> playerGameMapping, int correctGuesses, int incorrectGuesses, ArrayList<String> charactersPlayed) {
+    void saveCryptogram(Player player, Game game) {
 
         String filename = "stateful/" + player.getUsername() + ".json"; // Unique identifier for the player
 
@@ -206,8 +203,8 @@ abstract class Cryptogram {
         JsonObject output = new JsonObject();
         output.addProperty("Player", player.getUsername());
         output.addProperty("Type", getClass().getName());
-        output.addProperty("correctGuesses", correctGuesses);
-        output.addProperty("incorrectGuesses", incorrectGuesses);
+        output.addProperty("correctGuesses", game.getCorrectGuesses());
+        output.addProperty("incorrectGuesses", game.getIncorrectGuesses());
 
 
         // Create JSON Object for enciphered phrase & characters that the player has entered so far
@@ -228,12 +225,12 @@ abstract class Cryptogram {
 
         // Player guesses
         JsonObject guesses = new JsonObject(); // Enciphered: Guess
-        playerGameMapping.forEach(guesses::addProperty);
+        game.getPlayerGameMapping().forEach(guesses::addProperty);
         output.add("Guesses", guesses);
 
 
         // Characters the user has played and in the order they have been played - allows for undo-ing a move
-        output.add("CharactersUsed", arrayToJson(charactersPlayed));
+        output.add("CharactersUsed", arrayToJson(game.getCharactersPlayed()));
 
         // Save object to file
         FileService fileService = new FileService(filename);

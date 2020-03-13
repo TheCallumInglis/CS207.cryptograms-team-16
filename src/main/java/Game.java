@@ -1,4 +1,3 @@
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.FileNotFoundException;
@@ -216,8 +215,7 @@ public class Game {
         String input = in.nextLine();
 
         if (input.equals("save")) {
-            // @TODO Refactor to just pass in game object
-            cryptogram.saveCryptogram(this.player, playerGameMapping, correctGuesses, incorrectGuesses, charactersPlayed);
+            cryptogram.saveCryptogram(this.player, this);
             System.exit(0);
         }
 
@@ -323,6 +321,22 @@ public class Game {
 
     void addPlayerGameMapping(String input, Character guess) {
         playerGameMapping.put(input, guess);
+    }
+
+    int getCorrectGuesses() {
+        return this.correctGuesses;
+    }
+
+    int getIncorrectGuesses() {
+        return this.incorrectGuesses;
+    }
+
+    HashMap<String, Character> getPlayerGameMapping() {
+        return this.playerGameMapping;
+    }
+
+    ArrayList<String> getCharactersPlayed() {
+        return this.charactersPlayed;
     }
 }
 
