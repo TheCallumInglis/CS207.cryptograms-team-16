@@ -1,3 +1,5 @@
+import com.google.gson.JsonObject;
+
 public class Player {
 
     private String username;
@@ -10,7 +12,7 @@ public class Player {
 
     }
 
-    public Player(String username, int accuracy, int totalGuesses, int cryptogramsPlayed, int cryptogramsCompleted) {
+    Player(String username, int accuracy, int totalGuesses, int cryptogramsPlayed, int cryptogramsCompleted) {
         this.username = username;
         this.accuracy = accuracy;
         this.totalGuesses = totalGuesses;
@@ -18,7 +20,7 @@ public class Player {
         this.cryptogramsCompleted = cryptogramsCompleted;
     }
 
-    public String getUsername() {
+    String getUsername() {
         return username;
     }
 
@@ -26,7 +28,7 @@ public class Player {
         this.username = username;
     }
 
-    public int getAccuracy() {
+    private int getAccuracy() {
         return accuracy;
     }
 
@@ -34,7 +36,7 @@ public class Player {
         this.accuracy = accuracy;
     }
 
-    public int getTotalGuesses() {
+    private int getTotalGuesses() {
         return totalGuesses;
     }
 
@@ -42,7 +44,7 @@ public class Player {
         this.totalGuesses = totalGuesses;
     }
 
-    public int getCryptogramsPlayed() {
+    private int getCryptogramsPlayed() {
         return cryptogramsPlayed;
     }
 
@@ -50,7 +52,7 @@ public class Player {
         this.cryptogramsPlayed = cryptogramsPlayed;
     }
 
-    public int getCryptogramsCompleted() {
+    private int getCryptogramsCompleted() {
         return cryptogramsCompleted;
     }
 
@@ -70,6 +72,21 @@ public class Player {
 
     public void incrementCryptogramsPlayed(int cryptogramsPlayed){
         cryptogramsPlayed = cryptogramsPlayed + 1;
+    }
+
+    /**
+     * @return JSON Object for this player
+     */
+    JsonObject toJson() {
+        JsonObject jsonObject = new JsonObject();
+
+        jsonObject.addProperty("username", this.getUsername());
+        jsonObject.addProperty("accuracy", this.getAccuracy());
+        jsonObject.addProperty("cryptogramsCompleted", this.getCryptogramsCompleted());
+        jsonObject.addProperty("cryptogramsPlayed", this.getCryptogramsPlayed());
+        jsonObject.addProperty("totalGuesses", this.getTotalGuesses());
+
+        return jsonObject;
     }
 
 }
