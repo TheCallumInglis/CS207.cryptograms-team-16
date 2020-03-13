@@ -1,5 +1,10 @@
+import com.google.gson.JsonObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Set;
 
 public class NumberCryptogram extends Cryptogram {
 
@@ -8,15 +13,32 @@ public class NumberCryptogram extends Cryptogram {
 
 
     /**
-     * Generate a new cryptogram randomly from the bank of available cryptograms
+     * Generate a new Number cryptogram from a saved game file
+     * @param game JSON object from which to build a game
      */
-    NumberCryptogram() {
-        new NumberCryptogram("cryptograms.txt");
+    NumberCryptogram(JSONObject game) {
+
+        // Enciphered phrase
+        phrase = new ArrayList<>();
+        JSONObject phraseObject = game.getJSONObject("Phrase");
+
+        for (int i=0; i < phraseObject.length(); i++) {
+            phrase.add(phraseObject.get(String.valueOf(i)).toString());
+        }
+
+        // Enciphered mappings
+        cryptogramAlphabet = new HashMap<>(); // Enciphered > Deciphered
+        for (String enciphered:phrase) {
+            if (!cryptogramAlphabet.containsKey(enciphered)) {
+                Character deciphered = game.getJSONObject("Mappings").get(enciphered).toString().toCharArray()[0];
+                cryptogramAlphabet.put(enciphered, deciphered); // Enciphered > Actual Value
+                numberEncipheredChars++; // Number of uniquely enciphered characters
+            }
+        }
     }
 
-
     /**
-     * Open an existing cryptogram from a file
+     * Generate a new cryptogram from an existing file file
      * @param file File from which to open cryptogram
      */
     NumberCryptogram(String file) {
@@ -26,7 +48,6 @@ public class NumberCryptogram extends Cryptogram {
         // Generate encrypted cryptogram - Use a HashMap to map an encrypted number to it's real value
         cryptogramAlphabet = encipherCryptogram(deciphered);
     }
-
 
     /**
      * Select a unique integer to use as encrypted value

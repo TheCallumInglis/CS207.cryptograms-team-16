@@ -1,4 +1,6 @@
 import com.google.gson.JsonObject;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -52,7 +54,7 @@ class FileService {
         try {
             FileOutputStream fileOutputStream = new FileOutputStream(file, false); // Override file if exists, otherwise create new
             BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(fileOutputStream));
-            bw.write(object.toString());bw.newLine();
+            bw.write(object.toString());
             bw.close();
 
             return true;
@@ -62,5 +64,36 @@ class FileService {
         }
 
         return false;
+    }
+
+    /**
+     * Try to open a JSON file
+     * @return JSON object, or NULL if not found
+     */
+    JSONObject loadGame() {
+
+        File file = new File(this.filepath + this.filename);
+        StringBuilder output = new StringBuilder();
+
+        try {
+            Scanner sc = new Scanner(file);
+
+            while (sc.hasNextLine()) {
+                output.append(sc.nextLine());
+            }
+
+        } catch (IOException e) { return null; }
+
+        // No file found
+        if (output.toString().equals("")) { return null; }
+
+        // Convert to JSON
+        try {
+            return new JSONObject(output.toString());
+
+        }catch (JSONException err){
+            System.out.println("Error " + err.toString());
+            return null;
+        }
     }
 }

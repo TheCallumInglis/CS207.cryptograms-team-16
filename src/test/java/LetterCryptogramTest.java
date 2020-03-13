@@ -13,7 +13,7 @@ class LetterCryptogramTest {
 
     @BeforeEach
     void setUp() {
-        cryptogram = new LetterCryptogram("cryptograms-test.txt"); // Create a cryptogram from our test file
+        cryptogram = new LetterCryptogram("games/cryptograms-test.txt"); // Create a cryptogram from our test file
         phrase = cryptogram.getPhrase();
     }
 

@@ -1,3 +1,7 @@
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
@@ -13,20 +17,43 @@ public class Game {
     private int incorrectGuesses;
     private ArrayList<String> charactersPlayed = new ArrayList<>();
 
+    private Player player;
+
     /**
      * Create a new game with the specified type
      *
      * @param cryptogramType Type of cryptogram to be played, letter or cryptogram
      * @param filepath       Path to our cryptogram puzzles
      */
-    Game(String cryptogramType, String filepath) {
+    Game(Player player, String cryptogramType, String filepath) {
         try {
+            this.player = player;
             this.filepath = filepath;
             this.cryptogram = generateCryptogram(cryptogramType);  // Make our cryptogram
 
         } catch (IllegalAccessException e) {
-            e.printStackTrace();
+            e.printStackTrace(); // @TODO  Handle this exception
         }
+    }
+
+    /**
+     * Try and resume a new game for the current player
+     * @param player Current player
+     */
+    Game(Player player) throws FileNotFoundException {
+        this.player = player;
+        String savedGameFilepath = "stateful/" + player.getUsername() + ".json";
+
+        // Try and load the game
+        FileService fileService = new FileService(savedGameFilepath);
+        JSONObject game = fileService.loadGame();
+
+        // No saved game found
+        if (game == null) { throw new FileNotFoundException("File not found"); }
+
+        // Setup The Game
+        this.cryptogram = generateCryptogram(game);
+        if (this.cryptogram == null) { throw new FileNotFoundException("Invalid game type"); }
     }
 
 
@@ -46,6 +73,41 @@ public class Game {
 
         } else {
             throw new IllegalAccessException("Please enter a valid type: 'letter' or 'number'");
+        }
+    }
+
+    /**
+     * Create a new cryptogram built from a saved JSON object
+     * @param game The JSON object from which the cryptogram should be built
+     * @return A new cryptogram
+     */
+    private Cryptogram generateCryptogram(JSONObject game) {
+
+        // Populate player guesses
+        correctGuesses = (int) game.get("correctGuesses");
+        incorrectGuesses = (int) game.get("incorrectGuesses");
+
+        // List of characters the user has made guesses for
+        JSONObject charactersPlayerArr = game.getJSONObject("CharactersUsed");
+        for (int i=0; i < charactersPlayerArr.length(); i++) {
+            String encipherd = charactersPlayerArr.get(String.valueOf(i)).toString();
+
+            // Map of the guesses the user has made
+            charactersPlayed.add(encipherd);
+            if (game.getJSONObject("Guesses").has(encipherd)) {
+                playerGameMapping.put(encipherd, game.getJSONObject("Guesses").get(encipherd).toString().toCharArray()[0]);
+            }
+        }
+
+        // Create cryptogram object
+        if (game.get("Type").equals("LetterCryptogram")) {
+            return new LetterCryptogram(game);
+
+        } else if (game.get("Type").equals("NumberCryptogram")) {
+            return  new NumberCryptogram(game);
+        } else {
+
+            return null;
         }
     }
 
@@ -154,7 +216,8 @@ public class Game {
         String input = in.nextLine();
 
         if (input.equals("save")) {
-            cryptogram.saveCryptogram(playerGameMapping, correctGuesses, incorrectGuesses, charactersPlayed);
+            // @TODO Refactor to just pass in game object
+            cryptogram.saveCryptogram(this.player, playerGameMapping, correctGuesses, incorrectGuesses, charactersPlayed);
             System.exit(0);
         }
 

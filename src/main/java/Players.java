@@ -1,3 +1,5 @@
+import com.google.gson.JsonObject;
+
 import java.io.*;
 import java.util.ArrayList;
 
@@ -51,18 +53,17 @@ public class Players {
         allPlayers.add(p);
     }
 
-    public void savePlayers(ArrayList<Player> allPlayers) throws IOException {
-        File fout = new File("../resources/players.txt");
-        FileOutputStream fos = new FileOutputStream(fout);
+    public void savePlayers(ArrayList<Player> allPlayers) {
 
-        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(fos));
-
-        for (Player p : allPlayers) {
-            bw.write(p.getUsername()+","+ p.getAccuracy()+","+p.getCryptogramsCompleted()+","+p.getCryptogramsPlayed()+","+p.getTotalGuesses());
-            bw.newLine();
+        JsonObject players = new JsonObject();
+        for (int i = 0; i < allPlayers.size(); i++) {
+            players.add(String.valueOf(i), allPlayers.get(i).toJson());
         }
 
-        bw.close();
+        FileService fileService = new FileService("players.txt");
+        System.out.println("Saving to file: " + fileService.save(players));
+
+        System.out.println(players);
     }
 
     public boolean findPlayer(Player p) {

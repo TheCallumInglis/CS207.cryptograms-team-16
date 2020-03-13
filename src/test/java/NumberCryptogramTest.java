@@ -13,7 +13,7 @@ class NumberCryptogramTest {
 
     @BeforeEach
     void setUp() {
-        cryptogram = new NumberCryptogram("cryptograms-test.txt"); // Create a cryptogram from our test file
+        cryptogram = new NumberCryptogram("games/cryptograms-test.txt"); // Create a cryptogram from our test file
         phrase = cryptogram.getPhrase();
     }
 

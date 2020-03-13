@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -8,7 +9,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CryptogramTest {
-    private static final String TEST_FILE = "cryptograms-test.txt";
+    private static final String TEST_FILE = "games/cryptograms-test.txt";
     private static final String EXPECTED_PHRASE = "This is a test!";
 
     private Cryptogram cryptogram;
@@ -71,7 +72,7 @@ class CryptogramTest {
                 }
             }
 
-            assertEquals(java.util.Optional.of(occourences), frequencies.get(o));
+            Assertions.assertEquals(occourences, (int) frequencies.get(o));
         }
     }
 

@@ -1,21 +1,18 @@
 import com.google.gson.JsonObject;
 
-import java.io.File;
-import java.io.IOException;
 import java.text.CharacterIterator;
 import java.text.StringCharacterIterator;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
-import java.util.Scanner;
 
 abstract class Cryptogram {
 
     final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"; // Available alphabet - Characters that we can encrypt
-    private static ArrayList<String> phrase; // Deciphered phrase
+    static ArrayList<String> phrase; // Deciphered phrase
 
     private static final String filepath = "src/main/resources/"; // Path to cryptogram file
-    private int numberEncipheredChars; // Number of distinct characters enciphered in this cryptogram
+    int numberEncipheredChars; // Number of distinct characters enciphered in this cryptogram
     HashMap<String, Character> cryptogramAlphabet; // Mapping from phrase to enciphered
 
     abstract public ArrayList<String> getAlphabet();
@@ -110,6 +107,10 @@ abstract class Cryptogram {
         return this.numberEncipheredChars;
     }
 
+    void setNumberEncipheredChars(int numberEncipheredChars) {
+        this.numberEncipheredChars = numberEncipheredChars;
+    }
+
 
     /**
      * Encipher a phrase and return the mappings of the numbers as a HashMap
@@ -191,25 +192,26 @@ abstract class Cryptogram {
 
     /**
      * Save the current state of the cryptogram to a file
+     * @param player The current player
      * @param playerGameMapping Mapping from Enciphered character to the players' guess for current cryptogram
      * @param correctGuesses Number of correct guesses made by the player so far
      * @param incorrectGuesses Number of incorrect guesses made by the player so far
      * @param charactersPlayed List of characters player by the player, in the order they were played
      */
-    void saveCryptogram(HashMap<String, Character> playerGameMapping, int correctGuesses, int incorrectGuesses, ArrayList<String> charactersPlayed) {
+    void saveCryptogram(Player player, HashMap<String, Character> playerGameMapping, int correctGuesses, int incorrectGuesses, ArrayList<String> charactersPlayed) {
 
-        String filename = "stateful/PLAYER_ID.json"; // @TODO Should be the a unique identifier for the player
+        String filename = "stateful/" + player.getUsername() + ".json"; // Unique identifier for the player
 
         // Create a JSON object to store current game state
         JsonObject output = new JsonObject();
-        output.addProperty("Player", "PLAYER_ID"); // @TODO Should be the a unique identifier for the player
+        output.addProperty("Player", player.getUsername());
         output.addProperty("Type", getClass().getName());
         output.addProperty("correctGuesses", correctGuesses);
         output.addProperty("incorrectGuesses", incorrectGuesses);
 
 
         // Create JSON Object for enciphered phrase & characters that the player has entered so far
-        output.add("Enciphered", arrayToJson(phrase));
+        output.add("Phrase", arrayToJson(phrase));
 
 
         // Correct Mappings, ensure we only save once
