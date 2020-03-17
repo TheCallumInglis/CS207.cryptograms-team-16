@@ -12,6 +12,8 @@ public class Player {
 
     }
 
+    // Set initial values for player instance
+
     Player(String username, int accuracy, int totalGuesses, int cryptogramsPlayed, int cryptogramsCompleted) {
         this.username = username;
         this.accuracy = accuracy;
@@ -19,6 +21,8 @@ public class Player {
         this.cryptogramsPlayed = cryptogramsPlayed;
         this.cryptogramsCompleted = cryptogramsCompleted;
     }
+
+    // Getters & setters for player class
 
     String getUsername() {
         return username;
