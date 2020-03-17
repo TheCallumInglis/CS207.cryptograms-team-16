@@ -1,4 +1,4 @@
-import org.json.JSONObject;
+//import org.json.JSONObject;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -35,25 +35,25 @@ public class Game {
         }
     }
 
-    /**
-     * Try and resume a new game for the current player
-     * @param player Current player
-     */
-    Game(Player player) throws FileNotFoundException {
-        this.player = player;
-        String savedGameFilepath = "stateful/" + player.getUsername() + ".json";
-
-        // Try and load the game
-        FileService fileService = new FileService(savedGameFilepath);
-        JSONObject game = fileService.loadGame();
-
-        // No saved game found
-        if (game == null) { throw new FileNotFoundException("File not found"); }
-
-        // Setup The Game
-        this.cryptogram = generateCryptogram(game);
-        if (this.cryptogram == null) { throw new FileNotFoundException("Invalid game type"); }
-    }
+//    /**
+//     * Try and resume a new game for the current player
+//     * @param player Current player
+//     */
+//    Game(Player player) throws FileNotFoundException {
+//        this.player = player;
+//        String savedGameFilepath = "stateful/" + player.getUsername() + ".json";
+//
+//        // Try and load the game
+//        FileService fileService = new FileService(savedGameFilepath);
+//        JSONObject game = fileService.loadGame();
+//
+//        // No saved game found
+//        if (game == null) { throw new FileNotFoundException("File not found"); }
+//
+//        // Setup The Game
+//        this.cryptogram = generateCryptogram(game);
+//        if (this.cryptogram == null) { throw new FileNotFoundException("Invalid game type"); }
+//    }
 
 
     /**
@@ -75,40 +75,40 @@ public class Game {
         }
     }
 
-    /**
-     * Create a new cryptogram built from a saved JSON object
-     * @param game The JSON object from which the cryptogram should be built
-     * @return A new cryptogram
-     */
-    private Cryptogram generateCryptogram(JSONObject game) {
-
-        // Populate player guesses
-        correctGuesses = (int) game.get("correctGuesses");
-        incorrectGuesses = (int) game.get("incorrectGuesses");
-
-        // List of characters the user has made guesses for
-        JSONObject charactersPlayerArr = game.getJSONObject("CharactersUsed");
-        for (int i=0; i < charactersPlayerArr.length(); i++) {
-            String encipherd = charactersPlayerArr.get(String.valueOf(i)).toString();
-
-            // Map of the guesses the user has made
-            charactersPlayed.add(encipherd);
-            if (game.getJSONObject("Guesses").has(encipherd)) {
-                playerGameMapping.put(encipherd, game.getJSONObject("Guesses").get(encipherd).toString().toCharArray()[0]);
-            }
-        }
-
-        // Create cryptogram object
-        if (game.get("Type").equals("LetterCryptogram")) {
-            return new LetterCryptogram(game);
-
-        } else if (game.get("Type").equals("NumberCryptogram")) {
-            return  new NumberCryptogram(game);
-        } else {
-
-            return null;
-        }
-    }
+//    /**
+//     * Create a new cryptogram built from a saved JSON object
+//     * @param game The JSON object from which the cryptogram should be built
+//     * @return A new cryptogram
+//     */
+//    private Cryptogram generateCryptogram(JSONObject game) {
+//
+//        // Populate player guesses
+//        correctGuesses = (int) game.get("correctGuesses");
+//        incorrectGuesses = (int) game.get("incorrectGuesses");
+//
+//        // List of characters the user has made guesses for
+//        JSONObject charactersPlayerArr = game.getJSONObject("CharactersUsed");
+//        for (int i=0; i < charactersPlayerArr.length(); i++) {
+//            String encipherd = charactersPlayerArr.get(String.valueOf(i)).toString();
+//
+//            // Map of the guesses the user has made
+//            charactersPlayed.add(encipherd);
+//            if (game.getJSONObject("Guesses").has(encipherd)) {
+//                playerGameMapping.put(encipherd, game.getJSONObject("Guesses").get(encipherd).toString().toCharArray()[0]);
+//            }
+//        }
+//
+//        // Create cryptogram object
+//        if (game.get("Type").equals("LetterCryptogram")) {
+//            return new LetterCryptogram(game);
+//
+//        } else if (game.get("Type").equals("NumberCryptogram")) {
+//            return  new NumberCryptogram(game);
+//        } else {
+//
+//            return null;
+//        }
+//    }
 
 
     /* Main game loop. We will keep going until the player wins the game */
@@ -214,10 +214,10 @@ public class Game {
         System.out.print("Enter a character to decipher: ");
         String input = in.nextLine();
 
-        if (input.equals("save")) {
-            cryptogram.saveCryptogram(this.player, this);
-            System.exit(0);
-        }
+//        if (input.equals("save")) {
+//            cryptogram.saveCryptogram(this.player, this);
+//            System.exit(0);
+//        }
 
         if (input.equals("undo")) {
             if (charactersPlayed.size() > 0) {

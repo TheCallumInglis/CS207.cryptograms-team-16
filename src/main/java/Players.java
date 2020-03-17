@@ -1,4 +1,4 @@
-import com.google.gson.JsonObject;
+//import com.google.gson.JsonObject;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -55,15 +55,15 @@ public class Players {
 
     public void savePlayers(ArrayList<Player> allPlayers) {
 
-        JsonObject players = new JsonObject();
-        for (int i = 0; i < allPlayers.size(); i++) {
-            players.add(String.valueOf(i), allPlayers.get(i).toJson());
-        }
-
-        FileService fileService = new FileService("players.txt");
-        System.out.println("Saving to file: " + fileService.save(players));
-
-        System.out.println(players);
+//        JsonObject players = new JsonObject();
+//        for (int i = 0; i < allPlayers.size(); i++) {
+//            players.add(String.valueOf(i), allPlayers.get(i).toJson());
+//        }
+//
+//        FileService fileService = new FileService("players.txt");
+//        System.out.println("Saving to file: " + fileService.save(players));
+//
+//        System.out.println(players);
     }
 
     public boolean findPlayer(Player p) {

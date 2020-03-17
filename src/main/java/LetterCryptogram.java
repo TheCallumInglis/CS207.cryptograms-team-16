@@ -1,38 +1,38 @@
-import com.google.gson.JsonObject;
-import org.json.JSONObject;
+//import com.google.gson.JsonObject;
+//import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 
 public class LetterCryptogram extends Cryptogram {
 
-    /**
-     * Generate a new Letter cryptogram from a saved game file
-     * @param game JSON object from which to build a game
-     */
-    LetterCryptogram(JSONObject game) {
-
-        // Enciphered phrase
-        phrase = new ArrayList<>();
-        JSONObject phraseObject = game.getJSONObject("Phrase");
-
-        for (int i=0; i < phraseObject.length(); i++) {
-            phrase.add(phraseObject.get(String.valueOf(i)).toString());
-        }
-
-        // Enciphered mappings
-        cryptogramAlphabet = new HashMap<>(); // Enciphered > Deciphered
-        for (String enciphered:phrase) {
-            if (!cryptogramAlphabet.containsKey(enciphered)) {
-                Character deciphered = game.getJSONObject("Mappings").get(enciphered).toString().toCharArray()[0];
-                cryptogramAlphabet.put(enciphered, deciphered); // Enciphered > Actual Value
-
-                if (ALPHABET.contains(deciphered.toString())) {
-                    numberEncipheredChars++; // Number of uniquely enciphered characters
-                }
-            }
-        }
-    }
+//    /**
+//     * Generate a new Letter cryptogram from a saved game file
+//     * @param game JSON object from which to build a game
+//     */
+//    LetterCryptogram(JSONObject game) {
+//
+//        // Enciphered phrase
+//        phrase = new ArrayList<>();
+//        JSONObject phraseObject = game.getJSONObject("Phrase");
+//
+//        for (int i=0; i < phraseObject.length(); i++) {
+//            phrase.add(phraseObject.get(String.valueOf(i)).toString());
+//        }
+//
+//        // Enciphered mappings
+//        cryptogramAlphabet = new HashMap<>(); // Enciphered > Deciphered
+//        for (String enciphered:phrase) {
+//            if (!cryptogramAlphabet.containsKey(enciphered)) {
+//                Character deciphered = game.getJSONObject("Mappings").get(enciphered).toString().toCharArray()[0];
+//                cryptogramAlphabet.put(enciphered, deciphered); // Enciphered > Actual Value
+//
+//                if (ALPHABET.contains(deciphered.toString())) {
+//                    numberEncipheredChars++; // Number of uniquely enciphered characters
+//                }
+//            }
+//        }
+//    }
 
     /**
      * Generate a new cryptogram from an existing file file

@@ -1,4 +1,4 @@
-import com.google.gson.JsonObject;
+//import com.google.gson.JsonObject;
 
 import java.text.CharacterIterator;
 import java.text.StringCharacterIterator;
@@ -190,66 +190,66 @@ abstract class Cryptogram {
     }
 
 
-    /**
-     * Save the current state of the cryptogram to a file
-     * @param player The current player
-     * @param game The current game instance
-     */
-    void saveCryptogram(Player player, Game game) {
+//    /**
+//     * Save the current state of the cryptogram to a file
+//     * @param player The current player
+//     * @param game The current game instance
+//     */
+//    void saveCryptogram(Player player, Game game) {
+//
+//        String filename = "stateful/" + player.getUsername() + ".json"; // Unique identifier for the player
+//
+//        // Create a JSON object to store current game state
+//        JsonObject output = new JsonObject();
+//        output.addProperty("Player", player.getUsername());
+//        output.addProperty("Type", getClass().getName());
+//        output.addProperty("correctGuesses", game.getCorrectGuesses());
+//        output.addProperty("incorrectGuesses", game.getIncorrectGuesses());
+//
+//
+//        // Create JSON Object for enciphered phrase & characters that the player has entered so far
+//        output.add("Phrase", arrayToJson(phrase));
+//
+//
+//        // Correct Mappings, ensure we only save once
+//        JsonObject mappings = new JsonObject(); // Enciphered: Correct Value
+//        for (String p:phrase) {
+//            try {
+//                mappings.addProperty(p, getPlainLetter(p));
+//            } catch (CharacterNotFoundException e){
+//                mappings.addProperty(p, p);
+//            }
+//        }
+//        output.add("Mappings", mappings);
+//
+//
+//        // Player guesses
+//        JsonObject guesses = new JsonObject(); // Enciphered: Guess
+//        game.getPlayerGameMapping().forEach(guesses::addProperty);
+//        output.add("Guesses", guesses);
+//
+//
+//        // Characters the user has played and in the order they have been played - allows for undo-ing a move
+//        output.add("CharactersUsed", arrayToJson(game.getCharactersPlayed()));
+//
+//        // Save object to file
+//        FileService fileService = new FileService(filename);
+//        System.out.println("Saving to file: " + fileService.save(output));
+//
+//        System.out.println(output.toString());
+//    }
 
-        String filename = "stateful/" + player.getUsername() + ".json"; // Unique identifier for the player
-
-        // Create a JSON object to store current game state
-        JsonObject output = new JsonObject();
-        output.addProperty("Player", player.getUsername());
-        output.addProperty("Type", getClass().getName());
-        output.addProperty("correctGuesses", game.getCorrectGuesses());
-        output.addProperty("incorrectGuesses", game.getIncorrectGuesses());
-
-
-        // Create JSON Object for enciphered phrase & characters that the player has entered so far
-        output.add("Phrase", arrayToJson(phrase));
-
-
-        // Correct Mappings, ensure we only save once
-        JsonObject mappings = new JsonObject(); // Enciphered: Correct Value
-        for (String p:phrase) {
-            try {
-                mappings.addProperty(p, getPlainLetter(p));
-            } catch (CharacterNotFoundException e){
-                mappings.addProperty(p, p);
-            }
-        }
-        output.add("Mappings", mappings);
-
-
-        // Player guesses
-        JsonObject guesses = new JsonObject(); // Enciphered: Guess
-        game.getPlayerGameMapping().forEach(guesses::addProperty);
-        output.add("Guesses", guesses);
-
-
-        // Characters the user has played and in the order they have been played - allows for undo-ing a move
-        output.add("CharactersUsed", arrayToJson(game.getCharactersPlayed()));
-
-        // Save object to file
-        FileService fileService = new FileService(filename);
-        System.out.println("Saving to file: " + fileService.save(output));
-
-        System.out.println(output.toString());
-    }
-
-    /**
-     * @param array Array of string values to be converted to a JSON object
-     * @return JSON Object of array values: Index > Value
-     */
-    private JsonObject arrayToJson(ArrayList<String> array) {
-
-        JsonObject json = new JsonObject();
-        for (int i = 0; i < array.size(); i++) {
-            json.addProperty(String.valueOf(i), array.get(i));
-        }
-
-        return json;
-    }
+//    /**
+//     * @param array Array of string values to be converted to a JSON object
+//     * @return JSON Object of array values: Index > Value
+//     */
+//    private JsonObject arrayToJson(ArrayList<String> array) {
+//
+//        JsonObject json = new JsonObject();
+//        for (int i = 0; i < array.size(); i++) {
+//            json.addProperty(String.valueOf(i), array.get(i));
+//        }
+//
+//        return json;
+//    }
 }
