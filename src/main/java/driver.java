@@ -6,7 +6,7 @@ public class driver {
     public static void main(String[] args){
 
         // @TODO We should let the user select an account or create a new account
-        Player player = new Player("PLAYER_ID", 0, 0, 0, 0);
+        Player player = new Player("PLAYER_1", 0, 0, 0, 0);
 
         System.out.println("\nYou are playing as: " + player.getUsername() + "\n");
 

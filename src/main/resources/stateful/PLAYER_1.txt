@@ -1,0 +1,8 @@
+PLAYER_1
+LetterCryptogram
+3
+1
+p|k|X|X|b| |r|b|c|X|j|!|
+p>H|k>e|X>l|X>l|b>o| > |r>W|b>o|c>r|X>l|j>d|!>!|
+p>H|X>l|b>o|r>I|
+p|b|X|r|

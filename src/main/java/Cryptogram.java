@@ -1,5 +1,3 @@
-//import com.google.gson.JsonObject;
-
 import java.text.CharacterIterator;
 import java.text.StringCharacterIterator;
 import java.util.ArrayList;
@@ -190,66 +188,111 @@ abstract class Cryptogram {
     }
 
 
-//    /**
-//     * Save the current state of the cryptogram to a file
-//     * @param player The current player
-//     * @param game The current game instance
-//     */
-//    void saveCryptogram(Player player, Game game) {
-//
-//        String filename = "stateful/" + player.getUsername() + ".json"; // Unique identifier for the player
-//
-//        // Create a JSON object to store current game state
-//        JsonObject output = new JsonObject();
-//        output.addProperty("Player", player.getUsername());
-//        output.addProperty("Type", getClass().getName());
-//        output.addProperty("correctGuesses", game.getCorrectGuesses());
-//        output.addProperty("incorrectGuesses", game.getIncorrectGuesses());
-//
-//
-//        // Create JSON Object for enciphered phrase & characters that the player has entered so far
-//        output.add("Phrase", arrayToJson(phrase));
-//
-//
-//        // Correct Mappings, ensure we only save once
-//        JsonObject mappings = new JsonObject(); // Enciphered: Correct Value
-//        for (String p:phrase) {
-//            try {
-//                mappings.addProperty(p, getPlainLetter(p));
-//            } catch (CharacterNotFoundException e){
-//                mappings.addProperty(p, p);
-//            }
-//        }
-//        output.add("Mappings", mappings);
-//
-//
-//        // Player guesses
-//        JsonObject guesses = new JsonObject(); // Enciphered: Guess
-//        game.getPlayerGameMapping().forEach(guesses::addProperty);
-//        output.add("Guesses", guesses);
-//
-//
-//        // Characters the user has played and in the order they have been played - allows for undo-ing a move
-//        output.add("CharactersUsed", arrayToJson(game.getCharactersPlayed()));
-//
-//        // Save object to file
-//        FileService fileService = new FileService(filename);
-//        System.out.println("Saving to file: " + fileService.save(output));
-//
-//        System.out.println(output.toString());
-//    }
+    /**
+     * Save the current state of the cryptogram to a file
+     * @param player The current player
+     * @param game The current game instance
+     */
+    void saveCryptogram(Player player, Game game) {
 
-//    /**
-//     * @param array Array of string values to be converted to a JSON object
-//     * @return JSON Object of array values: Index > Value
-//     */
-//    private JsonObject arrayToJson(ArrayList<String> array) {
-//
-//        JsonObject json = new JsonObject();
-//        for (int i = 0; i < array.size(); i++) {
-//            json.addProperty(String.valueOf(i), array.get(i));
-//        }
-//
-//        return json;
-//    }
+        // Filepath to where the game should be saved
+        String filename = "stateful/" + player.getUsername() + ".txt"; // Unique identifier for the player
+
+        /*
+        We need a file structure to store the game state, originally this was achieved by creating a JsonObject with
+        the current state, and saving this to a file. This was logical as it made use of an industry-standard data-
+        structure, and used a library from Google, a company everyone knows of. However, Martin advised this was not
+        OK, and as such, has been removed from the project. I've expressed by frustration and disagreement over a
+        blanket ban on the use of external libraries, particularly in a project such as this, but he decided not to
+        listen and instead tried to say it wasn't standard industry practice, when in fact it absolutely is. ~ Callum
+         */
+
+        /*
+        File Format will be:
+        [Line 1] {Username}
+        [Line 2] Cryptogram Type {Class name}
+        [Line 3] Number of {correct guesses}
+        [Line 4] Number of {incorrect guesses}
+        [Line 5] Enciphered {phrase}, pipe separated
+        [Line 6] {Enciphered} > {Deciphered} Mapping, pipe separated. Actual Mapping
+        [Line 7] {Enciphered} > {Guess} Mapping, pipe separated. Player Guesses
+        [Line 8] {charactersPlayed} by the player, pipe separated. Used to undo a move
+         */
+
+        ArrayList<String> output = new ArrayList<>();
+
+        output.add(player.getUsername()); // Line 1
+        output.add(getClass().getName()); // Line 2
+        output.add(String.valueOf(game.getCorrectGuesses())); // Line 3
+        output.add(String.valueOf(game.getIncorrectGuesses())); // Line 4
+
+        // Enciphered phrase, pipe separated
+        output.add(arrayToString(phrase)); // Line 5
+
+        // {Enciphered} > {Deciphered} Mapping
+        output.add(arrayToMappedString(phrase)); // Line 6
+
+        // {Enciphered} > {Guess} Mapping
+        output.add(playerGameMapping(game)); // Line 7
+
+        // Characters used {character}|...
+        output.add(arrayToString(game.getCharactersPlayed())); // Line 8
+
+        // Save object to file
+        FileService fileService = new FileService(filename);
+        System.out.println("Saving to file: " + fileService.save(output));
+
+        System.out.println(output.toString());
+    }
+
+    /**
+     * Takes in a mapping of enciphered > deciphered guesses
+     * @param game Current game instance
+     * @return string formatted as {enciphered}>{deciphered}|... (Pipe separated)
+     */
+    private String playerGameMapping(Game game) {
+        StringBuilder guesses = new StringBuilder();
+        HashMap<?, Character> mapping = game.getPlayerGameMapping();
+        for (String p:phrase) {
+            if (mapping.containsKey(p)) {
+                guesses.append(p).append(">").append(mapping.get(p)).append("|");
+                mapping.remove(p);
+            }
+        }
+        return guesses.toString();
+    }
+
+    /**
+     *
+     * @param phrase Enciphered phrase
+     * @return String of the format {Enciphered}>{Deciphered}|... (Pipe separated)
+     */
+    private String arrayToMappedString(ArrayList<String> phrase) {
+        StringBuilder output = new StringBuilder();
+
+        for (String p:phrase) {
+            try {
+                output.append(p).append(">").append(getPlainLetter(p)).append("|");
+            } catch (CharacterNotFoundException e) {
+                output.append(p).append(">").append(p).append("|");
+            }
+        }
+
+        return output.toString();
+    }
+
+    /**
+     * @param array Array of string values to be converted to a String
+     * @return Pipe separated string
+     */
+    private String arrayToString(ArrayList<String> array) {
+
+        StringBuilder output = new StringBuilder();
+
+        for (String s : array) {
+            output.append(s).append("|");
+        }
+
+        return output.toString();
+    }
 }

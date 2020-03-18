@@ -39,32 +39,37 @@ class FileService {
         return lines;
     }
 
-//    /**
-//     * Save a provided JSON object to the specified file
-//     * @param object JSON Object to be saved
-//     * @return If the file was created successfully
-//     */
-//    boolean save(JsonObject object) {
-//
-//        File file = new File(this.filepath + this.filename);
-//
-//        //noinspection ResultOfMethodCallIgnored
-//        file.getParentFile().mkdirs();// Ensure all parent directories are made
-//
-//        try {
-//            FileOutputStream fileOutputStream = new FileOutputStream(file, false); // Override file if exists, otherwise create new
-//            BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(fileOutputStream));
-//            bw.write(object.toString());
-//            bw.close();
-//
-//            return true;
-//
-//        } catch (IOException e) {
-//            System.out.println("An error occurred whilst trying to save the file: " + e);
-//        }
-//
-//        return false;
-//    }
+    /**
+     * Save an array of strings to the specified file
+     * @param output Array of strings to be saved, 1 index per line
+     * @return If the file was created successfully
+     */
+    boolean save(ArrayList<String> output) {
+
+        File file = new File(this.filepath + this.filename);
+
+        //noinspection ResultOfMethodCallIgnored
+        file.getParentFile().mkdirs();// Ensure all parent directories are made
+
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(file, false); // Override file if exists, otherwise create new
+            BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(fileOutputStream));
+
+            for (String s:output) {
+                bw.write(s);
+                bw.newLine();
+            }
+
+            bw.close();
+
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("An error occurred whilst trying to save the file: " + e);
+        }
+
+        return false;
+    }
 
 //    /**
 //     * Try to open a JSON file
