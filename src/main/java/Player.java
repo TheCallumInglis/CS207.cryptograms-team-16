@@ -62,12 +62,10 @@ public class Player {
         this.cryptogramsCompleted = cryptogramsCompleted;
     }
 
+
     public void updateAccuracy(int cryptogramsPlayed, int cryptogramsCompleted){
-
-        accuracy = cryptogramsCompleted * 100/ cryptogramsPlayed;
-
     }
-
+    // incremement cryptograms completed by 1.
     public void incrementCryptogramsCompleted(int cryptogramsCompleted){
         cryptogramsCompleted = cryptogramsCompleted + 1;
     }
