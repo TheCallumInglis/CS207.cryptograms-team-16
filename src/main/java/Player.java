@@ -75,6 +75,8 @@ public class Player {
         cryptogramsPlayed = cryptogramsPlayed + 1;
     }
 
+    public void incrementTotalGuesses(int totalGuesses) { totalGuesses = totalGuesses + 1; }
+
     @Override
     public String toString() {
         return  username + Game.DELIMITER +
