@@ -91,4 +91,34 @@ class FileService {
 
         return output;
     }
+
+    /**
+     * Save all players to file
+     * @param players List of players to be saved
+     * @return True if saved successfully
+     */
+    public boolean savePlayers(ArrayList<Player> players) {
+        File file = new File(this.filepath + this.filename);
+
+        //noinspection ResultOfMethodCallIgnored
+        file.getParentFile().mkdirs();// Ensure all parent directories are made
+
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(file, false); // Override file if exists, otherwise create new
+            BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(fileOutputStream));
+
+            for (Player player:players) {
+                bw.write(player.toString());
+                bw.newLine();
+            }
+
+            bw.close();
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("An error occurred whilst trying to save the file: " + e);
+        }
+
+        return false;
+    }
 }
