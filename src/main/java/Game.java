@@ -41,6 +41,8 @@ public class Game {
 //     */
 //    Game(Player player) throws FileNotFoundException {
 //        this.player = player;
+//
+//        // Filepath for this users' saved game
 //        String savedGameFilepath = "stateful/" + player.getUsername() + ".json";
 //
 //        // Try and load the game
@@ -214,10 +216,10 @@ public class Game {
         System.out.print("Enter a character to decipher: ");
         String input = in.nextLine();
 
-//        if (input.equals("save")) {
-//            cryptogram.saveCryptogram(this.player, this);
-//            System.exit(0);
-//        }
+        if (input.equals("save")) {
+            cryptogram.saveCryptogram(this.player, this);
+            System.exit(0);
+        }
 
         if (input.equals("undo")) {
             if (charactersPlayed.size() > 0) {
