@@ -1,6 +1,3 @@
-//import org.json.JSONObject;
-
-import javax.naming.CompositeName;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -171,15 +168,15 @@ public class Game {
             }
 
             // Has the user already made a guess for this character? If so, display their guess
+            // Display an extra space if playing a numeric cryptogram
             if (playerGameMapping.containsKey(character)) {
                 System.out.print(playerGameMapping.get(character));
-                displayNumericSpace(); // Display an extra space if playing a numeric cryptogram
 
             } else { // They've not yet made a guess
                 System.out.print("-");
-                displayNumericSpace(); // Display an extra space if playing a numeric cryptogram
             }
 
+            displayNumericSpace(); // Display an extra space if playing a numeric cryptogram
             displayNumericSpace(); // Display an extra space if playing a numeric cryptogram
         }
     }

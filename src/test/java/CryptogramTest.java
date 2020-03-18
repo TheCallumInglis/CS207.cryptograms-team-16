@@ -148,10 +148,6 @@ class CryptogramTest {
     @Test
     void encipherCryptogram() {
         char[] distinct = "This ate!".toCharArray();
-        ArrayList<Character> distinctChars = new ArrayList<>();
-        for (Character c:distinct) {
-            distinctChars.add(c);
-        }
 
         char[] originalChars = EXPECTED_PHRASE.toCharArray();
         ArrayList<Character> original = new ArrayList<>();

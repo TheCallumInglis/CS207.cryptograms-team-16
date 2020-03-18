@@ -5,12 +5,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class GameTest {
 
-    private Player player;
     private Game game;
 
     @BeforeEach
     void setUp() {
-        player = new Player("PLAYER_ID", 0, 0, 0, 0);
+        Player player = new Player("PLAYER_ID", 0, 0, 0, 0);
         game = new Game(player, "letter", "games/cryptograms-test.txt");
     }
 

@@ -3,7 +3,6 @@ import java.text.StringCharacterIterator;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
-import java.util.regex.Pattern;
 
 abstract class Cryptogram {
 

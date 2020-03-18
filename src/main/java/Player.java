@@ -1,5 +1,3 @@
-//import com.google.gson.JsonObject;
-
 public class Player {
 
     private String username;
