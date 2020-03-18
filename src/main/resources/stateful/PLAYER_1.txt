@@ -1,8 +1,8 @@
 PLAYER_1
-LetterCryptogram
-3
-1
-p|k|X|X|b| |r|b|c|X|j|!|
-p>H|k>e|X>l|X>l|b>o| > |r>W|b>o|c>r|X>l|j>d|!>!|
-p>H|X>l|b>o|r>I|
-p|b|X|r|
+NumberCryptogram
+6
+2
+89|97|34|34|41| |15|41|71|34|64|!|
+89>H|97>e|34>l|34>l|41>o| > |15>W|41>o|71>r|34>l|64>d|!>!|
+89>H|34>l|41>o|15>W|71>r|64>d|
+|89|15|71|64|34|41|

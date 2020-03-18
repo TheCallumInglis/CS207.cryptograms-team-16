@@ -1,7 +1,3 @@
-//import com.google.gson.JsonObject;
-//import org.json.JSONException;
-//import org.json.JSONObject;
-
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -71,34 +67,58 @@ class FileService {
         return false;
     }
 
-//    /**
-//     * Try to open a JSON file
-//     * @return JSON object, or NULL if not found
-//     */
-//    JSONObject loadGame() {
-//
-//        File file = new File(this.filepath + this.filename);
-//        StringBuilder output = new StringBuilder();
-//
-//        try {
-//            Scanner sc = new Scanner(file);
-//
-//            while (sc.hasNextLine()) {
-//                output.append(sc.nextLine());
-//            }
-//
-//        } catch (IOException e) { return null; }
-//
-//        // No file found
-//        if (output.toString().equals("")) { return null; }
-//
-//        // Convert to JSON
-//        try {
-//            return new JSONObject(output.toString());
-//
-//        }catch (JSONException err){
-//            System.out.println("Error " + err.toString());
-//            return null;
-//        }
-//    }
+    /**
+     * Try to open a saved game file
+     * @return Array of lines from the file, or NULL if not found
+     */
+    ArrayList<String> loadGame() {
+
+        File file = new File(this.filepath + this.filename);
+        ArrayList<String> output = new ArrayList<>();
+
+        try {
+            Scanner sc = new Scanner(file);
+
+            while (sc.hasNextLine()) {
+                output.add(sc.nextLine());
+            }
+
+        // File not found, or error parsing the file
+        } catch (IOException e) { return null; }
+
+        // Something went wrong whilst reading the file
+        if (output.size() != 8) { return null; }
+
+        return output;
+    }
+
+    /**
+     * Save all players to file
+     * @param players List of players to be saved
+     * @return True if saved successfully
+     */
+    public boolean savePlayers(ArrayList<Player> players) {
+        File file = new File(this.filepath + this.filename);
+
+        //noinspection ResultOfMethodCallIgnored
+        file.getParentFile().mkdirs();// Ensure all parent directories are made
+
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(file, false); // Override file if exists, otherwise create new
+            BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(fileOutputStream));
+
+            for (Player player:players) {
+                bw.write(player.toString());
+                bw.newLine();
+            }
+
+            bw.close();
+            return true;
+
+        } catch (IOException e) {
+            System.out.println("An error occurred whilst trying to save the file: " + e);
+        }
+
+        return false;
+    }
 }

@@ -9,12 +9,11 @@ import static org.junit.jupiter.api.Assertions.*;
 class NumberCryptogramTest {
 
     private Cryptogram cryptogram;
-    private ArrayList<String> phrase;
 
     @BeforeEach
     void setUp() {
         cryptogram = new NumberCryptogram("games/cryptograms-test.txt"); // Create a cryptogram from our test file
-        phrase = cryptogram.getPhrase();
+        ArrayList<String> phrase = cryptogram.getPhrase();
     }
 
 

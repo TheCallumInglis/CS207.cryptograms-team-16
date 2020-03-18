@@ -209,15 +209,15 @@ abstract class Cryptogram {
 
         /*
         File Format will be:
-        [Line 1] {Username}
-        [Line 2] Cryptogram Type {Class name}
-        [Line 3] Number of {correct guesses}
-        [Line 4] Number of {incorrect guesses}
-        [Line 5] Enciphered {phrase}, pipe separated
-        [Line 6] {Enciphered} > {Deciphered} Mapping, pipe separated. Actual Mapping
-        [Line 7] {Enciphered} > {Guess} Mapping, pipe separated. Player Guesses
-        [Line 8] {charactersPlayed} by the player, pipe separated. Used to undo a move
-         */
+        [Line 0] {Username}
+        [Line 1] Cryptogram Type {Class name}
+        [Line 2] Number of {correct guesses}
+        [Line 3] Number of {incorrect guesses}
+        [Line 4] Enciphered {phrase}, pipe separated
+        [Line 5] {Enciphered} > {Deciphered} Mapping, pipe separated. Actual Mapping
+        [Line 6] {Enciphered} > {Guess} Mapping, pipe separated. Player Guesses
+        [Line 7] {charactersPlayed} by the player, pipe separated. Used to undo a move
+        */
 
         ArrayList<String> output = new ArrayList<>();
 
@@ -255,7 +255,7 @@ abstract class Cryptogram {
         HashMap<?, Character> mapping = game.getPlayerGameMapping();
         for (String p:phrase) {
             if (mapping.containsKey(p)) {
-                guesses.append(p).append(">").append(mapping.get(p)).append("|");
+                guesses.append(p).append(">").append(mapping.get(p)).append(Game.DELIMITER);
                 mapping.remove(p);
             }
         }
@@ -272,9 +272,9 @@ abstract class Cryptogram {
 
         for (String p:phrase) {
             try {
-                output.append(p).append(">").append(getPlainLetter(p)).append("|");
+                output.append(p).append(">").append(getPlainLetter(p)).append(Game.DELIMITER);
             } catch (CharacterNotFoundException e) {
-                output.append(p).append(">").append(p).append("|");
+                output.append(p).append(">").append(p).append(Game.DELIMITER);
             }
         }
 
@@ -290,7 +290,7 @@ abstract class Cryptogram {
         StringBuilder output = new StringBuilder();
 
         for (String s : array) {
-            output.append(s).append("|");
+            output.append(s).append(Game.DELIMITER);
         }
 
         return output.toString();

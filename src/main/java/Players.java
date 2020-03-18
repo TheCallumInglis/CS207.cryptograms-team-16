@@ -1,6 +1,3 @@
-//import com.google.gson.JsonObject;
-
-import java.io.*;
 import java.util.ArrayList;
 
 public class Players {
@@ -54,20 +51,14 @@ public class Players {
     }
 
     public void savePlayers(ArrayList<Player> allPlayers) {
+        String filename = "stateful/players.txt";
 
-//        JsonObject players = new JsonObject();
-//        for (int i = 0; i < allPlayers.size(); i++) {
-//            players.add(String.valueOf(i), allPlayers.get(i).toJson());
-//        }
-//
-//        FileService fileService = new FileService("players.txt");
-//        System.out.println("Saving to file: " + fileService.save(players));
-//
-//        System.out.println(players);
+        // Save object to file
+        FileService fileService = new FileService(filename);
+        System.out.println("Saving to file: " + fileService.savePlayers(allPlayers));
     }
 
     public boolean findPlayer(Player p) {
-
-        return ( allPlayers.contains(p) );
+        return allPlayers.contains(p);
     }
 }

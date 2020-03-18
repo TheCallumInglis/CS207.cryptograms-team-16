@@ -1,5 +1,3 @@
-//import com.google.gson.JsonObject;
-
 public class Player {
 
     private String username;
@@ -78,19 +76,13 @@ public class Player {
         cryptogramsPlayed = cryptogramsPlayed + 1;
     }
 
-//    /**
-//     * @return JSON Object for this player
-//     */
-//    JsonObject toJson() {
-//        JsonObject jsonObject = new JsonObject();
-//
-//        jsonObject.addProperty("username", this.getUsername());
-//        jsonObject.addProperty("accuracy", this.getAccuracy());
-//        jsonObject.addProperty("cryptogramsCompleted", this.getCryptogramsCompleted());
-//        jsonObject.addProperty("cryptogramsPlayed", this.getCryptogramsPlayed());
-//        jsonObject.addProperty("totalGuesses", this.getTotalGuesses());
-//
-//        return jsonObject;
-//    }
+    @Override
+    public String toString() {
+        return  username + Game.DELIMITER +
+                accuracy + Game.DELIMITER +
+                totalGuesses + Game.DELIMITER +
+                cryptogramsPlayed + Game.DELIMITER +
+                cryptogramsCompleted;
+    }
 
 }
