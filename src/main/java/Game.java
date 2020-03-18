@@ -1,7 +1,9 @@
 //import org.json.JSONObject;
 
+import javax.naming.CompositeName;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -15,6 +17,9 @@ public class Game {
     private int correctGuesses;
     private int incorrectGuesses;
     private ArrayList<String> charactersPlayed = new ArrayList<>();
+
+    public final static String ESCAPE_DELIMITER = "\\|";
+    public final static String DELIMITER = "|";
 
     private Player player;
 
@@ -35,27 +40,27 @@ public class Game {
         }
     }
 
-//    /**
-//     * Try and resume a new game for the current player
-//     * @param player Current player
-//     */
-//    Game(Player player) throws FileNotFoundException {
-//        this.player = player;
-//
-//        // Filepath for this users' saved game
-//        String savedGameFilepath = "stateful/" + player.getUsername() + ".json";
-//
-//        // Try and load the game
-//        FileService fileService = new FileService(savedGameFilepath);
-//        JSONObject game = fileService.loadGame();
-//
-//        // No saved game found
-//        if (game == null) { throw new FileNotFoundException("File not found"); }
-//
-//        // Setup The Game
-//        this.cryptogram = generateCryptogram(game);
-//        if (this.cryptogram == null) { throw new FileNotFoundException("Invalid game type"); }
-//    }
+    /**
+     * Try and resume a new game for the current player
+     * @param player Current player
+     */
+    Game(Player player) throws FileNotFoundException {
+        this.player = player;
+
+        // Filepath for this users' saved game
+        String savedGameFilepath = "stateful/" + player.getUsername() + ".txt";
+
+        // Try and load the game
+        FileService fileService = new FileService(savedGameFilepath);
+        ArrayList<String> game = fileService.loadGame();
+
+        // No saved game found
+        if (game == null) { throw new FileNotFoundException("File not found"); }
+
+        // Setup The Game
+        this.cryptogram = generateCryptogram(game);
+        if (this.cryptogram == null) { throw new FileNotFoundException("Invalid game type"); }
+    }
 
 
     /**
@@ -77,40 +82,56 @@ public class Game {
         }
     }
 
-//    /**
-//     * Create a new cryptogram built from a saved JSON object
-//     * @param game The JSON object from which the cryptogram should be built
-//     * @return A new cryptogram
-//     */
-//    private Cryptogram generateCryptogram(JSONObject game) {
-//
-//        // Populate player guesses
-//        correctGuesses = (int) game.get("correctGuesses");
-//        incorrectGuesses = (int) game.get("incorrectGuesses");
-//
-//        // List of characters the user has made guesses for
-//        JSONObject charactersPlayerArr = game.getJSONObject("CharactersUsed");
-//        for (int i=0; i < charactersPlayerArr.length(); i++) {
-//            String encipherd = charactersPlayerArr.get(String.valueOf(i)).toString();
-//
-//            // Map of the guesses the user has made
-//            charactersPlayed.add(encipherd);
-//            if (game.getJSONObject("Guesses").has(encipherd)) {
-//                playerGameMapping.put(encipherd, game.getJSONObject("Guesses").get(encipherd).toString().toCharArray()[0]);
-//            }
-//        }
-//
-//        // Create cryptogram object
-//        if (game.get("Type").equals("LetterCryptogram")) {
-//            return new LetterCryptogram(game);
-//
-//        } else if (game.get("Type").equals("NumberCryptogram")) {
-//            return  new NumberCryptogram(game);
-//        } else {
-//
-//            return null;
-//        }
-//    }
+    /**
+     * Create a new cryptogram built from a saved instance
+     * @param game The array from which the cryptogram should be built
+     * @return A new cryptogram
+     */
+    private Cryptogram generateCryptogram(ArrayList<String> game) {
+
+        /*
+        File Format will be:
+        [Line 0] {Username}
+        [Line 1] Cryptogram Type {Class name}
+        [Line 2] Number of {correct guesses}
+        [Line 3] Number of {incorrect guesses}
+        [Line 4] Enciphered {phrase}, pipe separated
+        [Line 5] {Enciphered} > {Deciphered} Mapping, pipe separated. Actual Mapping
+        [Line 6] {Enciphered} > {Guess} Mapping, pipe separated. Player Guesses
+        [Line 7] {charactersPlayed} by the player, pipe separated. Used to undo a move
+         */
+
+        // Populate player guesses (Line 2 & 3)
+        correctGuesses = Integer.parseInt(game.get(2));
+        incorrectGuesses = Integer.parseInt(game.get(3));
+
+        // charactersPlayed by the user (Line 7)
+        ArrayList<String> charactersPlayedArr = new ArrayList<>(Arrays.asList(game.get(7).split(ESCAPE_DELIMITER)));
+
+        // List of characters the user has made guesses for (Line 6)
+        charactersPlayed.addAll(charactersPlayedArr);
+
+        // Player game mappings - Guesses that the user has already made {enciphered} > {deciphered}
+        ArrayList<String> line6 = new ArrayList<>(Arrays.asList(game.get(6).split(ESCAPE_DELIMITER)));
+
+        for (String guess:line6) {
+            if (!guess.equals("")) {
+                String[] guessParsed = guess.split(">"); // Split {enciphered}>{deciphered} to {enciphered} and {deciphered}
+                this.playerGameMapping.put(guessParsed[0], guessParsed[1].charAt(0));
+            }
+        }
+
+        // Create cryptogram object
+        if (game.get(1).equals("LetterCryptogram")) {
+            return new LetterCryptogram(game);
+
+        } else if (game.get(1).equals("NumberCryptogram")) {
+            return  new NumberCryptogram(game);
+
+        } else {
+            return null;
+        }
+    }
 
 
     /* Main game loop. We will keep going until the player wins the game */
@@ -218,6 +239,10 @@ public class Game {
 
         if (input.equals("save")) {
             cryptogram.saveCryptogram(this.player, this);
+            System.exit(0);
+        }
+
+        if (input.equals("exit")) {
             System.exit(0);
         }
 

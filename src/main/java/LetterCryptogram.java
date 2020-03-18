@@ -1,38 +1,45 @@
-//import com.google.gson.JsonObject;
-//import org.json.JSONObject;
-
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 
 public class LetterCryptogram extends Cryptogram {
 
-//    /**
-//     * Generate a new Letter cryptogram from a saved game file
-//     * @param game JSON object from which to build a game
-//     */
-//    LetterCryptogram(JSONObject game) {
-//
-//        // Enciphered phrase
-//        phrase = new ArrayList<>();
-//        JSONObject phraseObject = game.getJSONObject("Phrase");
-//
-//        for (int i=0; i < phraseObject.length(); i++) {
-//            phrase.add(phraseObject.get(String.valueOf(i)).toString());
-//        }
-//
-//        // Enciphered mappings
-//        cryptogramAlphabet = new HashMap<>(); // Enciphered > Deciphered
-//        for (String enciphered:phrase) {
-//            if (!cryptogramAlphabet.containsKey(enciphered)) {
-//                Character deciphered = game.getJSONObject("Mappings").get(enciphered).toString().toCharArray()[0];
-//                cryptogramAlphabet.put(enciphered, deciphered); // Enciphered > Actual Value
-//
-//                if (ALPHABET.contains(deciphered.toString())) {
-//                    numberEncipheredChars++; // Number of uniquely enciphered characters
-//                }
-//            }
-//        }
-//    }
+    /**
+     * Generate a new Letter cryptogram from a saved game file
+     * @param game ArrayList from which to build a game
+     */
+    LetterCryptogram(ArrayList<String> game) {
+
+        /*
+        File Format will be:
+        [Line 0] {Username}
+        [Line 1] Cryptogram Type {Class name}
+        [Line 2] Number of {correct guesses}
+        [Line 3] Number of {incorrect guesses}
+        [Line 4] Enciphered {phrase}, pipe separated
+        [Line 5] {Enciphered} > {Deciphered} Mapping, pipe separated. Actual Mapping
+        [Line 6] {Enciphered} > {Guess} Mapping, pipe separated. Player Guesses
+        [Line 7] {charactersPlayed} by the player, pipe separated. Used to undo a move
+         */
+
+        // Enciphered phrase (Line 4)
+        phrase = new ArrayList<>(Arrays.asList(game.get(4).split(Game.ESCAPE_DELIMITER)));
+
+        // Enciphered mappings {enciphered} > {deciphered} (Line 5)
+        cryptogramAlphabet = new HashMap<>(); // Enciphered > Deciphered
+        ArrayList<String> line5 = new ArrayList<>(Arrays.asList(game.get(5).split(Game.ESCAPE_DELIMITER)));
+        for (String mapping:line5) {
+            String[] mappingParsed = mapping.split(">"); // Split {enciphered}>{deciphered} to {enciphered} and {deciphered}
+
+            if (!cryptogramAlphabet.containsKey(mappingParsed[0])) { // Check it does not already exist in the mapping
+                cryptogramAlphabet.put(mappingParsed[0], mappingParsed[1].charAt(0));
+
+                if (ALPHABET.contains(mappingParsed[1])) {
+                    numberEncipheredChars++; // Number of uniquely enciphered characters
+                }
+            }
+        }
+    }
 
     /**
      * Generate a new cryptogram from an existing file file

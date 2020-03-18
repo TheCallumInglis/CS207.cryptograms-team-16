@@ -20,19 +20,19 @@ public class driver {
         Game game = null;
 
         // Resume game?
-//        System.out.print("Would you like to resume [1] a previous game or create a new [2] game? ");
+        System.out.print("Would you like to resume [1] a previous game or create a new [2] game? ");
 
-        boolean resume = false; // @TODO Temp
-//        if (resume = in.nextLine().toCharArray()[0] == '1') { // Attempt to resume the game
-//            try {
-//                game = new Game(player);
-//                System.out.println("Game successfully loaded from file!");
-//
-//            } catch (FileNotFoundException e) {
-//                System.out.println("Error: Could not resume a game; We will now create a new game: " + e.getMessage() + "\n");
-//                resume = false;
-//            }
-//        }
+        boolean resume;
+        if (resume = in.nextLine().toCharArray()[0] == '1') { // Attempt to resume the game
+            try {
+                game = new Game(player);
+                System.out.println("Game successfully loaded from file!");
+
+            } catch (FileNotFoundException e) {
+                System.out.println("Error: Could not resume a game; We will now create a new game: " + e.getMessage() + "\n");
+                resume = false;
+            }
+        }
 
         if (!resume) { // Create a new game
             System.out.print("Would you like to play with the test [1] or demo [2] dataset? ");
