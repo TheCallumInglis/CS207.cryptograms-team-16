@@ -1,3 +1,4 @@
+import java.io.File;
 import java.util.ArrayList;
 
 public class Players {
@@ -7,8 +8,11 @@ public class Players {
     private ArrayList<Integer> allPlayersCryptogramsPlayed;
     private ArrayList<Integer> allPlayersCryptogramsCompleted;
 
+    /**
+     * Load all players from file
+     */
     public Players(){
-
+        loadPlayers();
     }
 
     public Players(ArrayList<Player> allPlayers, ArrayList<Integer> allPlayersAccuracy, ArrayList<Integer> allPlayersCryptogramsPlayed, ArrayList<Integer> allPlayersCryptogramsCompleted) {
@@ -65,17 +69,44 @@ public class Players {
     public boolean findPlayer(Player p) {
         return allPlayers.contains(p);
     }
+
+
+    /**
+     * Provided a username, return the player that matches that username. If player does not exist, create a new player
+     * @param username Username to search
+     * @return Player object
+     */
     public Player isPlayer(String username) {
 
-        if(allPlayers == null){
-            return null;
-        } else {
-            for (Player p : allPlayers) {
-                if (p.getUsername().equals(username)) {
-                    return p;
-                }
+        for (Player player : allPlayers) {
+            if (player.getUsername().equals(username)) {
+                return player;
             }
-            return null;
+        }
+
+        // Player doesn't exist
+        return new Player(username, 0,0,0,0);
+    }
+
+    public void loadPlayers() {
+        FileService fileService = new FileService("stateful/players.txt");
+        ArrayList<String> players = fileService.loadFile();
+        allPlayers = new ArrayList<>();
+
+        for (String playerString:players) {
+            String[] tokens = playerString.split(Game.ESCAPE_DELIMITER);
+
+            this.allPlayers.add(
+                    new Player(
+                            tokens[0], // Username
+                            0,
+                            0,
+                            0,
+                            0
+                    )
+            );
         }
     }
+
+
 }

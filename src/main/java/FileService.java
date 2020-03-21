@@ -68,10 +68,10 @@ class FileService {
     }
 
     /**
-     * Try to open a saved game file
+     * Read a file line-by-line
      * @return Array of lines from the file, or NULL if not found
      */
-    ArrayList<String> loadGame() {
+    ArrayList<String> loadFile() {
 
         File file = new File(this.filepath + this.filename);
         ArrayList<String> output = new ArrayList<>();
@@ -85,9 +85,6 @@ class FileService {
 
         // File not found, or error parsing the file
         } catch (IOException e) { return null; }
-
-        // Something went wrong whilst reading the file
-        if (output.size() != 8) { return null; }
 
         return output;
     }

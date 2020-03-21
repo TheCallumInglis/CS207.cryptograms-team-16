@@ -49,7 +49,7 @@ public class Game {
 
         // Try and load the game
         FileService fileService = new FileService(savedGameFilepath);
-        ArrayList<String> game = fileService.loadGame();
+        ArrayList<String> game = fileService.loadFile();
 
         // No saved game found
         if (game == null) { throw new FileNotFoundException("File not found"); }

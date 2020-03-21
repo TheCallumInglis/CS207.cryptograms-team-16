@@ -13,31 +13,29 @@ public class driver {
         // Get user inputs
         Scanner in = new Scanner(System.in);
         Players players = new Players();
-        boolean isExistingPlayer = false;
 
         System.out.print("Please enter a username: ");
         String username = in.nextLine();
 
-            if(players.isPlayer(username)!=null){
-                isExistingPlayer = true;
-            }
+        // Check if this player exists - If player does not exist then we create a new player
+        Player player = players.isPlayer(username);
         
-        if(!isExistingPlayer){
-            try {
-                File myObj = new File("src/main/resources/stateful/" + username + ".txt");
-                if (myObj.createNewFile()) {
-                    System.out.println("File created: " + myObj.getName());
-                } else {
-                    System.out.println("File already exists.");
-                }
-            } catch (IOException e) {
-                System.out.println("An error occurred.");
-                e.printStackTrace();
-            }
-        }
-        
-
-        Player player = new Player(username, 0, 0, 0, 0);
+//        if(!isExistingPlayer){
+//            try {
+//                File myObj = new File("src/main/resources/stateful/" + username + ".txt");
+//                if (myObj.createNewFile()) {
+//                    System.out.println("File created: " + myObj.getName());
+//                } else {
+//                    System.out.println("File already exists.");
+//                }
+//            } catch (IOException e) {
+//                System.out.println("An error occurred.");
+//                e.printStackTrace();
+//            }
+//        }
+//
+//
+//        Player player = new Player(username, 0, 0, 0, 0);
 
         System.out.println("\nYou are playing as: " + player.getUsername() + "\n");
 
