@@ -1,4 +1,7 @@
+import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class driver {
@@ -6,7 +9,33 @@ public class driver {
     public static void main(String[] args){
 
         // @TODO We should let the user select an account or create a new account
-        Player player = new Player("PLAYER_1", 0, 0, 0, 0);
+
+        // Get user inputs
+        Scanner in = new Scanner(System.in);
+        Players players = new Players();
+
+        System.out.print("Please enter a username: ");
+        String username = in.nextLine();
+
+        // Check if this player exists - If player does not exist then we create a new player
+        Player player = players.isPlayer(username);
+        
+//        if(!isExistingPlayer){
+//            try {
+//                File myObj = new File("src/main/resources/stateful/" + username + ".txt");
+//                if (myObj.createNewFile()) {
+//                    System.out.println("File created: " + myObj.getName());
+//                } else {
+//                    System.out.println("File already exists.");
+//                }
+//            } catch (IOException e) {
+//                System.out.println("An error occurred.");
+//                e.printStackTrace();
+//            }
+//        }
+//
+//
+//        Player player = new Player(username, 0, 0, 0, 0);
 
         System.out.println("\nYou are playing as: " + player.getUsername() + "\n");
 
@@ -15,8 +44,6 @@ public class driver {
                 "To undo a guess, you can either enter the letter/number you guessed for, and the guess you made again; or type \"undo\" when asked for a character to decipher.\n" +
                 "You can save the game at any point by typing \"save\" when asked for a character to decipher\n\n");
 
-        // Get user inputs
-        Scanner in = new Scanner(System.in);
         Game game = null;
 
         // Resume game?
@@ -62,5 +89,12 @@ public class driver {
 
         game.running();
     }
+
+    public void createNewFile(String username){
+
+
+
+    }
+
 
 }

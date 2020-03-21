@@ -68,10 +68,10 @@ class FileService {
     }
 
     /**
-     * Try to open a saved game file
+     * Read a file line-by-line
      * @return Array of lines from the file, or NULL if not found
      */
-    ArrayList<String> loadGame() {
+    ArrayList<String> loadFile() {
 
         File file = new File(this.filepath + this.filename);
         ArrayList<String> output = new ArrayList<>();
@@ -85,9 +85,6 @@ class FileService {
 
         // File not found, or error parsing the file
         } catch (IOException e) { return null; }
-
-        // Something went wrong whilst reading the file
-        if (output.size() != 8) { return null; }
 
         return output;
     }
@@ -122,3 +119,15 @@ class FileService {
         return false;
     }
 }
+
+ /*
+        File Format will be:
+        [Line 0] {Username}
+        [Line 1] Cryptogram Type {Class name}
+        [Line 2] Number of {correct guesses}
+        [Line 3] Number of {incorrect guesses}
+        [Line 4] Enciphered {phrase}, pipe separated
+        [Line 5] {Enciphered} > {Deciphered} Mapping, pipe separated. Actual Mapping
+        [Line 6] {Enciphered} > {Guess} Mapping, pipe separated. Player Guesses
+        [Line 7] {charactersPlayed} by the player, pipe separated. Used to undo a move
+         */
