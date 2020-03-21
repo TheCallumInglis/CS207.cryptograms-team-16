@@ -13,6 +13,8 @@ public class Game {
     private HashMap<String, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
     private int correctGuesses;
     private int incorrectGuesses;
+    private int totalGuesses;
+    private double accuracy;
     private ArrayList<String> charactersPlayed = new ArrayList<>();
 
     public final static String ESCAPE_DELIMITER = "\\|";
@@ -102,6 +104,7 @@ public class Game {
         correctGuesses = Integer.parseInt(game.get(2));
         incorrectGuesses = Integer.parseInt(game.get(3));
 
+
         // charactersPlayed by the user (Line 7)
         ArrayList<String> charactersPlayedArr = new ArrayList<>(Arrays.asList(game.get(7).split(ESCAPE_DELIMITER)));
 
@@ -138,12 +141,15 @@ public class Game {
             displayGuesses();
             checkWon();
 
+
             if (playing) {
                 enterLetter(); // Get a user input
             }
         }
-
+        totalGuesses = correctGuesses + incorrectGuesses;
+        accuracy = Math.round(((correctGuesses/totalGuesses)*100));
         System.out.println("\nCongrats! You've won\n" + correctGuesses + " Correct guesses\n" + incorrectGuesses + " Incorrect Guesses");
+        System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy: " + accuracy + "%");
         System.exit(0);
     }
 
