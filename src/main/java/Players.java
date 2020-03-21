@@ -7,6 +7,10 @@ public class Players {
     private ArrayList<Integer> allPlayersCryptogramsPlayed;
     private ArrayList<Integer> allPlayersCryptogramsCompleted;
 
+    public Players(){
+
+    }
+
     public Players(ArrayList<Player> allPlayers, ArrayList<Integer> allPlayersAccuracy, ArrayList<Integer> allPlayersCryptogramsPlayed, ArrayList<Integer> allPlayersCryptogramsCompleted) {
         this.allPlayers = allPlayers;
         this.allPlayersAccuracy = allPlayersAccuracy;
@@ -60,5 +64,18 @@ public class Players {
 
     public boolean findPlayer(Player p) {
         return allPlayers.contains(p);
+    }
+    public Player isPlayer(String username) {
+
+        if(allPlayers == null){
+            return null;
+        } else {
+            for (Player p : allPlayers) {
+                if (p.getUsername().equals(username)) {
+                    return p;
+                }
+            }
+            return null;
+        }
     }
 }

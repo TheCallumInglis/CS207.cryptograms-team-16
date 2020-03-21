@@ -1,4 +1,7 @@
+import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class driver {
@@ -9,11 +12,31 @@ public class driver {
 
         // Get user inputs
         Scanner in = new Scanner(System.in);
-
-        boolean loginOrLoad = false;
+        Players players = new Players();
+        boolean isExistingPlayer = false;
 
         System.out.print("Please enter a username: ");
-        String username = in.nextLine().toString();
+        String username = in.nextLine();
+
+            if(players.isPlayer(username)!=null){
+                isExistingPlayer = true;
+            }
+        
+        if(!isExistingPlayer){
+            try {
+                File myObj = new File("src/main/resources/stateful/" + username + ".txt");
+                if (myObj.createNewFile()) {
+                    System.out.println("File created: " + myObj.getName());
+                } else {
+                    System.out.println("File already exists.");
+                }
+            } catch (IOException e) {
+                System.out.println("An error occurred.");
+                e.printStackTrace();
+            }
+        }
+        
+
         Player player = new Player(username, 0, 0, 0, 0);
 
         System.out.println("\nYou are playing as: " + player.getUsername() + "\n");
@@ -68,5 +91,12 @@ public class driver {
 
         game.running();
     }
+
+    public void createNewFile(String username){
+
+
+
+    }
+
 
 }
