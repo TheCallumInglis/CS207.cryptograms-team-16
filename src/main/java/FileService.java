@@ -122,3 +122,15 @@ class FileService {
         return false;
     }
 }
+
+ /*
+        File Format will be:
+        [Line 0] {Username}
+        [Line 1] Cryptogram Type {Class name}
+        [Line 2] Number of {correct guesses}
+        [Line 3] Number of {incorrect guesses}
+        [Line 4] Enciphered {phrase}, pipe separated
+        [Line 5] {Enciphered} > {Deciphered} Mapping, pipe separated. Actual Mapping
+        [Line 6] {Enciphered} > {Guess} Mapping, pipe separated. Player Guesses
+        [Line 7] {charactersPlayed} by the player, pipe separated. Used to undo a move
+         */

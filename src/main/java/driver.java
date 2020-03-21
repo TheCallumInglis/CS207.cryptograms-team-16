@@ -6,7 +6,15 @@ public class driver {
     public static void main(String[] args){
 
         // @TODO We should let the user select an account or create a new account
-        Player player = new Player("PLAYER_1", 0, 0, 0, 0);
+
+        // Get user inputs
+        Scanner in = new Scanner(System.in);
+
+        boolean loginOrLoad = false;
+
+        System.out.print("Please enter a username: ");
+        String username = in.nextLine().toString();
+        Player player = new Player(username, 0, 0, 0, 0);
 
         System.out.println("\nYou are playing as: " + player.getUsername() + "\n");
 
@@ -15,8 +23,6 @@ public class driver {
                 "To undo a guess, you can either enter the letter/number you guessed for, and the guess you made again; or type \"undo\" when asked for a character to decipher.\n" +
                 "You can save the game at any point by typing \"save\" when asked for a character to decipher\n\n");
 
-        // Get user inputs
-        Scanner in = new Scanner(System.in);
         Game game = null;
 
         // Resume game?
