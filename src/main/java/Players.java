@@ -75,7 +75,7 @@ public class Players {
      * @param username Username to search
      * @return Player object
      */
-    public Player isPlayer(String username) {
+    Player isPlayer(String username) {
 
         FileService fileService = new FileService("stateful/players.txt");
         for (Player player : allPlayers) {
@@ -99,7 +99,13 @@ public class Players {
             for (String playerString : players) {
                 String[] tokens = playerString.split(Game.ESCAPE_DELIMITER);
 
-                assert(tokens.length == 6); // @TODO replace with proper error handling
+                if (tokens.length != 6) {
+                    System.out.println("Failed to load: " + playerString + "\n" +
+                            "As it could not be correctly parsed. Please Check the players file for errors\n" +
+                            "Expected 6 attributes, but found " + tokens.length + "\n");
+
+                    continue;
+                }
 
                 this.allPlayers.add(
                         new Player(

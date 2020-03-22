@@ -23,9 +23,7 @@ public class Player {
     }
 
     String getAccuracy() {
-        if (totalGuesses == 0) {
-            return "0%";
-        }
+        if (totalGuesses == 0) { return "0%"; }
 
         DecimalFormat decimalFormat = new DecimalFormat("#.00");
         return decimalFormat.format(((double) correctGuesses/ (double) totalGuesses)*100) + "%";
@@ -33,15 +31,11 @@ public class Player {
 
     int getCorrectGuesses() { return correctGuesses;}
 
-    public void setAccuracy(int accuracy) {
-        this.accuracy = accuracy;
-    }
-
     int getTotalGuesses() {
         return totalGuesses;
     }
 
-    public void setTotalGuesses(int totalGuesses) {
+    void setTotalGuesses(int totalGuesses) {
         this.totalGuesses = totalGuesses;
     }
 
@@ -49,7 +43,7 @@ public class Player {
         return cryptogramsPlayed;
     }
 
-    public void setCryptogramsPlayed(int cryptogramsPlayed) {
+    void setCryptogramsPlayed(int cryptogramsPlayed) {
         this.cryptogramsPlayed = cryptogramsPlayed;
     }
 
@@ -57,7 +51,7 @@ public class Player {
         return cryptogramsCompleted;
     }
 
-    public void setCryptogramsCompleted(int cryptogramsCompleted) {
+    void setCryptogramsCompleted(int cryptogramsCompleted) {
         this.cryptogramsCompleted = cryptogramsCompleted;
     }
 
