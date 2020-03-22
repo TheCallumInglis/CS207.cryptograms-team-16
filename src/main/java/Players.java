@@ -1,4 +1,3 @@
-import java.io.File;
 import java.util.ArrayList;
 
 public class Players {
@@ -124,8 +123,8 @@ public class Players {
                     break;
                 }
             }
+
             FileService fileService = new FileService("stateful/players.txt");
             fileService.savePlayers(allPlayers);
-
         }
 }

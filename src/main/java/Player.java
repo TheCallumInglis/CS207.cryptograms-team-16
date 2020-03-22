@@ -1,4 +1,3 @@
-import java.io.File;
 import java.text.DecimalFormat;
 
 public class Player {
@@ -21,10 +20,6 @@ public class Player {
 
     String getUsername() {
         return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
     }
 
     String getAccuracy() {

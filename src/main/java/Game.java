@@ -1,4 +1,5 @@
 import java.io.FileNotFoundException;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -13,8 +14,6 @@ public class Game {
     private HashMap<String, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
     private int correctGuesses;
     private int incorrectGuesses;
-    private int totalGuesses;
-    private double guessAccuracy;
     private ArrayList<String> charactersPlayed = new ArrayList<>();
 
     final static String ESCAPE_DELIMITER = "\\|";
@@ -155,8 +154,9 @@ public class Game {
                 correctGuesses + " Correct guesses\n" +
                 incorrectGuesses + " Incorrect Guesses");
 
-        totalGuesses = correctGuesses + incorrectGuesses;
-        guessAccuracy = ((double) correctGuesses/ (double) totalGuesses)*100;
+        int totalGuesses = correctGuesses + incorrectGuesses;
+        DecimalFormat decimalFormat = new DecimalFormat("#.00");
+        String guessAccuracy = decimalFormat.format(((double) correctGuesses/ (double) totalGuesses)*100);
 
         System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy for this cryptogram: " + guessAccuracy + "%\n");
 
