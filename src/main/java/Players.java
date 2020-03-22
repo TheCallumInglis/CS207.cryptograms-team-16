@@ -99,15 +99,17 @@ public class Players {
 
             for (String playerString : players) {
                 String[] tokens = playerString.split(Game.ESCAPE_DELIMITER);
-                String naught = "";
+
+                assert(tokens.length == 6); // @TODO replace with proper error handling
+
                 this.allPlayers.add(
                         new Player(
                                 tokens[0], // Username
-                                0,
-                                0,
-                                0,
-                                0,
-                                0
+                                Integer.parseInt(tokens[1]),
+                                Integer.parseInt(tokens[2]),
+                                Integer.parseInt(tokens[3]),
+                                Integer.parseInt(tokens[4]),
+                                Integer.parseInt(tokens[5])
                         )
                 );
             }
