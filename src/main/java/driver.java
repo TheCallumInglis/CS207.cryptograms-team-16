@@ -17,7 +17,7 @@ public class driver {
         // Check if this player exists - If player does not exist then we create a new player
         Player player = players.isPlayer(username);
 
-        System.out.println("\nYou are playing as: " + player.getUsername());
+        System.out.println("\nYou are playing as: " + player.getUsername() + "\n");
         player.displayStatistics();
 
         // Startup info
@@ -28,17 +28,19 @@ public class driver {
         Game game = null;
 
         // Resume game?
-        System.out.print("Would you like to resume [1] a previous game or create a new [2] game? ");
+        boolean resume = false;
+        if (player.hasSavedGame()) {
+            System.out.print("Would you like to resume [1] a previous game or create a new [2] game? ");
 
-        boolean resume;
-        if (resume = in.nextLine().toCharArray()[0] == '1') { // Attempt to resume the game
-            try {
-                game = new Game(player);
-                System.out.println("Game successfully loaded from file!");
+            if (resume = in.nextLine().toCharArray()[0] == '1') { // Attempt to resume the game
+                try {
+                    game = new Game(player);
+                    System.out.println("Game successfully loaded from file!");
 
-            } catch (FileNotFoundException e) {
-                System.out.println("Error: Could not resume a game; We will now create a new game: " + e.getMessage() + "\n");
-                resume = false;
+                } catch (FileNotFoundException e) {
+                    System.out.println("Error: Could not resume a game; We will now create a new game: " + e.getMessage() + "\n");
+                    resume = false;
+                }
             }
         }
 

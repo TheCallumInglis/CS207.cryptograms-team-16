@@ -1,3 +1,6 @@
+import java.io.File;
+import java.text.DecimalFormat;
+
 public class Player {
 
     private String username;
@@ -24,8 +27,13 @@ public class Player {
         this.username = username;
     }
 
-    int getAccuracy() {
-        return accuracy;
+    String getAccuracy() {
+        if (totalGuesses == 0) {
+            return "0%";
+        }
+
+        DecimalFormat decimalFormat = new DecimalFormat("#.00");
+        return decimalFormat.format(((double) correctGuesses/ (double) totalGuesses)*100) + "%";
     }
 
     int getCorrectGuesses() { return correctGuesses;}
@@ -76,13 +84,23 @@ public class Player {
 
     void incrementTotalGuesses() { totalGuesses = totalGuesses + 1; }
 
+    boolean hasSavedGame() {
+        FileService fileService = new FileService("stateful/" + username + ".txt");
+        return fileService.exists();
+    }
+
     void displayStatistics() {
-        System.out.println("Here are your stats:\n" +
-                "Cryptograms played: " + this.getCryptogramsPlayed() + "\n" +
+        System.out.println("Cryptograms played: " + this.getCryptogramsPlayed() + "\n" +
                 "Cryptograms completed: " + this.getCryptogramsCompleted() + "\n" +
                 "Correct guesses: " + this.getCorrectGuesses() + "\n" +
                 "Total Guesses: " + this.getTotalGuesses() + "\n" +
-                "Accuracy (collective): " + this.getAccuracy());
+                "Accuracy (collective): " + this.getAccuracy() + "\n" +
+                "Has Saved Game: " + this.hasSavedGame() + "\n");
+    }
+
+    void deleteSavedGame() {
+        FileService fileService = new FileService("stateful/" + username + ".txt");
+        fileService.deleteFile();
     }
 
     @Override
@@ -94,5 +112,4 @@ public class Player {
                 cryptogramsPlayed + Game.DELIMITER +
                 cryptogramsCompleted + Game.DELIMITER ;
     }
-
 }

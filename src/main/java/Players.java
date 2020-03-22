@@ -11,7 +11,7 @@ public class Players {
     /**
      * Load all players from file
      */
-    public Players(){
+    Players(){
         loadPlayers();
     }
 
@@ -22,7 +22,7 @@ public class Players {
         this.allPlayersCryptogramsCompleted = allPlayersCryptogramsCompleted;
     }
 
-    public ArrayList<Player> getAllPlayers() {
+    ArrayList<Player> getAllPlayers() {
         return allPlayers;
     }
 
@@ -54,7 +54,7 @@ public class Players {
         this.allPlayersCryptogramsCompleted = allPlayersCryptogramsCompleted;
     }
 
-    public void addPlayer(Player p) {
+    void addPlayer(Player p) {
         allPlayers.add(p);
     }
 
@@ -92,7 +92,7 @@ public class Players {
         return newPlayer;
     }
 
-    public void loadPlayers() {
+    private void loadPlayers() {
             FileService fileService = new FileService("stateful/players.txt");
             ArrayList<String> players = fileService.read();
             allPlayers = new ArrayList<>();
@@ -116,11 +116,12 @@ public class Players {
             fileService.savePlayers(allPlayers);
         }
 
-        public void updatePlayer(Player p){
+        void updatePlayer(Player p){
             for(Player player : allPlayers){
                 if(p.getUsername().equals(player.getUsername())){
                     allPlayers.remove(player);
                     allPlayers.add(p);
+                    break;
                 }
             }
             FileService fileService = new FileService("stateful/players.txt");

@@ -146,6 +146,7 @@ public class Game {
             if (playing) { enterLetter(); }
         }
 
+        player.deleteSavedGame();
 
         player.incrementCryptogramsCompleted();
         player.updateAccuracy();
@@ -363,24 +364,12 @@ public class Game {
 
     // @TODO Future sprints
     String getHint() {return "";}
-    public void loadPlayer() {
-        ArrayList<String> playerInfo ;
-        String filename = "stateful/" + player.getUsername() + ".txt";
-        FileService fileService = new FileService(filename);
-        playerInfo= fileService.read();
 
-        System.out.println("Name: " + playerInfo.get(0).trim());
-        System.out.println("Accuracy: " + playerInfo.get(1).trim());
-        System.out.println("Total Guesses: " + playerInfo.get(2).trim());
-        System.out.println("Cryptograms Played: " + playerInfo.get(3).trim());
-        System.out.println("Cryptograms Completed: " + playerInfo.get(4).trim());
-
-    }
     public void playGame(Game g) {}
     public void viewFrequencies() {}
 
 
-    public void saveGame() {
+    private void saveGame() {
         cryptogram.saveCryptogram(this.player, this);
         System.exit(0);
     }
