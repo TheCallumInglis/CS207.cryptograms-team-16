@@ -88,6 +88,7 @@ public class Player {
         return  username + Game.DELIMITER +
                 accuracy + Game.DELIMITER +
                 totalGuesses + Game.DELIMITER +
+                correctGuesses + Game.DELIMITER +
                 cryptogramsPlayed + Game.DELIMITER +
                 cryptogramsCompleted;
     }

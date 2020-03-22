@@ -159,6 +159,10 @@ public class Game {
                 + player.getCryptogramsPlayed() + "\nCryptograms completed: "
                 + player.getCryptogramsCompleted() + "\nCorrect guesses: " + player.getCorrectGuesses()
         + "\nTotal Guesses: " + player.getTotalGuesses() + "\nAccuracy (collective): " + player.getAccuracy() + "%");
+
+        Players p = new Players();
+        p.updatePlayer(player);
+
         System.exit(0);
     }
 
