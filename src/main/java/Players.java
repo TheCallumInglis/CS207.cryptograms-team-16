@@ -99,7 +99,7 @@ public class Players {
 
             for (String playerString : players) {
                 String[] tokens = playerString.split(Game.ESCAPE_DELIMITER);
-
+                String naught = "";
                 this.allPlayers.add(
                         new Player(
                                 tokens[0], // Username
