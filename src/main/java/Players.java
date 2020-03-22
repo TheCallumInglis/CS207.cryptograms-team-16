@@ -113,4 +113,16 @@ public class Players {
             }
             fileService.savePlayers(allPlayers);
         }
+
+        public void updatePlayer(Player p){
+            for(Player player : allPlayers){
+                if(p.getUsername().equals(player.getUsername())){
+                    allPlayers.remove(player);
+                    allPlayers.add(p);
+                }
+            }
+            FileService fileService = new FileService("stateful/players.txt");
+            fileService.savePlayers(allPlayers);
+
+        }
 }
