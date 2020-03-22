@@ -90,7 +90,7 @@ public class Player {
                 totalGuesses + Game.DELIMITER +
                 correctGuesses + Game.DELIMITER +
                 cryptogramsPlayed + Game.DELIMITER +
-                cryptogramsCompleted;
+                cryptogramsCompleted + Game.DELIMITER ;
     }
 
 }
