@@ -51,7 +51,7 @@ public class Game {
 
         // Try and load the game
         FileService fileService = new FileService(savedGameFilepath);
-        ArrayList<String> game = fileService.loadFile();
+        ArrayList<String> game = fileService.read();
 
         // No saved game found
         if (game == null) { throw new FileNotFoundException("File not found"); }
@@ -254,8 +254,7 @@ public class Game {
         String input = in.nextLine();
 
         if (input.equals("save")) {
-            cryptogram.saveCryptogram(this.player, this);
-            System.exit(0);
+            this.saveGame();
         }
 
         if (input.equals("exit")) {
@@ -378,7 +377,14 @@ public class Game {
     }
     public void playGame(Game g) {}
     public void viewFrequencies() {}
-    public void saveGame() {}
+
+
+    public void saveGame() {
+        cryptogram.saveCryptogram(this.player, this);
+        System.exit(0);
+    }
+
+
     public Game loadGame() {return null;}
     public void showSolution() {}
 

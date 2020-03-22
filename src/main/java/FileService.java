@@ -4,10 +4,15 @@ import java.util.Scanner;
 
 class FileService {
 
-    private final String filepath = "src/main/resources/";
+    private String filepath = "src/main/resources/";
     private final String filename;
 
     FileService(String filename) {
+        this.filename = filename;
+    }
+
+    FileService(String filepath, String filename) {
+        this.filepath = filepath;
         this.filename = filename;
     }
 
@@ -65,28 +70,6 @@ class FileService {
         }
 
         return false;
-    }
-
-    /**
-     * Read a file line-by-line
-     * @return Array of lines from the file, or NULL if not found
-     */
-    ArrayList<String> loadFile() {
-
-        File file = new File(this.filepath + this.filename);
-        ArrayList<String> output = new ArrayList<>();
-
-        try {
-            Scanner sc = new Scanner(file);
-
-            while (sc.hasNextLine()) {
-                output.add(sc.nextLine());
-            }
-
-        // File not found, or error parsing the file
-        } catch (IOException e) { return null; }
-
-        return output;
     }
 
     /**
