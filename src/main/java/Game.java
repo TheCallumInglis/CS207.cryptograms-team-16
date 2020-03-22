@@ -148,13 +148,14 @@ public class Game {
 
 
         player.incrementCryptogramsCompleted();
-        player.updateAccuracy();
+
 
         System.out.println("\nCongrats! You've won\n" +
                 correctGuesses + " Correct guesses\n" +
                 incorrectGuesses + " Incorrect Guesses");
 
         totalGuesses = correctGuesses + incorrectGuesses;
+        player.updateAccuracy();
         guessAccuracy = ((double) correctGuesses/ (double) totalGuesses)*100;
 
         System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy for this cryptogram: " + guessAccuracy + "%\n");
@@ -368,6 +369,7 @@ public class Game {
         String filename = "stateful/" + player.getUsername() + ".txt";
         FileService fileService = new FileService(filename);
         playerInfo= fileService.read();
+        player.updateAccuracy();
 
         System.out.println("Name: " + playerInfo.get(0).trim());
         System.out.println("Accuracy: " + playerInfo.get(1).trim());

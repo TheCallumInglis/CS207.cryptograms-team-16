@@ -77,12 +77,13 @@ public class Player {
     void incrementTotalGuesses() { totalGuesses = totalGuesses + 1; }
 
     void displayStatistics() {
+        updateAccuracy();
         System.out.println("Here are your stats:\n" +
                 "Cryptograms played: " + this.getCryptogramsPlayed() + "\n" +
                 "Cryptograms completed: " + this.getCryptogramsCompleted() + "\n" +
                 "Correct guesses: " + this.getCorrectGuesses() + "\n" +
                 "Total Guesses: " + this.getTotalGuesses() + "\n" +
-                "Accuracy (collective): " + this.getAccuracy());
+                "Accuracy (collective): " + this.getAccuracy() + "%\n");
     }
 
     @Override
