@@ -32,6 +32,8 @@ class FileService {
             while (sc.hasNextLine())
                 lines.add(sc.nextLine());
 
+            sc.close();
+
         } catch (IOException e) {
             System.out.println("Unable to locate file. Please ensure this file exists: " + filepath + filename);
             return null;
@@ -77,7 +79,7 @@ class FileService {
      * @param players List of players to be saved
      * @return True if saved successfully
      */
-    public boolean savePlayers(ArrayList<Player> players) {
+    boolean savePlayers(ArrayList<Player> players) {
         File file = new File(this.filepath + this.filename);
 
         //noinspection ResultOfMethodCallIgnored
@@ -100,6 +102,16 @@ class FileService {
         }
 
         return false;
+    }
+
+    void deleteFile() {
+        File file = new File(this.filepath + this.filename);
+        //noinspection ResultOfMethodCallIgnored
+        file.delete();
+    }
+
+    boolean exists() {
+        return new File(this.filepath + this.filename).exists();
     }
 }
 
