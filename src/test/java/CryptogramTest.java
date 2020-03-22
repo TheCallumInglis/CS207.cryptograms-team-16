@@ -151,14 +151,14 @@ class CryptogramTest {
 
         char[] originalChars = EXPECTED_PHRASE.toCharArray();
         ArrayList<Character> original = new ArrayList<>();
-        for (Character c:originalChars) {
+        for (Character c : originalChars) {
             original.add(c);
         }
 
         HashMap<String, Character> actual = cryptogram.encipherCryptogram(original);
 
         // Ensure each distinct character from our phrase contains a mapping
-        for (Character c:distinct) {
+        for (Character c : distinct) {
             assertTrue(actual.containsValue(c));
         }
     }

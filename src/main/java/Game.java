@@ -17,8 +17,8 @@ public class Game {
     private double guessAccuracy;
     private ArrayList<String> charactersPlayed = new ArrayList<>();
 
-    public final static String ESCAPE_DELIMITER = "\\|";
-    public final static String DELIMITER = "|";
+    final static String ESCAPE_DELIMITER = "\\|";
+    final static String DELIMITER = "|";
 
     private Player player;
 
@@ -106,7 +106,6 @@ public class Game {
         correctGuesses = Integer.parseInt(game.get(2));
         incorrectGuesses = Integer.parseInt(game.get(3));
 
-
         // charactersPlayed by the user (Line 7)
         ArrayList<String> charactersPlayedArr = new ArrayList<>(Arrays.asList(game.get(7).split(ESCAPE_DELIMITER)));
 
@@ -143,22 +142,24 @@ public class Game {
             displayGuesses();
             checkWon();
 
-
-            if (playing) {
-                enterLetter(); // Get a user input
-            }
+            // Get a user input
+            if (playing) { enterLetter(); }
         }
+
+
         player.incrementCryptogramsCompleted();
         player.updateAccuracy();
-        System.out.println("\nCongrats! You've won\n" + correctGuesses + " Correct guesses\n" + incorrectGuesses + " Incorrect Guesses");
-        totalGuesses = correctGuesses + incorrectGuesses;
-        guessAccuracy = (correctGuesses/totalGuesses)*100;
-        System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy for this cryptogram: " + guessAccuracy + "%");
 
-        System.out.println("\n" + player.getUsername() + ", Here are your stats:" + "\nCryptograms played: "
-                + player.getCryptogramsPlayed() + "\nCryptograms completed: "
-                + player.getCryptogramsCompleted() + "\nCorrect guesses: " + player.getCorrectGuesses()
-        + "\nTotal Guesses: " + player.getTotalGuesses() + "\nAccuracy (collective): " + player.getAccuracy() + "%");
+        System.out.println("\nCongrats! You've won\n" +
+                correctGuesses + " Correct guesses\n" +
+                incorrectGuesses + " Incorrect Guesses");
+
+        totalGuesses = correctGuesses + incorrectGuesses;
+        guessAccuracy = ((double) correctGuesses/ (double) totalGuesses)*100;
+
+        System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy for this cryptogram: " + guessAccuracy + "%\n");
+
+        player.displayStatistics();
 
         Players p = new Players();
         p.updatePlayer(player);
