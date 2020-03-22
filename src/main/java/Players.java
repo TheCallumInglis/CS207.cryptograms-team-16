@@ -1,4 +1,3 @@
-import java.io.File;
 import java.util.ArrayList;
 
 public class Players {
@@ -85,7 +84,7 @@ public class Players {
         }
 
         // Player doesn't exist
-        return new Player(username, 0,0,0,0);
+        return new Player(username, 0,0,0,0, 0);
     }
 
     public void loadPlayers() {
@@ -99,6 +98,7 @@ public class Players {
             this.allPlayers.add(
                     new Player(
                             tokens[0], // Username
+                            0,
                             0,
                             0,
                             0,

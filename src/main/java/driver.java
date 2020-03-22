@@ -1,7 +1,4 @@
-import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Scanner;
 
 public class driver {
@@ -37,8 +34,17 @@ public class driver {
 //
 //        Player player = new Player(username, 0, 0, 0, 0);
 
-        System.out.println("\nYou are playing as: " + player.getUsername() + "\n");
+        System.out.println("\nYou are playing as: " + player.getUsername());
 
+        System.out.println("\n------------------------------");
+        System.out.println("SCOREBOARD");
+       // System.out.println("__________");
+
+        System.out.println("\n" + player.getUsername() + ", Here are your stats:" + "\nCryptograms played: "
+                + player.getCryptogramsPlayed() + "\nCryptograms completed: "
+                + player.getCryptogramsCompleted() + "\nCorrect guesses: " + player.getCorrectGuesses()
+                + "\nTotal Guesses: " + player.getTotalGuesses() + "\nAccuracy (collective): " + player.getAccuracy());
+        System.out.println("------------------------------" + "\n");
         // Startup info
         System.out.print("To guess a letter/number, you should first enter the letter/number for which you are guessing, then enter the guess you are making.\n" +
                 "To undo a guess, you can either enter the letter/number you guessed for, and the guess you made again; or type \"undo\" when asked for a character to decipher.\n" +

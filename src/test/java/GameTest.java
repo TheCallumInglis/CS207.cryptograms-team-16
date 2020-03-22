@@ -9,7 +9,7 @@ class GameTest {
 
     @BeforeEach
     void setUp() {
-        Player player = new Player("PLAYER_ID", 0, 0, 0, 0);
+        Player player = new Player("PLAYER_ID", 0, 0, 0, 0, 0);
         game = new Game(player, "letter", "games/cryptograms-test.txt");
     }
 

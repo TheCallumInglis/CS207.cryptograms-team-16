@@ -14,7 +14,7 @@ public class Game {
     private int correctGuesses;
     private int incorrectGuesses;
     private int totalGuesses;
-    private double accuracy;
+    private double guessAccuracy;
     private ArrayList<String> charactersPlayed = new ArrayList<>();
 
     public final static String ESCAPE_DELIMITER = "\\|";
@@ -71,9 +71,11 @@ public class Game {
      */
     Cryptogram generateCryptogram(String cryptType) throws IllegalAccessException {
         if (cryptType.equals("letter")) {
+            player.incrementCryptogramsPlayed();
             return new LetterCryptogram(filepath);
 
         } else if (cryptType.equals("number")) {
+            player.incrementCryptogramsPlayed();
             return new NumberCryptogram(filepath);
 
         } else {
@@ -146,10 +148,17 @@ public class Game {
                 enterLetter(); // Get a user input
             }
         }
-        totalGuesses = correctGuesses + incorrectGuesses;
-        accuracy = Math.round(((correctGuesses/totalGuesses)*100));
+        player.incrementCryptogramsCompleted();
+        player.updateAccuracy();
         System.out.println("\nCongrats! You've won\n" + correctGuesses + " Correct guesses\n" + incorrectGuesses + " Incorrect Guesses");
-        System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy: " + accuracy + "%");
+        totalGuesses = correctGuesses + incorrectGuesses;
+        guessAccuracy = (correctGuesses/totalGuesses)*100;
+        System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy for this cryptogram: " + guessAccuracy + "%");
+
+        System.out.println("\n" + player.getUsername() + ", Here are your stats:" + "\nCryptograms played: "
+                + player.getCryptogramsPlayed() + "\nCryptograms completed: "
+                + player.getCryptogramsCompleted() + "\nCorrect guesses: " + player.getCorrectGuesses()
+        + "\nTotal Guesses: " + player.getTotalGuesses() + "\nAccuracy (collective): " + player.getAccuracy() + "%");
         System.exit(0);
     }
 
@@ -317,14 +326,22 @@ public class Game {
 
         try {
             if (cryptogram.getPlainLetter(input) == guess) {
+                player.incrementCorrectGuesses();
+                player.incrementTotalGuesses();
+                player.updateAccuracy();
                 correctGuesses++;
+
             } else {
                 incorrectGuesses++;
+                player.incrementTotalGuesses();
+                player.updateAccuracy();
             }
 
             // If the character does not exist, then it was obviously wrong
         } catch (CharacterNotFoundException e) {
             incorrectGuesses++;
+            player.incrementTotalGuesses();
+            player.updateAccuracy();
         }
     }
 
