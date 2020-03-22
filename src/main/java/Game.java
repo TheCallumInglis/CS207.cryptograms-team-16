@@ -260,6 +260,13 @@ public class Game {
         }
 
         if (input.equals("exit")) {
+            System.out.print("Would you like to save the game? [y]");
+            String save = in.nextLine();
+
+            if (save.toLowerCase().equals("y")) {
+                this.saveGame();
+            }
+
             System.exit(0);
         }
 
@@ -371,6 +378,10 @@ public class Game {
 
     private void saveGame() {
         cryptogram.saveCryptogram(this.player, this);
+
+        Players p = new Players();
+        p.updatePlayer(player);
+
         System.exit(0);
     }
 
