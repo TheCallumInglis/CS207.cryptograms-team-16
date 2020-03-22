@@ -13,6 +13,8 @@ public class FileTest {
         players.loadPlayers();
     }
 
+    /* Step by step on the creation of a new player and ensuring it can be found in the players.txt file */
+
     @Test
     void newPlayerSavedInFile(){
         Player player = new Player("PLAYER_ID", 0, 0, 0, 0, 0);
