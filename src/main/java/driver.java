@@ -16,7 +16,7 @@ public class driver {
 
         // Check if this player exists - If player does not exist then we create a new player
         Player player = players.isPlayer(username);
-        
+
 //        if(!isExistingPlayer){
 //            try {
 //                File myObj = new File("src/main/resources/stateful/" + username + ".txt");
@@ -95,12 +95,5 @@ public class driver {
 
         game.running();
     }
-
-    public void createNewFile(String username){
-
-
-
-    }
-
 
 }

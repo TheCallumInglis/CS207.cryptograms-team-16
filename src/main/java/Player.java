@@ -13,7 +13,7 @@ public class Player {
 
     // Set initial values for player instance
 
-    Player(String username, int accuracy, int totalGuesses, int correctGuesses, int cryptogramsPlayed, int cryptogramsCompleted) {
+    public Player(String username, int accuracy, int totalGuesses, int correctGuesses, int cryptogramsPlayed, int cryptogramsCompleted) {
         this.username = username;
         this.accuracy = accuracy;
         this.correctGuesses = correctGuesses;

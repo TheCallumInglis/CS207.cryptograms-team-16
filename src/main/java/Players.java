@@ -1,3 +1,4 @@
+import java.io.File;
 import java.util.ArrayList;
 
 public class Players {
@@ -77,6 +78,7 @@ public class Players {
      */
     public Player isPlayer(String username) {
 
+        FileService fileService = new FileService("stateful/players.txt");
         for (Player player : allPlayers) {
             if (player.getUsername().equals(username)) {
                 return player;
@@ -84,29 +86,31 @@ public class Players {
         }
 
         // Player doesn't exist
-        return new Player(username, 0,0,0,0, 0);
+        Player newPlayer = new Player(username, 0, 0 ,0,0, 0);
+        allPlayers.add(newPlayer);
+        fileService.savePlayers(allPlayers);
+        return newPlayer;
     }
 
     public void loadPlayers() {
-        FileService fileService = new FileService("stateful/players.txt");
-        ArrayList<String> players = fileService.loadFile();
-        allPlayers = new ArrayList<>();
+            FileService fileService = new FileService("stateful/players.txt");
+            ArrayList<String> players = fileService.loadFile();
+            allPlayers = new ArrayList<>();
 
-        for (String playerString:players) {
-            String[] tokens = playerString.split(Game.ESCAPE_DELIMITER);
+            for (String playerString : players) {
+                String[] tokens = playerString.split(Game.ESCAPE_DELIMITER);
 
-            this.allPlayers.add(
-                    new Player(
-                            tokens[0], // Username
-                            0,
-                            0,
-                            0,
-                            0,
-                            0
-                    )
-            );
+                this.allPlayers.add(
+                        new Player(
+                                tokens[0], // Username
+                                0,
+                                0,
+                                0,
+                                0,
+                                0
+                        )
+                );
+            }
+            fileService.savePlayers(allPlayers);
         }
-    }
-
-
 }

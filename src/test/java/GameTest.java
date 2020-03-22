@@ -37,4 +37,5 @@ class GameTest {
         assertTrue(game.hasGuessBeenUsed('g'));
     }
 
+
 }

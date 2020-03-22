@@ -1,3 +1,5 @@
-Player1
-Player2
-Player3
+Player1|0|0|0|0
+Player2|0|0|0|0
+Player3|0|0|0|0
+|0|0|0|0
+bryan|0|0|0|0
