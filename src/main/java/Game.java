@@ -34,7 +34,8 @@ public class Game {
             this.cryptogram = generateCryptogram(cryptogramType);  // Make our cryptogram
 
         } catch (IllegalAccessException e) {
-            e.printStackTrace(); // @TODO  Handle this exception
+            System.out.println("Failed to create a new cryptogram. Please check the filepath provided exists: " + e);
+            System.exit(20);
         }
     }
 

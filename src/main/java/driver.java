@@ -5,8 +5,6 @@ public class driver {
 
     public static void main(String[] args){
 
-        // @TODO We should let the user select an account or create a new account
-
         // Get user inputs
         Scanner in = new Scanner(System.in);
         Players players = new Players();
