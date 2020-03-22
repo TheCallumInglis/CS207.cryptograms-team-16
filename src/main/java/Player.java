@@ -7,12 +7,6 @@ public class Player {
     private int cryptogramsPlayed;
     private int cryptogramsCompleted;
 
-    public Player(){
-
-    }
-
-    // Set initial values for player instance
-
     public Player(String username, int accuracy, int totalGuesses, int correctGuesses, int cryptogramsPlayed, int cryptogramsCompleted) {
         this.username = username;
         this.accuracy = accuracy;
@@ -22,8 +16,6 @@ public class Player {
         this.cryptogramsCompleted = cryptogramsCompleted;
     }
 
-    // Getters & setters for player class
-
     String getUsername() {
         return username;
     }
@@ -32,17 +24,17 @@ public class Player {
         this.username = username;
     }
 
-    public int getAccuracy() {
+    int getAccuracy() {
         return accuracy;
     }
 
-    public int getCorrectGuesses() { return correctGuesses;}
+    int getCorrectGuesses() { return correctGuesses;}
 
     public void setAccuracy(int accuracy) {
         this.accuracy = accuracy;
     }
 
-    public int getTotalGuesses() {
+    int getTotalGuesses() {
         return totalGuesses;
     }
 
@@ -50,7 +42,7 @@ public class Player {
         this.totalGuesses = totalGuesses;
     }
 
-    public int getCryptogramsPlayed() {
+    int getCryptogramsPlayed() {
         return cryptogramsPlayed;
     }
 
@@ -58,7 +50,7 @@ public class Player {
         this.cryptogramsPlayed = cryptogramsPlayed;
     }
 
-    public int getCryptogramsCompleted() {
+    int getCryptogramsCompleted() {
         return cryptogramsCompleted;
     }
 
@@ -67,21 +59,31 @@ public class Player {
     }
 
     // Update accuracy.
-    public void updateAccuracy(){
+    void updateAccuracy(){
         accuracy = (correctGuesses / totalGuesses)*100;
     }
+
     // Increment cryptograms completed by 1.
-    public void incrementCryptogramsCompleted(){
+    void incrementCryptogramsCompleted(){
         cryptogramsCompleted = cryptogramsCompleted + 1;
     }
 
-    public void incrementCryptogramsPlayed(){
+    void incrementCryptogramsPlayed(){
         cryptogramsPlayed = cryptogramsPlayed + 1;
     }
 
-    public void incrementCorrectGuesses() { correctGuesses = correctGuesses + 1;}
+    void incrementCorrectGuesses() { correctGuesses = correctGuesses + 1;}
 
-    public void incrementTotalGuesses() { totalGuesses = totalGuesses + 1; }
+    void incrementTotalGuesses() { totalGuesses = totalGuesses + 1; }
+
+    void displayStatistics() {
+        System.out.println("Here are your stats:\n" +
+                "Cryptograms played: " + this.getCryptogramsPlayed() + "\n" +
+                "Cryptograms completed: " + this.getCryptogramsCompleted() + "\n" +
+                "Correct guesses: " + this.getCorrectGuesses() + "\n" +
+                "Total Guesses: " + this.getTotalGuesses() + "\n" +
+                "Accuracy (collective): " + this.getAccuracy());
+    }
 
     @Override
     public String toString() {

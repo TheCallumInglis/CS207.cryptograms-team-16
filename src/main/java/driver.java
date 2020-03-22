@@ -17,34 +17,9 @@ public class driver {
         // Check if this player exists - If player does not exist then we create a new player
         Player player = players.isPlayer(username);
 
-//        if(!isExistingPlayer){
-//            try {
-//                File myObj = new File("src/main/resources/stateful/" + username + ".txt");
-//                if (myObj.createNewFile()) {
-//                    System.out.println("File created: " + myObj.getName());
-//                } else {
-//                    System.out.println("File already exists.");
-//                }
-//            } catch (IOException e) {
-//                System.out.println("An error occurred.");
-//                e.printStackTrace();
-//            }
-//        }
-//
-//
-//        Player player = new Player(username, 0, 0, 0, 0);
-
         System.out.println("\nYou are playing as: " + player.getUsername());
+        player.displayStatistics();
 
-        System.out.println("\n------------------------------");
-        System.out.println("SCOREBOARD");
-       // System.out.println("__________");
-
-        System.out.println("\n" + player.getUsername() + ", Here are your stats:" + "\nCryptograms played: "
-                + player.getCryptogramsPlayed() + "\nCryptograms completed: "
-                + player.getCryptogramsCompleted() + "\nCorrect guesses: " + player.getCorrectGuesses()
-                + "\nTotal Guesses: " + player.getTotalGuesses() + "\nAccuracy (collective): " + player.getAccuracy());
-        System.out.println("------------------------------" + "\n");
         // Startup info
         System.out.print("To guess a letter/number, you should first enter the letter/number for which you are guessing, then enter the guess you are making.\n" +
                 "To undo a guess, you can either enter the letter/number you guessed for, and the guess you made again; or type \"undo\" when asked for a character to decipher.\n" +
