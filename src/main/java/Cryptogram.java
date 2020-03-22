@@ -240,9 +240,7 @@ abstract class Cryptogram {
 
         // Save object to file
         FileService fileService = new FileService(filename);
-        System.out.println("Saving to file: " + fileService.save(output));
-
-        System.out.println(output.toString());
+        System.out.println("Saved to file: " + fileService.save(output));
     }
 
     /**

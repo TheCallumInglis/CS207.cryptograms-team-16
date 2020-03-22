@@ -94,7 +94,7 @@ public class Players {
 
     public void loadPlayers() {
             FileService fileService = new FileService("stateful/players.txt");
-            ArrayList<String> players = fileService.loadFile();
+            ArrayList<String> players = fileService.read();
             allPlayers = new ArrayList<>();
 
             for (String playerString : players) {
