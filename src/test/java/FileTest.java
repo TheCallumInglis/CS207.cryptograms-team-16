@@ -6,13 +6,6 @@ import static org.junit.Assert.assertTrue;
 
 public class FileTest {
 
-    @BeforeEach
-    void setUp() {
-        Player player = new Player("PLAYER_ID", 0, 0, 0, 0, 0);
-        Players players = new Players();
-        players.loadPlayers();
-    }
-
     /* Step by step on the creation of a new player and ensuring it can be found in the players.txt file */
 
     @Test
@@ -23,7 +16,7 @@ public class FileTest {
         ArrayList<Player> allPlayers = players.getAllPlayers();
         FileService fileService = new FileService("stateful/players.txt");
         fileService.savePlayers(allPlayers);
-        ArrayList<String> playersString = fileService.loadFile();
+        ArrayList<String> playersString = fileService.read();
         boolean isFound = false;
 
         for (String playerString : playersString) {
