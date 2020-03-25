@@ -1,4 +1,5 @@
 import java.io.FileNotFoundException;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -13,8 +14,6 @@ public class Game {
     private HashMap<String, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
     private int correctGuesses;
     private int incorrectGuesses;
-    private int totalGuesses;
-    private double guessAccuracy;
     private ArrayList<String> charactersPlayed = new ArrayList<>();
 
     final static String ESCAPE_DELIMITER = "\\|";
@@ -35,7 +34,8 @@ public class Game {
             this.cryptogram = generateCryptogram(cryptogramType);  // Make our cryptogram
 
         } catch (IllegalAccessException e) {
-            e.printStackTrace(); // @TODO  Handle this exception
+            System.out.println("Failed to create a new cryptogram. Please check the filepath provided exists: " + e);
+            System.exit(20);
         }
     }
 
@@ -146,17 +146,18 @@ public class Game {
             if (playing) { enterLetter(); }
         }
 
+        player.deleteSavedGame();
 
         player.incrementCryptogramsCompleted();
-
+        player.updateAccuracy();
 
         System.out.println("\nCongrats! You've won\n" +
                 correctGuesses + " Correct guesses\n" +
                 incorrectGuesses + " Incorrect Guesses");
 
-        totalGuesses = correctGuesses + incorrectGuesses;
-        player.updateAccuracy();
-        guessAccuracy = ((double) correctGuesses/ (double) totalGuesses)*100;
+        int totalGuesses = correctGuesses + incorrectGuesses;
+        DecimalFormat decimalFormat = new DecimalFormat("#.00");
+        String guessAccuracy = decimalFormat.format(((double) correctGuesses/ (double) totalGuesses)*100);
 
         System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy for this cryptogram: " + guessAccuracy + "%\n");
 
@@ -260,6 +261,13 @@ public class Game {
         }
 
         if (input.equals("exit")) {
+            System.out.print("Would you like to save the game? [y]");
+            String save = in.nextLine();
+
+            if (save.toLowerCase().equals("y")) {
+                this.saveGame();
+            }
+
             System.exit(0);
         }
 
@@ -364,26 +372,17 @@ public class Game {
 
     // @TODO Future sprints
     String getHint() {return "";}
-    public void loadPlayer() {
-        ArrayList<String> playerInfo ;
-        String filename = "stateful/" + player.getUsername() + ".txt";
-        FileService fileService = new FileService(filename);
-        playerInfo= fileService.read();
-        player.updateAccuracy();
 
-        System.out.println("Name: " + playerInfo.get(0).trim());
-        System.out.println("Accuracy: " + playerInfo.get(1).trim());
-        System.out.println("Total Guesses: " + playerInfo.get(2).trim());
-        System.out.println("Cryptograms Played: " + playerInfo.get(3).trim());
-        System.out.println("Cryptograms Completed: " + playerInfo.get(4).trim());
-
-    }
     public void playGame(Game g) {}
     public void viewFrequencies() {}
 
 
-    public void saveGame() {
+    private void saveGame() {
         cryptogram.saveCryptogram(this.player, this);
+
+        Players p = new Players();
+        p.updatePlayer(player);
+
         System.exit(0);
     }
 

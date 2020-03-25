@@ -19,6 +19,7 @@ class FileService {
     /**
      * Load all lines from given file into an array list
      * NOTE: If opening a users' saved cryptogram, then there will only be one item in the ArrayList
+     *
      * @return ArrayList of cryptograms from this file
      */
     ArrayList<String> read() {
@@ -32,6 +33,8 @@ class FileService {
             while (sc.hasNextLine())
                 lines.add(sc.nextLine());
 
+            sc.close();
+
         } catch (IOException e) {
             System.out.println("Unable to locate file. Please ensure this file exists: " + filepath + filename);
             return null;
@@ -42,6 +45,7 @@ class FileService {
 
     /**
      * Save an array of strings to the specified file
+     *
      * @param output Array of strings to be saved, 1 index per line
      * @return If the file was created successfully
      */
@@ -56,7 +60,7 @@ class FileService {
             FileOutputStream fileOutputStream = new FileOutputStream(file, false); // Override file if exists, otherwise create new
             BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(fileOutputStream));
 
-            for (String s:output) {
+            for (String s : output) {
                 bw.write(s);
                 bw.newLine();
             }
@@ -74,10 +78,11 @@ class FileService {
 
     /**
      * Save all players to file
+     *
      * @param players List of players to be saved
      * @return True if saved successfully
      */
-    public boolean savePlayers(ArrayList<Player> players) {
+    boolean savePlayers(ArrayList<Player> players) {
         File file = new File(this.filepath + this.filename);
 
         //noinspection ResultOfMethodCallIgnored
@@ -87,7 +92,7 @@ class FileService {
             FileOutputStream fileOutputStream = new FileOutputStream(file, false); // Override file if exists, otherwise create new
             BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(fileOutputStream));
 
-            for (Player player:players) {
+            for (Player player : players) {
                 bw.write(player.toString());
                 bw.newLine();
             }
@@ -101,16 +106,14 @@ class FileService {
 
         return false;
     }
-}
 
- /*
-        File Format will be:
-        [Line 0] {Username}
-        [Line 1] Cryptogram Type {Class name}
-        [Line 2] Number of {correct guesses}
-        [Line 3] Number of {incorrect guesses}
-        [Line 4] Enciphered {phrase}, pipe separated
-        [Line 5] {Enciphered} > {Deciphered} Mapping, pipe separated. Actual Mapping
-        [Line 6] {Enciphered} > {Guess} Mapping, pipe separated. Player Guesses
-        [Line 7] {charactersPlayed} by the player, pipe separated. Used to undo a move
-         */
+    void deleteFile() {
+        File file = new File(this.filepath + this.filename);
+        //noinspection ResultOfMethodCallIgnored
+        file.delete();
+    }
+
+    boolean exists() {
+        return new File(this.filepath + this.filename).exists();
+    }
+}
