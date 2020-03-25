@@ -216,22 +216,22 @@ abstract class Cryptogram {
 
         ArrayList<String> output = new ArrayList<>();
 
-        output.add(player.getUsername()); // Line 1
-        output.add(getClass().getName()); // Line 2
-        output.add(String.valueOf(game.getCorrectGuesses())); // Line 3
-        output.add(String.valueOf(game.getIncorrectGuesses())); // Line 4
+        output.add(player.getUsername()); // Line 0
+        output.add(getClass().getName()); // Line 1
+        output.add(String.valueOf(game.getCorrectGuesses())); // Line 2
+        output.add(String.valueOf(game.getIncorrectGuesses())); // Line 3
 
         // Enciphered phrase, pipe separated
-        output.add(arrayToString(phrase)); // Line 5
+        output.add(arrayToString(phrase)); // Line 4
 
         // {Enciphered} > {Deciphered} Mapping
-        output.add(arrayToMappedString(phrase)); // Line 6
+        output.add(arrayToMappedString(phrase)); // Line 5
 
         // {Enciphered} > {Guess} Mapping
-        output.add(playerGameMapping(game)); // Line 7
+        output.add(playerGameMapping(game)); // Line 6
 
         // Characters used {character}|...
-        output.add(arrayToString(game.getCharactersPlayed())); // Line 8
+        output.add(arrayToString(game.getCharactersPlayed())); // Line 7
 
         // Save object to file
         FileService fileService = new FileService(filename);

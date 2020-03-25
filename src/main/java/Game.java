@@ -109,10 +109,10 @@ public class Game {
         incorrectGuesses = Integer.parseInt(game.get(3));
 
         // charactersPlayed by the user (Line 7)
-        ArrayList<String> charactersPlayedArr = new ArrayList<>(Arrays.asList(game.get(7).split(ESCAPE_DELIMITER)));
-
-        // List of characters the user has made guesses for (Line 6)
-        charactersPlayed.addAll(charactersPlayedArr);
+        if (game.get(7).contains(DELIMITER)) {
+            ArrayList<String> charactersPlayedArr = new ArrayList<>(Arrays.asList(game.get(7).split(ESCAPE_DELIMITER)));
+            charactersPlayed.addAll(charactersPlayedArr); // List of characters the user has made guesses for
+        }
 
         // Player game mappings - Guesses that the user has already made {enciphered} > {deciphered}
         ArrayList<String> line6 = new ArrayList<>(Arrays.asList(game.get(6).split(ESCAPE_DELIMITER)));
@@ -215,6 +215,7 @@ public class Game {
     }
 
     void enterLetter(String enciphered, Character guess) {
+        charactersPlayed.add(enciphered);
         playerGameMapping.put(enciphered, guess); // Add this to the user guesses
         checkLetter(enciphered, guess); // Check if this guess was correct & update stats
     }
