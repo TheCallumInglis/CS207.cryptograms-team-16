@@ -1,6 +1,6 @@
 import java.text.DecimalFormat;
 
-public class Player {
+public class Player implements Comparable<Player> {
 
     private String username;
     private int accuracy;
@@ -88,7 +88,7 @@ public class Player {
     }
 
 
-    void displayStatistics() {
+    void displayStatistics() { // @TODO REPLACE WITH GUI ELEMENT
         System.out.println(this.getStatistics());
     }
 
@@ -105,5 +105,10 @@ public class Player {
                 correctGuesses + Game.DELIMITER +
                 cryptogramsPlayed + Game.DELIMITER +
                 cryptogramsCompleted + Game.DELIMITER ;
+    }
+
+    @Override
+    public int compareTo(Player o) {
+        return this.getUsername().compareTo(o.getUsername());
     }
 }

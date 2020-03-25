@@ -18,6 +18,8 @@ public class GUILogin extends GUI {
     }
 
     void login() {
+        close(frame);
+
         frame = new JFrame("Cryptograms | Login");
         Container contentPane = frame.getContentPane();
 

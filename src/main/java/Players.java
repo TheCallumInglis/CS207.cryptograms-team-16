@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Players {
 
@@ -118,6 +119,9 @@ public class Players {
                         )
                 );
             }
+
+            Collections.sort(allPlayers);
+
             fileService.savePlayers(allPlayers);
         }
 

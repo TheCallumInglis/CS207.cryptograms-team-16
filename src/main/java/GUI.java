@@ -2,6 +2,8 @@ import java.awt.*;
 
 public class GUI {
     void close(Frame frame) {
-        frame.dispose();
+        if (frame != null) {
+            frame.dispose();
+        }
     }
 }

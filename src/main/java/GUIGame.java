@@ -3,18 +3,20 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public class GUIGame extends GUI implements ActionListener {
     private Player player;
     private Game game;
 
-    private JFrame resumeGameFrame;
-    JButton resumeGameBtn, newGameBtn, playBtn;
+    private JFrame resumeGameFrame, currentGameStateFrame, makeGuessFrame, gameWonFrame;
+    JButton resumeGameBtn, newGameBtn, playBtn, undoBtn;
     private JRadioButton datasetTest, datasetDemo, cryptogramLetter, cryptogramNumber;
 
     public GUIGame(Player player) {
         this.player = player;
-        new GUIPlayer(player);
+//        new GUIPlayer(player);
 
         this.resumeGame();
     }
@@ -51,20 +53,21 @@ public class GUIGame extends GUI implements ActionListener {
     void resumeFromSavedGame() {
         try {
             this.game = new Game(player);
-            System.out.println("Game successfully loaded from file!");
 
         } catch (FileNotFoundException e) {
+            // @TODO Replace with GUI element
             System.out.println("Error: Could not resume a game; We will now create a new game: " + e.getMessage() + "\n");
             this.newGame();
         }
 
         close(resumeGameFrame);
-        game.running();
+        this.playing();
     }
 
-    // @TODO letter of number cryptogram etc
+    /**
+     * Choose the dataset and cryptogram type to be played
+     */
     void newGame() {
-
         resumeGameFrame = new JFrame("Play New Game");
         Container contentPane = resumeGameFrame.getContentPane();
 
@@ -113,8 +116,170 @@ public class GUIGame extends GUI implements ActionListener {
         resumeGameFrame.pack();
         resumeGameFrame.setLocation(200, 200);
         resumeGameFrame.setVisible(true);
-
     }
+
+
+    void playing() {
+        // Check if player has won
+        if (game.hasWon()) {
+            gameWonGUI();
+
+        } else {
+            currentGameStateGUI();
+        }
+    }
+
+    private void currentGameStateGUI() {
+        close(currentGameStateFrame); // Close frame if already open
+
+        currentGameStateFrame = new JFrame("Cryptograms | Playing");
+        Container contentPane = currentGameStateFrame.getContentPane();
+
+        // Enciphered Chars
+        ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
+        JPanel encipheredPnl = new JPanel(new GridLayout(1, encipheredPhrase.size()));
+        encipheredPhrase.forEach(s -> encipheredPnl.add(new JLabel(s, SwingConstants.CENTER)));
+
+        // Letter Frequency
+        JPanel frequenciesPnl = new JPanel(new GridLayout(1, encipheredPhrase.size()));
+        HashMap<String, Integer> frequencies = game.getCryptogram().getFrequencies();
+
+        // User Guesses
+        ArrayList<GameGuess> guesses = game.getGuesses();
+        JPanel guessesPnl = new JPanel(new GridLayout(1, guesses.size()));
+        for (GameGuess guess:guesses) {
+            if (guess.couldHaveBeenEnciphered()) {
+                JButton guessBtn = new JButton(guess.getGuess());
+                guessBtn.addActionListener(e -> this.makeGuessGUI(guess) );
+
+                guessesPnl.add(guessBtn);
+
+                // Record letter frequency
+                frequenciesPnl.add(new JLabel(String.valueOf(frequencies.get(guess.getEnciphered())), SwingConstants.CENTER));
+
+            } else {
+                guessesPnl.add(new JLabel(guess.getGuess(), SwingConstants.CENTER));
+                frequenciesPnl.add(new JLabel());
+            }
+        }
+
+        if (!game.showLetterFrequency()) { frequenciesPnl = new JPanel(); }
+
+
+        // Help Buttons
+        JPanel helpBtnsPnl = new JPanel(new GridLayout(1, 3));
+
+        JButton undoBtn = new JButton("Undo Move");
+        undoBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            game.undo();
+            currentGameStateGUI();
+        });
+        undoBtn.setEnabled(game.canUndo());
+        helpBtnsPnl.add(undoBtn);
+
+        JButton hintBtn = new JButton("Letter Frequency " + game.showLetterFrequencyString());
+        hintBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            game.toggleShowLetterFrequency();
+            currentGameStateGUI();
+        });
+        helpBtnsPnl.add(hintBtn);
+
+        JButton saveGameBtn = new JButton("Save");
+        saveGameBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            game.saveGame();
+            new GUILogin(); // Save Game
+        });
+        helpBtnsPnl.add(saveGameBtn);
+
+        JButton quitGameBtn = new JButton("Quit");
+        quitGameBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            new GUILogin(); // Begin a new game
+        });
+        helpBtnsPnl.add(quitGameBtn);
+
+
+        // Build Layout
+        JPanel playingPnl = new JPanel(new GridLayout(4, 1));
+
+        playingPnl.add(encipheredPnl);
+        playingPnl.add(guessesPnl);
+        playingPnl.add(frequenciesPnl);
+        playingPnl.add(helpBtnsPnl);
+
+        contentPane.add(playingPnl, BorderLayout.NORTH);
+
+        currentGameStateFrame.pack();
+        currentGameStateFrame.setLocation(200, 200);
+        currentGameStateFrame.setVisible(true);
+    }
+
+    // Display an alphabet from which to make the guess
+    private void makeGuessGUI(GameGuess guess) {
+        close(makeGuessFrame);
+
+        makeGuessFrame = new JFrame("Cryptograms | Make Guess");
+        Container contentPane = makeGuessFrame.getContentPane();
+
+        // Letters from alphabet
+        String alphabet = Cryptogram.ALPHABET;
+        JPanel alphabetPnl = new JPanel(new GridLayout(1, alphabet.length() / 9));
+
+        for (Character letter : Cryptogram.getAlphabetAsArray()) {
+
+            JButton letterBtn = new JButton(String.valueOf(letter));
+            letterBtn.addActionListener(e -> {
+                close(makeGuessFrame);
+                game.enterLetter(guess.getEnciphered(), letter);
+                playing();
+            });
+
+            // Check if this letter has already been used in a guess
+            if (game.getPlayerGameMapping().containsValue(letter)) {
+                letterBtn.setEnabled(false);
+            }
+
+            alphabetPnl.add(letterBtn);
+        }
+
+        // Build layout
+        JPanel makeGuessPnl = new JPanel(new GridLayout(2, 1));
+        makeGuessPnl.add(new JLabel("Guessing for: " + guess.getEnciphered()));
+        makeGuessPnl.add(alphabetPnl);
+        contentPane.add(makeGuessPnl, BorderLayout.NORTH);
+
+        makeGuessFrame.pack();
+        makeGuessFrame.setLocation(200, 400);
+        makeGuessFrame.setVisible(true);
+    }
+
+    private void gameWonGUI() {
+        close(currentGameStateFrame);
+        close(gameWonFrame); // Close frame if already open
+
+        gameWonFrame = new JFrame("Cryptograms | Game Won!");
+        Container contentPane = gameWonFrame.getContentPane();
+
+        JButton closeGameBtn = new JButton("Close");
+        closeGameBtn.addActionListener(e -> {
+            close(gameWonFrame);
+            new GUILogin(); // Begin a new game
+        });
+
+        // Build layout
+        JPanel gameWonPnl = new JPanel(new GridLayout(2, 1));
+        gameWonPnl.add(new JLabel("You Won!")); // @TODO Display game stats here
+        gameWonPnl.add(closeGameBtn);
+        contentPane.add(gameWonPnl, BorderLayout.NORTH);
+
+        gameWonFrame.pack();
+        gameWonFrame.setLocation(200, 400);
+        gameWonFrame.setVisible(true);
+    }
+
 
     @Override
     public void actionPerformed(ActionEvent event) {
@@ -149,7 +314,7 @@ public class GUIGame extends GUI implements ActionListener {
                 close(resumeGameFrame);
 
                 this.game = new Game(this.player, cryptogramType, dataset);
-                game.running();
+                this.playing();
             }
         }
 
