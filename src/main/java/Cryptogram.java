@@ -6,7 +6,7 @@ import java.util.Random;
 
 abstract class Cryptogram {
 
-    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"; // Available alphabet - Characters that we can encrypt
+    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // Available alphabet - Characters that we can encrypt
     static ArrayList<String> phrase; // Deciphered phrase
 
     private static final String filepath = "src/main/resources/"; // Path to cryptogram file
@@ -31,7 +31,7 @@ abstract class Cryptogram {
 
         // Choose random cryptogram
         int random = getRandomNumber(0, cryptograms.size() - 1);
-        String cryptogramString = cryptograms.get(random);
+        String cryptogramString = cryptograms.get(random).toUpperCase(); // Convert to uppercase
 
         // Convert String to ArrayList of characters
         ArrayList<Character> cryptogram = new ArrayList<>();
@@ -84,7 +84,7 @@ abstract class Cryptogram {
     }
 
     /**
-     * @return Enciphered phrase as a string
+     * @return Enciphered phrase as a
      */
     String displayEncryptedPhrase() {
         StringBuilder response = new StringBuilder();
@@ -104,11 +104,6 @@ abstract class Cryptogram {
     int getNumberEncipheredChars(){
         return this.numberEncipheredChars;
     }
-
-    void setNumberEncipheredChars(int numberEncipheredChars) {
-        this.numberEncipheredChars = numberEncipheredChars;
-    }
-
 
     /**
      * Encipher a phrase and return the mappings of the numbers as a HashMap
@@ -258,6 +253,19 @@ abstract class Cryptogram {
             }
         }
         return guesses.toString();
+    }
+
+    /**
+     * @return array of all letters from the alphabet
+     */
+    public static ArrayList<Character> getAlphabetAsArray() {
+        ArrayList<Character> letters = new ArrayList<>();
+
+        for (int i = 0; i < ALPHABET.length(); i++) {
+            letters.add(ALPHABET.charAt(i));
+        }
+
+        return letters;
     }
 
     /**
