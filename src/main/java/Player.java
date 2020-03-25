@@ -78,13 +78,18 @@ public class Player {
         return fileService.exists();
     }
 
-    void displayStatistics() {
-        System.out.println("Cryptograms played: " + this.getCryptogramsPlayed() + "\n" +
+    String getStatistics() {
+        return "Cryptograms played: " + this.getCryptogramsPlayed() + "\n" +
                 "Cryptograms completed: " + this.getCryptogramsCompleted() + "\n" +
                 "Correct guesses: " + this.getCorrectGuesses() + "\n" +
                 "Total Guesses: " + this.getTotalGuesses() + "\n" +
                 "Accuracy (collective): " + this.getAccuracy() + "\n" +
-                "Has Saved Game: " + this.hasSavedGame() + "\n");
+                "Has Saved Game: " + this.hasSavedGame() + "\n";
+    }
+
+
+    void displayStatistics() {
+        System.out.println(this.getStatistics());
     }
 
     void deleteSavedGame() {

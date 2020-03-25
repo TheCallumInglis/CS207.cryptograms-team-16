@@ -133,4 +133,14 @@ public class Players {
             FileService fileService = new FileService("stateful/players.txt");
             fileService.savePlayers(allPlayers);
         }
+
+    String[] getAllUsernames() {
+        ArrayList<String> usernames = new ArrayList<>();
+
+        for (Player player:allPlayers) {
+            usernames.add(player.getUsername());
+        }
+
+        return usernames.toArray(new String[0]);
+    }
 }
