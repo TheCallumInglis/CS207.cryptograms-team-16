@@ -6,9 +6,13 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import static java.lang.Integer.min;
+
 public class GUIGame extends GUI implements ActionListener {
     private Player player;
     private Game game;
+
+    private final static Integer CHARACTERS_PER_LINE = 20;
 
     private JFrame resumeGameFrame, currentGameStateFrame, makeGuessFrame, gameWonFrame;
     JButton resumeGameBtn, newGameBtn, playBtn, undoBtn;
@@ -135,35 +139,51 @@ public class GUIGame extends GUI implements ActionListener {
         currentGameStateFrame = new JFrame("Cryptograms | Playing");
         Container contentPane = currentGameStateFrame.getContentPane();
 
-        // Enciphered Chars
         ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
-        JPanel encipheredPnl = new JPanel(new GridLayout(1, encipheredPhrase.size()));
-        encipheredPhrase.forEach(s -> encipheredPnl.add(new JLabel(s, SwingConstants.CENTER)));
-
-        // Letter Frequency
-        JPanel frequenciesPnl = new JPanel(new GridLayout(1, encipheredPhrase.size()));
         HashMap<String, Integer> frequencies = game.getCryptogram().getFrequencies();
-
-        // User Guesses
         ArrayList<GameGuess> guesses = game.getGuesses();
-        JPanel guessesPnl = new JPanel(new GridLayout(1, guesses.size()));
-        for (GameGuess guess:guesses) {
-            if (guess.couldHaveBeenEnciphered()) {
-                JButton guessBtn = new JButton(guess.getGuess());
-                guessBtn.addActionListener(e -> this.makeGuessGUI(guess) );
 
-                guessesPnl.add(guessBtn);
+        int cols = min(encipheredPhrase.size(), CHARACTERS_PER_LINE);
+        int rows = encipheredPhrase.size() / cols;
 
-                // Record letter frequency
-                frequenciesPnl.add(new JLabel(String.valueOf(frequencies.get(guess.getEnciphered())), SwingConstants.CENTER));
+        JPanel playingPnl = new JPanel(new GridLayout(rows + 1, 1)); // +1 For action buttons at bottom
 
-            } else {
-                guessesPnl.add(new JLabel(guess.getGuess(), SwingConstants.CENTER));
-                frequenciesPnl.add(new JLabel());
+        for (int i = 0; i < rows; i++) { // For each row
+
+            JPanel rowPnl = new JPanel(new GridLayout(4, 1));
+
+            JPanel encipheredPnl = new JPanel(new GridLayout(1, cols));
+            JPanel frequenciesPnl = new JPanel(new GridLayout(1, cols));
+            JPanel guessesPnl = new JPanel(new GridLayout(1, cols));
+
+            for (int j = 0; j < cols; j++) { // For each col in row
+                int index = (i * cols) + j;
+
+                encipheredPnl.add(new JLabel(encipheredPhrase.get(index), SwingConstants.CENTER)); // Enciphered Chars
+
+                GameGuess guess = guesses.get(index);
+                if (guess.couldHaveBeenEnciphered()) {
+                    JButton guessBtn = new JButton(guess.getGuess());
+                    guessBtn.addActionListener(e -> this.makeGuessGUI(guess) );
+
+                    guessesPnl.add(guessBtn);
+
+                    // Record letter frequency
+                    frequenciesPnl.add(new JLabel(String.valueOf(frequencies.get(guess.getEnciphered())), SwingConstants.CENTER));
+
+                } else {
+                    guessesPnl.add(new JLabel(guess.getGuess(), SwingConstants.CENTER));
+                    frequenciesPnl.add(new JLabel());
+                }
             }
-        }
 
-        if (!game.showLetterFrequency()) { frequenciesPnl = new JPanel(); }
+            // Build Layout
+            rowPnl.add(encipheredPnl);
+            rowPnl.add(guessesPnl);
+            if (game.showLetterFrequency()) {rowPnl.add(frequenciesPnl); }
+
+            playingPnl.add(rowPnl);
+        }
 
 
         // Help Buttons
@@ -203,11 +223,6 @@ public class GUIGame extends GUI implements ActionListener {
 
 
         // Build Layout
-        JPanel playingPnl = new JPanel(new GridLayout(4, 1));
-
-        playingPnl.add(encipheredPnl);
-        playingPnl.add(guessesPnl);
-        playingPnl.add(frequenciesPnl);
         playingPnl.add(helpBtnsPnl);
 
         contentPane.add(playingPnl, BorderLayout.NORTH);
