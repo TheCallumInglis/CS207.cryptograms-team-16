@@ -12,7 +12,7 @@ public class GUIGame extends GUI implements ActionListener {
     private Player player;
     private Game game;
 
-    private final static Integer CHARACTERS_PER_LINE = 20;
+    private final static Integer CHARACTERS_PER_LINE = 25;
 
     private JFrame resumeGameFrame, currentGameStateFrame, makeGuessFrame, gameWonFrame;
     JButton resumeGameBtn, newGameBtn, playBtn, undoBtn;
@@ -146,6 +146,10 @@ public class GUIGame extends GUI implements ActionListener {
         int cols = min(encipheredPhrase.size(), CHARACTERS_PER_LINE);
         int rows = encipheredPhrase.size() / cols;
 
+        while (cols * rows < encipheredPhrase.size()) {
+            rows ++;
+        }
+
         JPanel playingPnl = new JPanel(new GridLayout(rows + 1, 1)); // +1 For action buttons at bottom
 
         for (int i = 0; i < rows; i++) { // For each row
@@ -158,6 +162,13 @@ public class GUIGame extends GUI implements ActionListener {
 
             for (int j = 0; j < cols; j++) { // For each col in row
                 int index = (i * cols) + j;
+
+                if (index >= encipheredPhrase.size()) { // Avoid Out of bounds exception
+                    encipheredPnl.add(new JLabel());
+                    guessesPnl.add(new JLabel());
+                    frequenciesPnl.add(new JLabel());
+                    continue;
+                }
 
                 encipheredPnl.add(new JLabel(encipheredPhrase.get(index), SwingConstants.CENTER)); // Enciphered Chars
 
