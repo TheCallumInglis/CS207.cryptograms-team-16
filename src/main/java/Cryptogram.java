@@ -6,7 +6,7 @@ import java.util.Random;
 
 abstract class Cryptogram {
 
-    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"; // Available alphabet - Characters that we can encrypt
+    final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // Available alphabet - Characters that we can encrypt
     static ArrayList<String> phrase; // Deciphered phrase
 
     private static final String filepath = "src/main/resources/"; // Path to cryptogram file
@@ -31,7 +31,7 @@ abstract class Cryptogram {
 
         // Choose random cryptogram
         int random = getRandomNumber(0, cryptograms.size() - 1);
-        String cryptogramString = cryptograms.get(random);
+        String cryptogramString = cryptograms.get(random).toUpperCase(); // Convert to uppercase
 
         // Convert String to ArrayList of characters
         ArrayList<Character> cryptogram = new ArrayList<>();
@@ -84,7 +84,7 @@ abstract class Cryptogram {
     }
 
     /**
-     * @return Enciphered phrase as a string
+     * @return Enciphered phrase as a
      */
     String displayEncryptedPhrase() {
         StringBuilder response = new StringBuilder();
@@ -104,11 +104,6 @@ abstract class Cryptogram {
     int getNumberEncipheredChars(){
         return this.numberEncipheredChars;
     }
-
-    void setNumberEncipheredChars(int numberEncipheredChars) {
-        this.numberEncipheredChars = numberEncipheredChars;
-    }
-
 
     /**
      * Encipher a phrase and return the mappings of the numbers as a HashMap
@@ -221,22 +216,22 @@ abstract class Cryptogram {
 
         ArrayList<String> output = new ArrayList<>();
 
-        output.add(player.getUsername()); // Line 1
-        output.add(getClass().getName()); // Line 2
-        output.add(String.valueOf(game.getCorrectGuesses())); // Line 3
-        output.add(String.valueOf(game.getIncorrectGuesses())); // Line 4
+        output.add(player.getUsername()); // Line 0
+        output.add(getClass().getName()); // Line 1
+        output.add(String.valueOf(game.getCorrectGuesses())); // Line 2
+        output.add(String.valueOf(game.getIncorrectGuesses())); // Line 3
 
         // Enciphered phrase, pipe separated
-        output.add(arrayToString(phrase)); // Line 5
+        output.add(arrayToString(phrase)); // Line 4
 
         // {Enciphered} > {Deciphered} Mapping
-        output.add(arrayToMappedString(phrase)); // Line 6
+        output.add(arrayToMappedString(phrase)); // Line 5
 
         // {Enciphered} > {Guess} Mapping
-        output.add(playerGameMapping(game)); // Line 7
+        output.add(playerGameMapping(game)); // Line 6
 
         // Characters used {character}|...
-        output.add(arrayToString(game.getCharactersPlayed())); // Line 8
+        output.add(arrayToString(game.getCharactersPlayed())); // Line 7
 
         // Save object to file
         FileService fileService = new FileService(filename);
@@ -258,6 +253,19 @@ abstract class Cryptogram {
             }
         }
         return guesses.toString();
+    }
+
+    /**
+     * @return array of all letters from the alphabet
+     */
+    public static ArrayList<Character> getAlphabetAsArray() {
+        ArrayList<Character> letters = new ArrayList<>();
+
+        for (int i = 0; i < ALPHABET.length(); i++) {
+            letters.add(ALPHABET.charAt(i));
+        }
+
+        return letters;
     }
 
     /**

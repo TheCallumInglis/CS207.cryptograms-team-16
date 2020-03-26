@@ -11,6 +11,8 @@ public class Game {
     private String filepath;
 
     private boolean playing = true;
+    private boolean showLetterFrequency = false;
+
     private HashMap<String, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
     private int correctGuesses;
     private int incorrectGuesses;
@@ -107,10 +109,10 @@ public class Game {
         incorrectGuesses = Integer.parseInt(game.get(3));
 
         // charactersPlayed by the user (Line 7)
-        ArrayList<String> charactersPlayedArr = new ArrayList<>(Arrays.asList(game.get(7).split(ESCAPE_DELIMITER)));
-
-        // List of characters the user has made guesses for (Line 6)
-        charactersPlayed.addAll(charactersPlayedArr);
+        if (game.get(7).contains(DELIMITER)) {
+            ArrayList<String> charactersPlayedArr = new ArrayList<>(Arrays.asList(game.get(7).split(ESCAPE_DELIMITER)));
+            charactersPlayed.addAll(charactersPlayedArr); // List of characters the user has made guesses for
+        }
 
         // Player game mappings - Guesses that the user has already made {enciphered} > {deciphered}
         ArrayList<String> line6 = new ArrayList<>(Arrays.asList(game.get(6).split(ESCAPE_DELIMITER)));
@@ -135,94 +137,42 @@ public class Game {
     }
 
 
-    /* Main game loop. We will keep going until the player wins the game */
-    void running() {
-        while (playing) {
-            System.out.println(cryptogram.displayEncryptedPhrase());
-            displayGuesses();
-            checkWon();
-
-            // Get a user input
-            if (playing) { enterLetter(); }
-        }
-
-        player.deleteSavedGame();
-
-        player.incrementCryptogramsCompleted();
-        player.updateAccuracy();
-
-        System.out.println("\nCongrats! You've won\n" +
-                correctGuesses + " Correct guesses\n" +
-                incorrectGuesses + " Incorrect Guesses");
-
-        int totalGuesses = correctGuesses + incorrectGuesses;
-        DecimalFormat decimalFormat = new DecimalFormat("#.00");
-        String guessAccuracy = decimalFormat.format(((double) correctGuesses/ (double) totalGuesses)*100);
-
-        System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy for this cryptogram: " + guessAccuracy + "%\n");
-
-        player.displayStatistics();
-
-        Players p = new Players();
-        p.updatePlayer(player);
-
-        System.exit(0);
+    ArrayList<String> getEncipheredPhrase() {
+        return cryptogram.getPhrase();
     }
 
+    ArrayList<GameGuess> getGuesses() {
+        ArrayList<GameGuess> guesses = new ArrayList<>();
 
-    /**
-     * Display the current state of the cryptogram
-     * If the user has made a guess for a character, display their guess
-     * If the user hasn't made a guess for a character, display a placeholder "-"
-     * We also check to see if this character could have actually been encrypted, if not, then we will just display its unencrypted value to the user
-     * <p>
-     * NOTE: displayNumericSpace() is purely here to add padding for a 2-digit enciphered number and serves no logical purpose
-     */
-    private void displayGuesses() {
-        // Display current guesses
         for (String character : cryptogram.getPhrase()) {
 
             // Is this a character that could have been enciphered? If not, then just display its normal value
             if (!cryptogram.getAlphabet().contains(character)) {
-                System.out.print(character);
-                displayNumericSpace(); // Display an extra space if playing a numeric cryptogram
+                guesses.add(new GameGuess(false, null, character));
                 continue;
             }
 
             // Has the user already made a guess for this character? If so, display their guess
-            // Display an extra space if playing a numeric cryptogram
             if (playerGameMapping.containsKey(character)) {
-                System.out.print(playerGameMapping.get(character));
+                guesses.add(new GameGuess(true, character, playerGameMapping.get(character).toString()));
 
             } else { // They've not yet made a guess
-                System.out.print("-");
+                guesses.add(new GameGuess(true, character, "-"));
             }
-
-            displayNumericSpace(); // Display an extra space if playing a numeric cryptogram
-            displayNumericSpace(); // Display an extra space if playing a numeric cryptogram
         }
+
+        return guesses;
     }
-
-
-    /* Display an extra space if we are playing a numeric cryptogram */
-    private void displayNumericSpace() {
-        if (cryptogram.getClass() == NumberCryptogram.class) {
-            System.out.print(" ");
-        }
-    }
-
 
     /**
      * Check if the user has won the cryptogram
      * Have they provided a guess for each character?
      * Check each guess, if any guess is wrong, the user has not yet won the game
      */
-    private void checkWon() {
-        System.out.println();
-
+    boolean hasWon() {
         // Check user has entered all letters
         if (playerGameMapping.size() != cryptogram.getNumberEncipheredChars()) {
-            return;
+            return false;
         }
 
         // Check if the user has won the game
@@ -230,88 +180,45 @@ public class Game {
             try {
                 if (playerGameMapping.containsKey(c)) {
                     if (playerGameMapping.get(c) != cryptogram.getPlainLetter(c)) {
-                        return; // At least one letter not correct
+                        return false; // At least one letter not correct
                     }
                 }
 
-                // Should never end up here
+            // Should never end up here
             } catch (CharacterNotFoundException e) {
-                System.out.println("That's odd, you shouldn't have ended up here!");
+                System.out.println("That's odd, you shouldn't have ended up here!"); // @TODO Replace with GUI element
             }
         }
 
         // The player has won the game
-        playing = false;
+        player.deleteSavedGame();
+
+        player.incrementCryptogramsCompleted();
+        player.updateAccuracy();
+
+        System.out.println("\nCongrats! You've won\n" + // @TODO REPLACE WITH GUI ELEMENT
+                correctGuesses + " Correct guesses\n" +
+                incorrectGuesses + " Incorrect Guesses");
+
+        int totalGuesses = correctGuesses + incorrectGuesses;
+        DecimalFormat decimalFormat = new DecimalFormat("#.00");
+        String guessAccuracy = decimalFormat.format(((double) correctGuesses/ (double) totalGuesses)*100);
+
+        System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy for this cryptogram: " + guessAccuracy + "%\n"); // @TODO REPLACE WITH GUI ELEMENT
+
+        player.displayStatistics(); // @TODO REPLACE WITH GUI ELEMENT
+
+        Players p = new Players();
+        p.updatePlayer(player);
+
+        return true;
     }
 
-
-    /* Read an input from the user and add it to the list of characters the user has stored */
-    private void enterLetter() {
-        // @TODO No input validation here as this is purely a proof of concept that the system works. We will of course be making use a GUI in the next stage
-        System.out.print("\n");
-
-        Scanner in = new Scanner(System.in);
-
-        // Character the user wants to try and decipher
-        System.out.print("Enter a character to decipher: ");
-        String input = in.nextLine();
-
-        if (input.equals("save")) {
-            this.saveGame();
-        }
-
-        if (input.equals("exit")) {
-            System.out.print("Would you like to save the game? [y]");
-            String save = in.nextLine();
-
-            if (save.toLowerCase().equals("y")) {
-                this.saveGame();
-            }
-
-            System.exit(0);
-        }
-
-        if (input.equals("undo")) {
-            if (charactersPlayed.size() > 0) {
-                playerGameMapping.remove(charactersPlayed.get(charactersPlayed.size() - 1));
-                charactersPlayed.remove(charactersPlayed.size() - 1);
-            } else {
-                System.out.println("You must first play a letter before you can undo it!");
-            }
-            return;
-        } else {
-            charactersPlayed.removeIf(c -> c.equals(input));
-            charactersPlayed.add(input);
-        }
-
-        // Check if this is a character exists in our cryptogram
-        try {
-            cryptogram.getPlainLetter(input);
-        } catch (CharacterNotFoundException e) {
-            System.out.println("Error, this character does not exist in our cryptogram.\n\n");
-            return;
-        }
-
-        // Character the user thinks this represents
-        System.out.print("Enter the value you think this represents: ");
-        Character guess = in.nextLine().toCharArray()[0];
-
-        if (!isUndoLetter(input, guess)) {
-
-            if (hasGuessBeenUsed(guess)) {
-                System.out.println("Error, this guess has already been used. Please un-assign this letter or try again.\n\n");
-                return;
-            }
-
-            // Add this to the user guesses
-            playerGameMapping.put(input, guess);
-        }
-
-        // Check if this guess was correct
-        checkLetter(input, guess);
-        System.out.print("\n\n");
+    void enterLetter(String enciphered, Character guess) {
+        charactersPlayed.add(enciphered);
+        playerGameMapping.put(enciphered, guess); // Add this to the user guesses
+        checkLetter(enciphered, guess); // Check if this guess was correct & update stats
     }
-
 
     /**
      * Check if the user is trying to undo a letter
@@ -326,6 +233,18 @@ public class Game {
             return true;
         }
         return false;
+    }
+
+    /* Is it currently possible to undo a guess? */
+    boolean canUndo() {
+        return charactersPlayed.size() > 0;
+    }
+
+    void undo() {
+        if (charactersPlayed.size() > 0) {
+            playerGameMapping.remove(charactersPlayed.get(charactersPlayed.size() - 1));
+            charactersPlayed.remove(charactersPlayed.size() - 1);
+        }
     }
 
 
@@ -373,21 +292,31 @@ public class Game {
     // @TODO Future sprints
     String getHint() {return "";}
 
-    public void playGame(Game g) {}
-    public void viewFrequencies() {}
+    public Cryptogram getCryptogram() {
+        return cryptogram;
+    }
 
+    boolean showLetterFrequency() {
+        return this.showLetterFrequency;
+    }
 
-    private void saveGame() {
+    String showLetterFrequencyString() {
+        if (showLetterFrequency) { return "On"; }
+        return "Off";
+    }
+
+    void toggleShowLetterFrequency() {
+        this.showLetterFrequency = !this.showLetterFrequency;
+    }
+
+    void saveGame() {
         cryptogram.saveCryptogram(this.player, this);
 
         Players p = new Players();
         p.updatePlayer(player);
-
-        System.exit(0);
     }
 
 
-    public Game loadGame() {return null;}
     public void showSolution() {}
 
     void addPlayerGameMapping(String input, Character guess) {
