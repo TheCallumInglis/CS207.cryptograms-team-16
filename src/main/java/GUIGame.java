@@ -216,15 +216,7 @@ public class GUIGame extends GUI implements ActionListener {
             currentGameStateGUI();
         });
         helpBtnsPnl.add(freqBtn);
-/*
-        JButton hintBtn = new JButton("Get Hint " + game.showLetterFrequencyString());
-        hintBtn.addActionListener(e -> {
-            close(currentGameStateFrame);
-            game.toggleShowLetterFrequency();
-            currentGameStateGUI();
-        });
-        helpBtnsPnl.add(hintBtn);
-*/
+
         JButton saveGameBtn = new JButton("Save");
         saveGameBtn.addActionListener(e -> {
             close(currentGameStateFrame);

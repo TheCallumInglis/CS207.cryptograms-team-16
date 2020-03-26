@@ -3,7 +3,6 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Scanner;
 
 public class Game {
 
@@ -140,6 +139,8 @@ public class Game {
     ArrayList<String> getEncipheredPhrase() {
         return cryptogram.getPhrase();
     }
+
+
 
     ArrayList<GameGuess> getGuesses() {
         ArrayList<GameGuess> guesses = new ArrayList<>();
