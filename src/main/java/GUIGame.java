@@ -240,7 +240,7 @@ public class GUIGame extends GUI implements ActionListener {
             } catch (CharacterNotFoundException ex) {
                 ex.printStackTrace();
             }
-            currentGameStateGUI();
+            playing();
         });
         helpBtnsPnl.add(hintBtn);
 

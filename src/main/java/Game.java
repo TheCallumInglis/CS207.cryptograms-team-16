@@ -1,9 +1,6 @@
 import java.io.FileNotFoundException;
 import java.text.DecimalFormat;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Random;
+import java.util.*;
 
 public class Game {
 
@@ -293,18 +290,40 @@ public class Game {
     // @TODO Future sprints
     String getHint() throws CharacterNotFoundException {
 
-        ArrayList<String> phrase = cryptogram.getPhrase();
+        ArrayList<String> phrase = cryptogram.getPhrase();               // ciphered
         ArrayList<String> alphabet = cryptogram.getAlphabet();
         Random random = new Random();
+        int charValue = random.nextInt(phrase.size());                  // generate a random number up to size of phrase
+        String encryptedLetter = phrase.get(charValue);                 // get a random letter from phrase
+        char decryptedLetter = cryptogram.getPlainLetter(encryptedLetter);  // decipher it
+        int phraseSize = 0;
 
-        int charValue = random.nextInt(phrase.size());
-        String encryptedLetter = phrase.get(charValue);
+        for(String s : phrase){
+            if (alphabet.contains(s)) {
+                phraseSize++;
+            }
+        }
+
+        if(playerGameMapping == null){
+            enterLetter(encryptedLetter, decryptedLetter);
+            return encryptedLetter + decryptedLetter;
+        }
 
         if(!(alphabet.contains(encryptedLetter))){        // if it's punctuation or another invalid character, try again
             return getHint();
         }
 
-        char decryptedLetter = cryptogram.getPlainLetter(encryptedLetter);
+        if(playerGameMapping.containsKey(encryptedLetter) && charactersPlayed.size() +1 < phrase.size()){       // PHRASE SIZE IS WRONG!
+            return getHint();
+        }
+
+
+        // if getHint produces a character that has already been played and there are some ones that have not been played
+        //  produce another character that has not yet been played
+        if(charactersPlayed.contains(decryptedLetter) && charactersPlayed.size() < phrase.size()){
+            return getHint();
+        }
+
         enterLetter(encryptedLetter, decryptedLetter);
         return encryptedLetter + decryptedLetter;
     }
