@@ -1,7 +1,5 @@
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
 
 public class Players {
 
@@ -152,8 +150,8 @@ public class Players {
 
     ArrayList<Player> top10Scores(){
          ArrayList<Player> top10 = new ArrayList<>();
-        Set<Player> highestScoringPlayers = new HashSet<>();
-        int maxScore = Integer.MIN_VALUE;
+        ArrayList<Player> highestScoringPlayers = new ArrayList<>();
+        int maxScore = 0;
         for (Player player : allPlayers) {
             if (player.getCryptogramsCompleted() >= maxScore) {
                 if (player.getCryptogramsCompleted() > maxScore) {
