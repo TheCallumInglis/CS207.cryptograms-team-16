@@ -1,10 +1,6 @@
-import java.io.FileNotFoundException;
-import java.util.Scanner;
-
 public class driver {
 
     public static void main(String[] args){
-
         GUILogin GUILogin = new GUILogin();
 
 //        // Get user inputs
@@ -71,6 +67,7 @@ public class driver {
 //        System.out.println("\n");
 //
 //        game.running();
+
     }
 
 }
