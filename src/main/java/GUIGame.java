@@ -209,13 +209,13 @@ public class GUIGame extends GUI implements ActionListener {
         undoBtn.setEnabled(game.canUndo());
         helpBtnsPnl.add(undoBtn);
 
-        JButton hintBtn = new JButton("Letter Frequency " + game.showLetterFrequencyString());
-        hintBtn.addActionListener(e -> {
+        JButton freqBtn = new JButton("Letter Frequency: " + game.showLetterFrequencyString());
+        freqBtn.addActionListener(e -> {
             close(currentGameStateFrame);
             game.toggleShowLetterFrequency();
             currentGameStateGUI();
         });
-        helpBtnsPnl.add(hintBtn);
+        helpBtnsPnl.add(freqBtn);
 
         JButton saveGameBtn = new JButton("Save");
         saveGameBtn.addActionListener(e -> {
