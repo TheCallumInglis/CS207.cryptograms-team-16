@@ -7,7 +7,7 @@ import java.util.Random;
 abstract class Cryptogram {
 
     final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // Available alphabet - Characters that we can encrypt
-    static ArrayList<String> phrase; // Deciphered phrase
+    static ArrayList<String> phrase; // Enciphered phrase
 
     private static final String filepath = "src/main/resources/"; // Path to cryptogram file
     int numberEncipheredChars; // Number of distinct characters enciphered in this cryptogram

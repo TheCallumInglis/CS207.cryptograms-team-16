@@ -3,6 +3,7 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.Random;
 
 public class Game {
 
@@ -146,7 +147,6 @@ public class Game {
         ArrayList<GameGuess> guesses = new ArrayList<>();
 
         for (String character : cryptogram.getPhrase()) {
-
             // Is this a character that could have been enciphered? If not, then just display its normal value
             if (!cryptogram.getAlphabet().contains(character)) {
                 guesses.add(new GameGuess(false, null, character));
@@ -161,7 +161,6 @@ public class Game {
                 guesses.add(new GameGuess(true, character, "-"));
             }
         }
-
         return guesses;
     }
 
@@ -279,6 +278,7 @@ public class Game {
     }
 
 
+
     /**
      * Has the user already used this character as a guess?
      *
@@ -291,7 +291,23 @@ public class Game {
 
 
     // @TODO Future sprints
-    String getHint() {return "";}
+    String getHint() throws CharacterNotFoundException {
+
+        ArrayList<String> phrase = cryptogram.getPhrase();
+        ArrayList<String> alphabet = cryptogram.getAlphabet();
+        Random random = new Random();
+
+        int charValue = random.nextInt(phrase.size());
+        String encryptedLetter = phrase.get(charValue);
+
+        if(!(alphabet.contains(encryptedLetter))){        // if it's punctuation or another invalid character, try again
+            return getHint();
+        }
+
+        char decryptedLetter = cryptogram.getPlainLetter(encryptedLetter);
+        enterLetter(encryptedLetter, decryptedLetter);
+        return encryptedLetter + decryptedLetter;
+    }
 
     public Cryptogram getCryptogram() {
         return cryptogram;

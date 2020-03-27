@@ -232,6 +232,17 @@ public class GUIGame extends GUI implements ActionListener {
         });
         helpBtnsPnl.add(quitGameBtn);
 
+        JButton hintBtn = new JButton("Hint");
+        hintBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            try {
+                game.getHint();
+            } catch (CharacterNotFoundException ex) {
+                ex.printStackTrace();
+            }
+            currentGameStateGUI();
+        });
+        helpBtnsPnl.add(hintBtn);
 
         // Build Layout
         playingPnl.add(helpBtnsPnl);
