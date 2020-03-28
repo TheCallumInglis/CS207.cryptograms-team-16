@@ -19,7 +19,6 @@ class GameTest {
     void getHintWin() throws CharacterNotFoundException {
         for(int i = 0;i<7;i++)
         game.getHint();
-
         assertTrue(game.hasWon());
     }
 
