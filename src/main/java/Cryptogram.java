@@ -7,8 +7,8 @@ import java.util.Random;
 abstract class Cryptogram {
 
     final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // Available alphabet - Characters that we can encrypt
-    static ArrayList<String> phrase; // Deciphered phrase
-
+    static ArrayList<String> phrase; // enciphered phrase
+    public String solution;
     private static final String filepath = "src/main/resources/"; // Path to cryptogram file
     int numberEncipheredChars; // Number of distinct characters enciphered in this cryptogram
     HashMap<String, Character> cryptogramAlphabet; // Mapping from phrase to enciphered
@@ -182,6 +182,7 @@ abstract class Cryptogram {
         ArrayList<String> phrase = getPhrase();               // ciphered
         ArrayList<String> alphabet = getAlphabet();
         String decipheredPhrase = "";
+        solution = decipheredPhrase;
         for (int i = 0; i < phrase.size(); i++) {
             String encryptedLetter = phrase.get(i);                 // get letter from phrase
             char decryptedLetter = 0;  // decipher it

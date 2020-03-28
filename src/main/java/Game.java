@@ -303,7 +303,7 @@ public class Game {
         return this.showLetterFrequency;
     }
 
-    boolean showAnswer() { return this.showAnswer; }
+    public boolean showAnswer() { return this.showAnswer; }
 
     void toggleAnswer() {
         this.showAnswer = true; }

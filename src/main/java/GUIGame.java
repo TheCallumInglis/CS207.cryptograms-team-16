@@ -173,6 +173,10 @@ public class GUIGame extends GUI implements ActionListener {
                     continue;
                 }
 
+                answerPnl.add(new JLabel(answer));
+
+                if (game.showAnswer()) { rowPnl.add(answerPnl); }
+
                 encipheredPnl.add(new JLabel(encipheredPhrase.get(index), SwingConstants.CENTER)); // Enciphered Chars
 
                 GameGuess guess = guesses.get(index);
