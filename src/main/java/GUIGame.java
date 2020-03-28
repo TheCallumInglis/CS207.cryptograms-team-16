@@ -185,6 +185,7 @@ public class GUIGame extends GUI implements ActionListener {
                     // Record letter frequency
                     frequenciesPnl.add(new JLabel(String.valueOf(frequencies.get(guess.getEnciphered())), SwingConstants.CENTER));
 
+                    //record answer
                 } else {
                     guessesPnl.add(new JLabel(guess.getGuess(), SwingConstants.CENTER));
                     frequenciesPnl.add(new JLabel());
@@ -199,7 +200,6 @@ public class GUIGame extends GUI implements ActionListener {
             playingPnl.add(rowPnl);
         }
 
-        if (game.showAnswer()) { rowPnl.add(answerPnl); }
 
 
         // Help Buttons
@@ -222,7 +222,7 @@ public class GUIGame extends GUI implements ActionListener {
         });
         helpBtnsPnl.add(freqBtn);
 
-        JButton answerBtn = new JButton("Show Solution ");
+        JButton answerBtn = new JButton("Show Solution (forfeit)");
         answerBtn.addActionListener(e -> {
             close(currentGameStateFrame);
             game.toggleAnswer();
