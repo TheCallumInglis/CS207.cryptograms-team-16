@@ -57,11 +57,14 @@ class GameTest {
         HashMap<String, Character> map = game.getPlayerGameMapping();
 
         game.enterLetter(encipheredPhrase.get(0), 'T');     // T--- -- - T--T!
-        game.enterLetter(encipheredPhrase.get(1), 'B');     // TB-- -- - T--T!
-        game.enterLetter(encipheredPhrase.get(2), 'I');     // TBI- I- - T--T!
-        game.enterLetter(encipheredPhrase.get(3), 'S');     // TBIS IS - T-ST!
+        game.enterLetter(encipheredPhrase.get(1), 'E');     // TE-- -- - T--T!
+        game.enterLetter(encipheredPhrase.get(2), 'I');     // TEI- I- - T--T!
+        game.enterLetter(encipheredPhrase.get(3), 'S');     // TEIS IS - T-ST!
         game.enterLetter(encipheredPhrase.get(8), 'A');     // TEIS IS A T-ST!
         game.getHint();                                            // T-IS IS A TEST!
+
+        assertNull(map.get(encipheredPhrase.get(1)));              // make sure Array index 1 is null
+
         game.enterLetter(encipheredPhrase.get(1), 'H');     // THIS IS A TEST!
 
         assertEquals('H', map.get(encipheredPhrase.get(1)));
