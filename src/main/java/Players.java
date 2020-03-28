@@ -149,18 +149,8 @@ public class Players {
     }
 
     ArrayList<Player> top10Scores(){
-         ArrayList<Player> top10 = new ArrayList<>();
-        ArrayList<Player> highestScoringPlayers = new ArrayList<>();
-        int maxScore = 0;
-        for (Player player : allPlayers) {
-            if (player.getCryptogramsCompleted() >= maxScore) {
-                if (player.getCryptogramsCompleted() > maxScore) {
-                    maxScore = player.getCryptogramsCompleted();
-                    highestScoringPlayers.clear();
-                }
-                highestScoringPlayers.add(player);
-            }
-        }
+        ArrayList<Player> top10 = new ArrayList<>();
+        Collections.sort(allPlayers, new Player("",0,0,0,0,0));
         int topNum=0;
         if(allPlayers.size()>=10){
             topNum=10;
@@ -168,8 +158,8 @@ public class Players {
         else{
             topNum= allPlayers.size();
         }
-        for(int i=0; i<topNum; i++){
-            top10.add(allPlayers.get(i));
+        for(int i=1; i<=topNum; i++){
+            top10.add(allPlayers.get(topNum-i));
         }
         return top10;
     }
