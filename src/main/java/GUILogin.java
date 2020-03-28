@@ -1,5 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class GUILogin extends GUI {
 
@@ -50,11 +51,34 @@ public class GUILogin extends GUI {
         loginPnl.add(usernameTxt);
         loginPnl.add(newAccountBtn);
 
+        //Display top 10
+
+        JButton top10Btn = new JButton("Display top 10");
+        top10Btn.setSize(200, 50);
+        top10Btn.setLocation(90, 200);
+        top10Btn.addActionListener(e -> {
+            ArrayList<Player> myTop;
+            myTop =  players.top10Scores();
+
+            for(int i=0; i<myTop.size(); i++) {
+                // Build Layout
+                JOptionPane.showMessageDialog(null, i+1 + ". " +" Name: " + myTop.get(i).getUsername() + "       Score: " + myTop.get(i).getCryptogramsCompleted());
+
+
+            }
+
+            frame.add(top10Btn);
+
+            close();});
+
+
+
         // Quit
         quit = new JButton("Quit");
         quit.addActionListener(e -> {close(); System.exit(0);} );
 
-        JPanel quitPnl = new JPanel(new GridLayout(1, 1));
+        JPanel quitPnl = new JPanel(new GridLayout(2, 1));
+        quitPnl.add(top10Btn);
         quitPnl.add(quit);
 
 
@@ -65,6 +89,7 @@ public class GUILogin extends GUI {
         frame.setLocation(200, 200);
         frame.setVisible(true);
     }
+
 
     void close() {
         frame.dispose();
