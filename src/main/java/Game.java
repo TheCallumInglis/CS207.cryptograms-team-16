@@ -1,4 +1,5 @@
 import java.io.FileNotFoundException;
+import java.lang.reflect.Array;
 import java.text.DecimalFormat;
 import java.util.*;
 
@@ -14,6 +15,7 @@ public class Game {
     private int correctGuesses;
     private int incorrectGuesses;
     private ArrayList<String> charactersPlayed = new ArrayList<>();
+    ArrayList<String> usedLetters = new ArrayList<>();
 
     final static String ESCAPE_DELIMITER = "\\|";
     final static String DELIMITER = "|";
@@ -287,6 +289,25 @@ public class Game {
     }
 
 
+
+    public ArrayList<String> removeDups(ArrayList<String> phrase){
+
+        ArrayList<String> arrayList= new ArrayList<>();
+        for(String s : phrase){
+            if(!cryptogram.ALPHABET.contains(s)){
+                continue;
+            }
+            if(arrayList.contains(s)){
+                continue;
+            }
+              else {
+                arrayList.add(s);
+            }
+        }
+        return arrayList;
+    }
+
+
     // @TODO Future sprints
     String getHint() throws CharacterNotFoundException {
 
@@ -296,33 +317,24 @@ public class Game {
         int charValue = random.nextInt(phrase.size());                  // generate a random number up to size of phrase
         String encryptedLetter = phrase.get(charValue);                 // get a random letter from phrase
         char decryptedLetter = cryptogram.getPlainLetter(encryptedLetter);  // decipher it
-        int phraseSize = 0;
+        ArrayList<String> phraseWithoutDups = removeDups(phrase);
 
-        for(String s : phrase){
-            if (alphabet.contains(s)) {
-                phraseSize++;
-            }
-        }
 
-        if(playerGameMapping == null){
+        if (playerGameMapping == null) {
             enterLetter(encryptedLetter, decryptedLetter);
             return encryptedLetter + decryptedLetter;
         }
 
-        if(!(alphabet.contains(encryptedLetter))){        // if it's punctuation or another invalid character, try again
+
+        if (!(alphabet.contains(encryptedLetter))) {        // if it's punctuation or another invalid character, try again
             return getHint();
         }
 
-        if(playerGameMapping.containsKey(encryptedLetter) && charactersPlayed.size() +1 < phrase.size()){       // PHRASE SIZE IS WRONG!
-            return getHint();
-        }
-
-
-        // if getHint produces a character that has already been played and there are some ones that have not been played
-        //  produce another character that has not yet been played
-        if(charactersPlayed.contains(decryptedLetter) && charactersPlayed.size() < phrase.size()){
-            return getHint();
-        }
+                if (playerGameMapping.containsKey(encryptedLetter) && charactersPlayed.size() < phraseWithoutDups.size()) {       // PHRASE SIZE IS WRONG!
+                    return getHint();
+                }  else if (playerGameMapping.containsKey(encryptedLetter) && charactersPlayed.size() >= phraseWithoutDups.size()){
+                    return null;
+                }
 
         enterLetter(encryptedLetter, decryptedLetter);
         return encryptedLetter + decryptedLetter;

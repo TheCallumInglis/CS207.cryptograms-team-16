@@ -234,9 +234,13 @@ public class GUIGame extends GUI implements ActionListener {
 
         JButton hintBtn = new JButton("Hint");
         hintBtn.addActionListener(e -> {
+            boolean full = false;
             close(currentGameStateFrame);
             try {
-                game.getHint();
+                String z = game.getHint();
+                if (z.equals(null)){
+                    hintBtn.setEnabled(false);                  // Cannot understand why this does not work.
+                }
             } catch (CharacterNotFoundException ex) {
                 ex.printStackTrace();
             }
@@ -253,6 +257,8 @@ public class GUIGame extends GUI implements ActionListener {
         currentGameStateFrame.setLocation(200, 200);
         currentGameStateFrame.setVisible(true);
     }
+
+
 
     // Display an alphabet from which to make the guess
     private void makeGuessGUI(GameGuess guess) {
