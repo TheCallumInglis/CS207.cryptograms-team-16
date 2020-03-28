@@ -246,9 +246,17 @@ public class Game {
         }
     }
 
-    void undoLetter(String s){
+    void undoLetter(String s, char decryptedLetter){
+        String key = null;
         if(charactersPlayed.size() > 0) {
-            Character key = playerGameMapping.get(s);
+            for(Map.Entry<String, Character> entry : playerGameMapping.entrySet()) {
+                String key2 = entry.getKey();
+                Character value = entry.getValue();
+                if(decryptedLetter==value){
+                    key = key2;
+                }
+            }
+
             playerGameMapping.get(s);
             playerGameMapping.remove(key);
             charactersPlayed.remove(key);
@@ -348,7 +356,7 @@ public class Game {
         }
 
         if(playerGameMapping.containsValue(decryptedLetter)){
-            undoLetter(encryptedLetter);
+            undoLetter(encryptedLetter, decryptedLetter);
         }
         enterLetter(encryptedLetter, decryptedLetter);
         return encryptedLetter + decryptedLetter;
