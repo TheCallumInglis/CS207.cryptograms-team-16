@@ -161,7 +161,14 @@ public class Players {
                 highestScoringPlayers.add(player);
             }
         }
-        for(int i=0; i<10; i++){
+        int topNum=0;
+        if(allPlayers.size()>=10){
+            topNum=10;
+        }
+        else{
+            topNum= allPlayers.size();
+        }
+        for(int i=0; i<topNum; i++){
             top10.add(allPlayers.get(i));
         }
         return top10;
