@@ -18,14 +18,14 @@ class GameTest {
 
     @Test
     void getHintWin() throws CharacterNotFoundException {
-        for(int i = 0;i<7;i++)
+        for(int i = 0;i<6;i++)
         game.getHint();
         assertTrue(game.hasWon());
     }
 
     @Test
     void getHintWhenWon() throws CharacterNotFoundException {
-        for(int i = 0;i<7;i++)
+        for(int i = 0;i<6;i++)
             game.getHint();
 
         // PLAYER HAS WON AT THIS POINT //
