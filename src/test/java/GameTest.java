@@ -2,6 +2,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -47,6 +48,25 @@ class GameTest {
         // Looks something like
         // ABCCD EDFCG   (filled with wrong answers)
         assertNull(game.getHint());
+    }
+
+    @Test
+    void getHintReplace() throws CharacterNotFoundException {
+
+        ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
+        HashMap<String, Character> map = game.getPlayerGameMapping();
+
+        game.enterLetter(encipheredPhrase.get(0), 'T');     // T--- -- - T--T!
+        game.enterLetter(encipheredPhrase.get(1), 'B');     // TB-- -- - T--T!
+        game.enterLetter(encipheredPhrase.get(2), 'I');     // TBI- I- - T--T!
+        game.enterLetter(encipheredPhrase.get(3), 'S');     // TBIS IS - T-ST!
+        game.enterLetter(encipheredPhrase.get(8), 'A');     // TEIS IS A T-ST!
+        game.getHint();                                            // T-IS IS A TEST!
+        game.enterLetter(encipheredPhrase.get(1), 'H');     // THIS IS A TEST!
+
+        assertEquals('H', map.get(encipheredPhrase.get(1)));
+        assertEquals('E', map.get(encipheredPhrase.get(11)));
+        assertTrue(game.hasWon());
     }
 
 
