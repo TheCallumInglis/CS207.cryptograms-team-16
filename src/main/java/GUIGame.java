@@ -142,6 +142,7 @@ public class GUIGame extends GUI implements ActionListener {
         ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
         HashMap<String, Integer> frequencies = game.getCryptogram().getFrequencies();
         ArrayList<GameGuess> guesses = game.getGuesses();
+        String answer = game.getCryptogram().showSolution();
 
         int cols = min(encipheredPhrase.size(), CHARACTERS_PER_LINE);
         int rows = encipheredPhrase.size() / cols;
@@ -159,6 +160,7 @@ public class GUIGame extends GUI implements ActionListener {
             JPanel encipheredPnl = new JPanel(new GridLayout(1, cols));
             JPanel frequenciesPnl = new JPanel(new GridLayout(1, cols));
             JPanel guessesPnl = new JPanel(new GridLayout(1, cols));
+            JPanel answerPnl = new JPanel(new GridLayout(1, cols));
 
             for (int j = 0; j < cols; j++) { // For each col in row
                 int index = (i * cols) + j;
@@ -167,6 +169,7 @@ public class GUIGame extends GUI implements ActionListener {
                     encipheredPnl.add(new JLabel());
                     guessesPnl.add(new JLabel());
                     frequenciesPnl.add(new JLabel());
+                    answerPnl.add(new JLabel());
                     continue;
                 }
 
@@ -196,6 +199,8 @@ public class GUIGame extends GUI implements ActionListener {
             playingPnl.add(rowPnl);
         }
 
+        if (game.showAnswer()) { rowPnl.add(answerPnl); }
+
 
         // Help Buttons
         JPanel helpBtnsPnl = new JPanel(new GridLayout(1, 3));
@@ -216,6 +221,14 @@ public class GUIGame extends GUI implements ActionListener {
             currentGameStateGUI();
         });
         helpBtnsPnl.add(freqBtn);
+
+        JButton answerBtn = new JButton("Show Solution ");
+        answerBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            game.toggleAnswer();
+            currentGameStateGUI();
+        });
+        helpBtnsPnl.add(answerBtn);
 
         JButton saveGameBtn = new JButton("Save");
         saveGameBtn.addActionListener(e -> {

@@ -178,6 +178,24 @@ abstract class Cryptogram {
         return frequencies;
     }
 
+    public String showSolution()  {
+        ArrayList<String> phrase = getPhrase();               // ciphered
+        ArrayList<String> alphabet = getAlphabet();
+        String decipheredPhrase = "";
+        for (int i = 0; i < phrase.size(); i++) {
+            String encryptedLetter = phrase.get(i);                 // get letter from phrase
+            char decryptedLetter = 0;  // decipher it
+            try {
+                decryptedLetter = getPlainLetter(encryptedLetter);
+            } catch (CharacterNotFoundException e) {
+                decipheredPhrase = "error";
+            }
+            decipheredPhrase = decipheredPhrase + "" + decryptedLetter;
+
+        }
+        return decipheredPhrase;
+    }
+
     /**
      * @return Mapping from enciphered character to deciphered character
      */
