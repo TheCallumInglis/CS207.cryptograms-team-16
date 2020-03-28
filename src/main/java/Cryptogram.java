@@ -86,6 +86,9 @@ abstract class Cryptogram {
     /**
      * @return Enciphered phrase as a
      */
+
+   //  String displayDecryptedPhrase(){}
+
     String displayEncryptedPhrase() {
         StringBuilder response = new StringBuilder();
 

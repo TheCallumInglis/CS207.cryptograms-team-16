@@ -185,7 +185,7 @@ public class Game {
                     }
                 }
 
-            // Should never end up here
+                // Should never end up here
             } catch (CharacterNotFoundException e) {
                 System.out.println("That's odd, you shouldn't have ended up here!"); // @TODO Replace with GUI element
             }
@@ -318,7 +318,18 @@ public class Game {
     }
 
 
-    public void showSolution() {}
+    public String showSolution() throws CharacterNotFoundException {
+        ArrayList<String> phrase = cryptogram.getPhrase();               // ciphered
+        ArrayList<String> alphabet = cryptogram.getAlphabet();
+        String decipheredPhrase = "";
+        for (int i = 0; i < phrase.size(); i++) {
+            String encryptedLetter = phrase.get(i);                 // get letter from phrase
+            char decryptedLetter = cryptogram.getPlainLetter(encryptedLetter);  // decipher it
+            decipheredPhrase = decipheredPhrase + "" + decryptedLetter;
+
+        }
+        return decipheredPhrase;
+    }
 
     void addPlayerGameMapping(String input, Character guess) {
         playerGameMapping.put(input, guess);
