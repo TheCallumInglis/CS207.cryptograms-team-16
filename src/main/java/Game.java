@@ -173,7 +173,6 @@ public class Game {
         if (playerGameMapping.size() != cryptogram.getNumberEncipheredChars()) {
             return false;
         }
-
         // Check if the user has won the game
         for (String c : cryptogram.getPhrase()) {
             try {
@@ -188,7 +187,6 @@ public class Game {
                 System.out.println("That's odd, you shouldn't have ended up here!"); // @TODO Replace with GUI element
             }
         }
-
         // The player has won the game
         player.deleteSavedGame();
 
@@ -304,7 +302,7 @@ public class Game {
     }
 
 
-
+    /* Takes in an ArrayList of Strings, and removes any duplicate values! Simple stuff. */
     public ArrayList<String> removeDups(ArrayList<String> phrase){
 
         ArrayList<String> arrayList= new ArrayList<>();
@@ -354,6 +352,8 @@ public class Game {
                     return null;
         }
 
+        // If the user has already entered a letter it will be undone and later replaced.
+        // eg    LE--O WOR-D    --> getHint() -->    -ELLO WORLD
         if(playerGameMapping.containsValue(decryptedLetter)){
             undoLetter(encryptedLetter, decryptedLetter);
         }
