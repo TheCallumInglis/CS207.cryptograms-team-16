@@ -256,7 +256,6 @@ public class Game {
                     key = key2;
                 }
             }
-
             playerGameMapping.get(s);
             playerGameMapping.remove(key);
             charactersPlayed.remove(key);
@@ -340,7 +339,7 @@ public class Game {
 
         if (playerGameMapping == null) {
             enterLetter(encryptedLetter, decryptedLetter);
-            return encryptedLetter + decryptedLetter;
+            return decryptedLetter + "";
         }
 
         if (!(alphabet.contains(encryptedLetter))) {        // if it's punctuation or another invalid character, try again
