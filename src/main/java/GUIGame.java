@@ -14,7 +14,7 @@ public class GUIGame extends GUI implements ActionListener {
 
     private final static Integer CHARACTERS_PER_LINE = 25;
 
-    private JFrame resumeGameFrame, currentGameStateFrame, makeGuessFrame, gameWonFrame;
+    private JFrame resumeGameFrame, currentGameStateFrame, makeGuessFrame, gameWonFrame, hintHelp;
     JButton resumeGameBtn, newGameBtn, playBtn, undoBtn;
     private JRadioButton datasetTest, datasetDemo, cryptogramLetter, cryptogramNumber;
 
@@ -234,12 +234,11 @@ public class GUIGame extends GUI implements ActionListener {
 
         JButton hintBtn = new JButton("Hint");
         hintBtn.addActionListener(e -> {
-            boolean full = false;
             close(currentGameStateFrame);
             try {
                 String z = game.getHint();
-                if (z.equals(null)){
-                    hintBtn.setEnabled(false);                  // Cannot understand why this does not work.
+                if (z == null){
+                    hintHelpGUI();                 // Cannot understand why this does not work.
                 }
             } catch (CharacterNotFoundException ex) {
                 ex.printStackTrace();
@@ -297,6 +296,29 @@ public class GUIGame extends GUI implements ActionListener {
         makeGuessFrame.pack();
         makeGuessFrame.setLocation(200, 400);
         makeGuessFrame.setVisible(true);
+    }
+
+
+    private void hintHelpGUI(){
+        close(hintHelp);
+
+        hintHelp = new JFrame("Remove a guess first!");
+        Container contentPane = hintHelp.getContentPane();
+
+        JButton closeGameBtn = new JButton("Close");
+        closeGameBtn.addActionListener(e -> {
+            close(hintHelp);
+        });
+
+        JPanel hintHelpPn1 = new JPanel(new GridLayout(2, 1));
+        hintHelpPn1.add(new JLabel("Remove a guess to get a hint!"));
+        hintHelpPn1.add(closeGameBtn);
+        contentPane.add(hintHelpPn1, BorderLayout.NORTH);
+
+        hintHelp.pack();
+        hintHelp.setLocation(400, 600);
+        hintHelp.setVisible(true);
+
     }
 
     private void gameWonGUI() {

@@ -14,8 +14,8 @@ public class Game {
     private HashMap<String, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
     private int correctGuesses;
     private int incorrectGuesses;
-    private ArrayList<String> charactersPlayed = new ArrayList<>();
-    ArrayList<String> usedLetters = new ArrayList<>();
+    private ArrayList<String> charactersPlayed = new ArrayList<>();     // enciphered!
+
 
     final static String ESCAPE_DELIMITER = "\\|";
     final static String DELIMITER = "|";
@@ -246,6 +246,14 @@ public class Game {
         }
     }
 
+    void undoLetter(String s){
+        if(charactersPlayed.size() > 0) {
+            Character key = playerGameMapping.get(s);
+            playerGameMapping.get(s);
+            playerGameMapping.remove(key);
+            charactersPlayed.remove(key);
+        }
+    }
 
     /**
      * Check if the user made a correct guess, increment appropriate counter
@@ -308,7 +316,9 @@ public class Game {
     }
 
 
-    // @TODO Future sprints
+
+
+
     String getHint() throws CharacterNotFoundException {
 
         ArrayList<String> phrase = cryptogram.getPhrase();               // ciphered
@@ -317,7 +327,7 @@ public class Game {
         int charValue = random.nextInt(phrase.size());                  // generate a random number up to size of phrase
         String encryptedLetter = phrase.get(charValue);                 // get a random letter from phrase
         char decryptedLetter = cryptogram.getPlainLetter(encryptedLetter);  // decipher it
-        ArrayList<String> phraseWithoutDups = removeDups(phrase);
+        ArrayList<String> phraseWithoutDups = removeDups(phrase);          //HELLOWORLD becomes HELOWRD
 
 
         if (playerGameMapping == null) {
@@ -325,20 +335,30 @@ public class Game {
             return encryptedLetter + decryptedLetter;
         }
 
-
         if (!(alphabet.contains(encryptedLetter))) {        // if it's punctuation or another invalid character, try again
             return getHint();
         }
 
-                if (playerGameMapping.containsKey(encryptedLetter) && charactersPlayed.size() < phraseWithoutDups.size()) {       // PHRASE SIZE IS WRONG!
+        // If your mapping already contains the encrypted letter, but there are empty slots, recurse
+        // or if there are no empty guess slots, return null. This signals the hintHelp GUI.
+        if (playerGameMapping.containsKey(encryptedLetter) && charactersPlayed.size() < phraseWithoutDups.size()) {
                     return getHint();
-                }  else if (playerGameMapping.containsKey(encryptedLetter) && charactersPlayed.size() >= phraseWithoutDups.size()){
+        }  else if (playerGameMapping.containsKey(encryptedLetter) && charactersPlayed.size() >= phraseWithoutDups.size()){
                     return null;
-                }
+        }
 
+        if(playerGameMapping.containsValue(decryptedLetter)){
+            undoLetter(encryptedLetter);
+        }
         enterLetter(encryptedLetter, decryptedLetter);
         return encryptedLetter + decryptedLetter;
     }
+
+
+
+
+
+
 
     public Cryptogram getCryptogram() {
         return cryptogram;
