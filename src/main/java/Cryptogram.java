@@ -277,6 +277,7 @@ abstract class Cryptogram {
         return guesses.toString();
     }
 
+
     /**
      * @return array of all letters from the alphabet
      */

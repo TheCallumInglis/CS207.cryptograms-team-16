@@ -294,6 +294,19 @@ public class Game {
         return arrayList;
     }
 
+    public ArrayList<String> removeDupNumbers(ArrayList<String> phrase){
+
+        ArrayList<String> arrayList= new ArrayList<>();
+        for(String s : phrase){
+            if(arrayList.contains(s)){
+                continue;
+            }
+            else {
+                arrayList.add(s);
+            }
+        }
+        return arrayList;
+    }
 
 
 
@@ -306,7 +319,13 @@ public class Game {
         int charValue = random.nextInt(phrase.size());                  // generate a random number up to size of phrase
         String encryptedLetter = phrase.get(charValue);                 // get a random letter from phrase
         char decryptedLetter = cryptogram.getPlainLetter(encryptedLetter);  // decipher it
-        ArrayList<String> phraseWithoutDups = removeDups(phrase);          //HELLOWORLD becomes HELOWRD
+        ArrayList<String> phraseWithoutDups;
+
+        if(isNumeric(phrase.get(0))){
+            phraseWithoutDups = removeDupNumbers(phrase);
+        }else {
+            phraseWithoutDups = removeDups(phrase);          //HELLOWORLD becomes HELOWRD
+        }
 
 
         if (playerGameMapping == null) {
@@ -441,6 +460,17 @@ public class Game {
     private String getAccuracy() {
         DecimalFormat decimalFormat = new DecimalFormat("#.00");
         return decimalFormat.format(((double) correctGuesses/ (double) getTotalGuesses())*100) + "%";
+    }
+    public static boolean isNumeric(String strNum) {
+        if (strNum == null) {
+            return false;
+        }
+        try {
+            double d = Double.parseDouble(strNum);
+        } catch (NumberFormatException nfe) {
+            return false;
+        }
+        return true;
     }
 }
 
