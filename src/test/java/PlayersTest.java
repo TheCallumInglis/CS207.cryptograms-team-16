@@ -30,7 +30,12 @@ public class PlayersTest {
     }
 
 
-
+    @Test
+    public void isPlayer() {
+        player = new Player("Test Player", 50, 20, 10, 1, 1);
+        allPlayers.add(player);
+        assertEquals(player, players.isPlayer("Test Player"));
+    }
 
 
 }
