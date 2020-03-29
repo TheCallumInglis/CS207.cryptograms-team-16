@@ -448,7 +448,8 @@ public class Game {
     private int getTotalGuesses() {
         return incorrectGuesses + correctGuesses;
     }
-    private String getAccuracy() {
+
+    public String getAccuracy() {
         if (getTotalGuesses() == 0) { return "No Guesses"; }
         DecimalFormat decimalFormat = new DecimalFormat("#.00");
         return decimalFormat.format(((double) correctGuesses/ (double) getTotalGuesses())*100) + "%";
