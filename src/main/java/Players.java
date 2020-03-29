@@ -21,7 +21,9 @@ public class Players {
         return allPlayers;
     }
 
-
+    public void setAllPlayers(ArrayList<Player> allPlayers) {
+        this.allPlayers = allPlayers;
+    }
 
     void addPlayer(Player p) {
         allPlayers.add(p);
