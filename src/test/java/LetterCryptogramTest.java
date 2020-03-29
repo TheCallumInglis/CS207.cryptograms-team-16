@@ -41,7 +41,7 @@ class LetterCryptogramTest {
     /* Will return an array of characters which could be used to encrypt the phrase */
     @Test
     void getAlphabet() {
-        String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+        String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
         ArrayList<String> confirmedAlphabet = new ArrayList<>();
 
