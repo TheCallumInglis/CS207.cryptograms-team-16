@@ -141,7 +141,7 @@ public class Game {
             if (playerGameMapping.containsKey(character)) {
                 guesses.add(new GameGuess(true, character, playerGameMapping.get(character).toString()));
 
-            } else { // They've not yet made a guess
+            } else { // They've not yet made a guess.
                 guesses.add(new GameGuess(true, character, "-"));
             }
         }
