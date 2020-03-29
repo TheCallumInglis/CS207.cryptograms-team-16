@@ -153,6 +153,8 @@ public class GUIGame extends GUI implements ActionListener {
 
         JPanel playingPnl = new JPanel(new GridLayout(rows + 1, 1)); // +1 For action buttons at bottom
 
+
+
         for (int i = 0; i < rows; i++) { // For each row
 
             JPanel rowPnl = new JPanel(new GridLayout(4, 1));
@@ -162,6 +164,8 @@ public class GUIGame extends GUI implements ActionListener {
             JPanel guessesPnl = new JPanel(new GridLayout(1, cols));
             JPanel answerPnl = new JPanel(new GridLayout(1, cols));
 
+            if (game.showAnswer()) { rowPnl.add(answerPnl); }
+            answerPnl.add(new JLabel("Solution: " + answer), SwingConstants.CENTER);
             for (int j = 0; j < cols; j++) { // For each col in row
                 int index = (i * cols) + j;
 
@@ -173,9 +177,7 @@ public class GUIGame extends GUI implements ActionListener {
                     continue;
                 }
 
-                answerPnl.add(new JLabel(answer));
 
-                if (game.showAnswer()) { rowPnl.add(answerPnl); }
 
                 encipheredPnl.add(new JLabel(encipheredPhrase.get(index), SwingConstants.CENTER)); // Enciphered Chars
 

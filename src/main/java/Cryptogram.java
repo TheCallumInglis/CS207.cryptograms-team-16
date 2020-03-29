@@ -183,16 +183,17 @@ abstract class Cryptogram {
         ArrayList<String> alphabet = getAlphabet();
         String decipheredPhrase = "";
         solution = decipheredPhrase;
+
         for (int i = 0; i < phrase.size(); i++) {
             String encryptedLetter = phrase.get(i);                 // get letter from phrase
             char decryptedLetter = 0;  // decipher it
+
             try {
                 decryptedLetter = getPlainLetter(encryptedLetter);
             } catch (CharacterNotFoundException e) {
                 decipheredPhrase = "error";
             }
             decipheredPhrase = decipheredPhrase + "" + decryptedLetter;
-
         }
         return decipheredPhrase;
     }
