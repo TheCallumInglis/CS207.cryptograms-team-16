@@ -326,14 +326,7 @@ public class GUIGame extends GUI implements ActionListener {
         JButton hintBtn = new JButton("Hint");
         hintBtn.addActionListener(e -> {
             close(currentGameStateFrame);
-            try {
-                String z = game.getHint();
-                if (z == null){
-                    hintHelpGUI();                 // Cannot understand why this does not work.
-                }
-            } catch (CharacterNotFoundException ex) {
-                ex.printStackTrace();
-            }
+            game.getHint();
             playing();
         });
         helpBtnsPnl.add(hintBtn);

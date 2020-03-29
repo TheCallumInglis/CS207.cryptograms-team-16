@@ -276,63 +276,51 @@ public class Game {
     }
 
 
-    /* Takes in an ArrayList of Strings, and removes any duplicate values! Simple stuff. */
-    public ArrayList<String> removeDups(ArrayList<String> phrase){
+    /**
+     * Return a hint to the user
+     * First check guesses the player has made. If any of their guesses are wrong, we will correct it
+     * If all guesses so far are correct, return play a correct letter for an unassigned cipher
+     */
+    void getHint() {
 
-        ArrayList<String> arrayList= new ArrayList<>();
-        for(String s : phrase){
-            if(!cryptogram.ALPHABET.contains(s)){
-                continue;
+        // For each guess player has already made
+        // Enciphered character that has been guessed
+        for (String encipheredGuess : charactersPlayed) {
+
+            try {
+                Character correctDecipheredValue = cryptogram.getPlainLetter(encipheredGuess); // Correct value for this enciphered character
+
+                // Check if player guess is INCORRECT
+                if (!playerGameMapping.get(encipheredGuess).equals(correctDecipheredValue)) {
+                    playerGameMapping.remove(encipheredGuess); // Update to correct value
+                    playerGameMapping.put(encipheredGuess, correctDecipheredValue);
+                    correctGuesses++;
+                    return;
+                }
+            } catch (CharacterNotFoundException e) {
+                e.printStackTrace(); // Will never end up here
             }
-            if(arrayList.contains(s)){
-                continue;
+        }
+
+        // Each guess the user has made has been correct, so choose a character that hasn't been guessed and set it as the correct value
+        for (int i = 0; i < getEncipheredPhrase().size() - 1; i++) {
+            String enciphered = getEncipheredPhrase().get(i);
+
+            if (!charactersPlayed.contains(enciphered)) { // User has not yet guessed this character
+
+                try {
+                    charactersPlayed.add(enciphered); // We're making a guess for this enciphered character
+                    Character deciphered = cryptogram.getPlainLetter(enciphered);
+                    playerGameMapping.put(enciphered, deciphered);
+
+                } catch (CharacterNotFoundException e) {
+                    e.printStackTrace(); // Will never end up here
+                }
+
+                correctGuesses++;
+                return;
             }
-              else {
-                arrayList.add(s);
-            }
         }
-        return arrayList;
-    }
-
-
-
-
-
-    String getHint() throws CharacterNotFoundException {
-
-        ArrayList<String> phrase = cryptogram.getPhrase();               // ciphered
-        ArrayList<String> alphabet = cryptogram.getAlphabet();
-        Random random = new Random();
-        int charValue = random.nextInt(phrase.size());                  // generate a random number up to size of phrase
-        String encryptedLetter = phrase.get(charValue);                 // get a random letter from phrase
-        char decryptedLetter = cryptogram.getPlainLetter(encryptedLetter);  // decipher it
-        ArrayList<String> phraseWithoutDups = removeDups(phrase);          //HELLOWORLD becomes HELOWRD
-
-
-        if (playerGameMapping == null) {
-            enterLetter(encryptedLetter, decryptedLetter);
-            return decryptedLetter + "";
-        }
-
-        if (!(alphabet.contains(encryptedLetter))) {        // if it's punctuation or another invalid character, try again
-            return getHint();
-        }
-
-        // If your mapping already contains the encrypted letter, but there are empty slots, recurse
-        // or if there are no empty guess slots, return null. This signals the hintHelp GUI.
-        if (playerGameMapping.containsKey(encryptedLetter) && charactersPlayed.size() < phraseWithoutDups.size()) {
-                    return getHint();
-        }  else if (playerGameMapping.containsKey(encryptedLetter) && charactersPlayed.size() >= phraseWithoutDups.size()){
-                    return null;
-        }
-
-        // If the user has already entered a letter it will be undone and later replaced.
-        // eg    LE--O WOR-D    --> getHint() -->    -ELLO WORLD
-        if(playerGameMapping.containsValue(decryptedLetter)){
-            undoLetter(encryptedLetter, decryptedLetter);
-        }
-        enterLetter(encryptedLetter, decryptedLetter);
-        return encryptedLetter + decryptedLetter;
     }
 
 
