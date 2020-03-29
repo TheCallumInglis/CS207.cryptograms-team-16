@@ -16,6 +16,7 @@ public class GUIGame extends GUI implements ActionListener {
 
     JButton resumeGameBtn, newGameBtn, playBtn;
     private JRadioButton datasetTest, datasetDemo, cryptogramLetter, cryptogramNumber;
+    private JFrame hintHelp;
 
     public GUIGame(Player player) {
         this.player = player;
@@ -322,11 +323,47 @@ public class GUIGame extends GUI implements ActionListener {
         });
         helpBtnsPnl.add(saveGameBtn);
 
+        JButton hintBtn = new JButton("Hint");
+        hintBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            try {
+                String z = game.getHint();
+                if (z == null){
+                    hintHelpGUI();                 // Cannot understand why this does not work.
+                }
+            } catch (CharacterNotFoundException ex) {
+                ex.printStackTrace();
+            }
+            playing();
+        });
+
+
         helpBtnsPnl.add(closeBtn(currentGameStateFrame, "Quit", true));
 
         return helpBtnsPnl;
     }
 
+    private void hintHelpGUI(){
+        close(hintHelp);
+
+        hintHelp = new JFrame("Remove a guess first!");
+        Container contentPane = hintHelp.getContentPane();
+
+        JButton closeGameBtn = new JButton("Close");
+        closeGameBtn.addActionListener(e -> {
+            close(hintHelp);
+        });
+
+        JPanel hintHelpPn1 = new JPanel(new GridLayout(2, 1));
+        hintHelpPn1.add(new JLabel("Remove a guess to get a hint!"));
+        hintHelpPn1.add(closeGameBtn);
+        contentPane.add(hintHelpPn1, BorderLayout.NORTH);
+
+        hintHelp.pack();
+        hintHelp.setLocation(400, 600);
+        hintHelp.setVisible(true);
+
+    }
 
     @Override
     public void actionPerformed(ActionEvent event) {
