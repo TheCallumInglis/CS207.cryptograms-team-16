@@ -79,7 +79,7 @@ class CryptogramTest {
     /* Count how many distinct characters have been enciphered */
     @Test
     void getNumberEncipheredChars() {
-        assertEquals(7, cryptogram.getNumberEncipheredChars());
+        assertEquals(6, cryptogram.getNumberEncipheredChars());
     }
 
     /* Should return an array of characters, containing "This is a test!" */
@@ -87,7 +87,7 @@ class CryptogramTest {
     void loadCryptogramFile() {
         ArrayList<Character> expected = new ArrayList<>();
 
-        char[] expectedPhrase = EXPECTED_PHRASE.toCharArray();
+        char[] expectedPhrase = EXPECTED_PHRASE.toUpperCase().toCharArray();
 
         for (Character c:expectedPhrase) {
             expected.add(c);
@@ -111,7 +111,7 @@ class CryptogramTest {
     void getPlainLetter() {
 
         // Get original characters
-        char[] expectedPhrase = EXPECTED_PHRASE.toCharArray();
+        char[] expectedPhrase = EXPECTED_PHRASE.toUpperCase().toCharArray();
         ArrayList<Character> original = new ArrayList<>();
         for (Character c:expectedPhrase) {
             original.add(c);
