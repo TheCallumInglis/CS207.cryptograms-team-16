@@ -383,7 +383,7 @@ public class Game {
         // Delete saved game file if one exists
         player.deleteSavedGame();
 
-        // Update the saved players file
+        // Update the saved players file.
         Players p = new Players();
         p.updatePlayer(player);
     }
