@@ -38,4 +38,11 @@ public class PlayersTest {
     }
 
 
+    @Test
+    public void addPlayer() {
+        player = new Player("Test Player", 50, 20, 10, 1, 1);
+        players.addPlayer(player);
+        assertEquals(player,players.isPlayer("Test Player") );
+    }
+
 }
