@@ -282,7 +282,7 @@ public class GUIGame extends GUI implements ActionListener {
     }
 
     private JPanel getGameHelpButtons() {
-        JPanel helpBtnsPnl = new JPanel(new GridLayout(1, 6));
+        JPanel helpBtnsPnl = new JPanel(new GridLayout(1, 7));
 
         JButton undoBtn = new JButton("Undo Move");
         undoBtn.addActionListener(e -> {
@@ -336,6 +336,7 @@ public class GUIGame extends GUI implements ActionListener {
             }
             playing();
         });
+        helpBtnsPnl.add(hintBtn);
 
 
         helpBtnsPnl.add(closeBtn(currentGameStateFrame, "Quit", true));
@@ -350,9 +351,7 @@ public class GUIGame extends GUI implements ActionListener {
         Container contentPane = hintHelp.getContentPane();
 
         JButton closeGameBtn = new JButton("Close");
-        closeGameBtn.addActionListener(e -> {
-            close(hintHelp);
-        });
+        closeGameBtn.addActionListener(e -> close(hintHelp));
 
         JPanel hintHelpPn1 = new JPanel(new GridLayout(2, 1));
         hintHelpPn1.add(new JLabel("Remove a guess to get a hint!"));
