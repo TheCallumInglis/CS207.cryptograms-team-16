@@ -277,7 +277,7 @@ public class Game {
 
 
     /* Takes in an ArrayList of Strings, and removes any duplicate values! Simple stuff. */
-    public ArrayList<String> removeDups(ArrayList<String> phrase){
+    ArrayList<String> removeDups(ArrayList<String> phrase){
 
         ArrayList<String> arrayList= new ArrayList<>();
         for(String s : phrase){
@@ -292,7 +292,7 @@ public class Game {
         return arrayList;
     }
 
-    public ArrayList<String> removeDupNumbers(ArrayList<String> phrase){
+    ArrayList<String> removeDupNumbers(ArrayList<String> phrase){
 
         ArrayList<String> arrayList= new ArrayList<>();
         for(String s : phrase){
@@ -449,12 +449,12 @@ public class Game {
         return incorrectGuesses + correctGuesses;
     }
 
-    public String getAccuracy() {
+    String getAccuracy() {
         if (getTotalGuesses() == 0) { return "No Guesses"; }
         DecimalFormat decimalFormat = new DecimalFormat("#.00");
         return decimalFormat.format(((double) correctGuesses/ (double) getTotalGuesses())*100) + "%";
     }
-    public static boolean isNumeric(String strNum) {
+    static boolean isNumeric(String strNum) {
         if (strNum == null) {
             return false;
         }

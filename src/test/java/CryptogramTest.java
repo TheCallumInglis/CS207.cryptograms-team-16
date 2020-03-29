@@ -162,4 +162,38 @@ class CryptogramTest {
             assertTrue(actual.containsValue(c));
         }
     }
+
+    @Test
+    void saveCryptogram() {
+
+        FileService fileService = new FileService("stateful/xxxTestPlayerxxx.txt");
+        fileService.deleteFile();
+
+        Player player = new Player("xxxTestPlayerxxx", 100, 4, 4, 1, 1);
+        Game game = new Game(player, "letter", "games/cryptograms-test.txt");
+
+        cryptogram.saveCryptogram(player, game);
+
+        cryptogram.loadCryptograms("stateful/xxxTestPlayerxxx.txt");
+        assertEquals(6, cryptogram.getNumberEncipheredChars());
+
+        fileService = new FileService("stateful/xxxTestPlayerxxx.txt");
+        fileService.deleteFile(); // Cleanup
+    }
+
+    @Test
+    void getAlphabetAsArray() {
+        assertEquals("[A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z]", Cryptogram.getAlphabetAsArray().toString());
+    }
+
+    @Test
+    void arrayToString() {
+        ArrayList<String> test = new ArrayList<>();
+        test.add("T");
+        test.add("e");
+        test.add("s");
+        test.add("t");
+
+        assertEquals("T|e|s|t|", cryptogram.arrayToString(test));
+    }
 }

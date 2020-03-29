@@ -32,6 +32,14 @@ public class Player implements Comparator<Player>, Comparable<Player> {
         return decimalFormat.format(((double) correctGuesses/ (double) totalGuesses)*100) + "%";
     }
 
+    double getAccuracyNumeric() {
+        if (totalGuesses == 0) {
+            return 0;
+        }
+
+        return ((double) correctGuesses / (double) totalGuesses) * 100;
+    }
+
     int getCorrectGuesses() { return correctGuesses;}
 
     int getTotalGuesses() {

@@ -178,24 +178,6 @@ abstract class Cryptogram {
         return frequencies;
     }
 
-    public String showSolution()  {
-        ArrayList<String> phrase = getPhrase();               // ciphered
-        ArrayList<String> alphabet = getAlphabet();
-        String decipheredPhrase = "";
-        solution = decipheredPhrase;
-        for (int i = 0; i < phrase.size(); i++) {
-            String encryptedLetter = phrase.get(i);                 // get letter from phrase
-            char decryptedLetter = 0;  // decipher it
-
-            try {
-                decryptedLetter = getPlainLetter(encryptedLetter);
-            } catch (CharacterNotFoundException e) {
-                decipheredPhrase = "error";
-            }
-            decipheredPhrase = decipheredPhrase + "" + decryptedLetter;
-        }
-        return decipheredPhrase;
-    }
 
     /**
      * @return Mapping from enciphered character to deciphered character
@@ -214,15 +196,6 @@ abstract class Cryptogram {
 
         // Filepath to where the game should be saved
         String filename = "stateful/" + player.getUsername() + ".txt"; // Unique identifier for the player
-
-        /*
-        We need a file structure to store the game state, originally this was achieved by creating a JsonObject with
-        the current state, and saving this to a file. This was logical as it made use of an industry-standard data-
-        structure, and used a library from Google, a company everyone knows of. However, Martin advised this was not
-        OK, and as such, has been removed from the project. I've expressed by frustration and disagreement over a
-        blanket ban on the use of external libraries, particularly in a project such as this, but he decided not to
-        listen and instead tried to say it wasn't standard industry practice, when in fact it absolutely is. ~ Callum
-         */
 
         /*
         File Format will be:
@@ -281,7 +254,7 @@ abstract class Cryptogram {
     /**
      * @return array of all letters from the alphabet
      */
-    public static ArrayList<Character> getAlphabetAsArray() {
+    static ArrayList<Character> getAlphabetAsArray() {
         ArrayList<Character> letters = new ArrayList<>();
 
         for (int i = 0; i < ALPHABET.length(); i++) {
@@ -314,7 +287,7 @@ abstract class Cryptogram {
      * @param array Array of string values to be converted to a String
      * @return Pipe separated string
      */
-    private String arrayToString(ArrayList<String> array) {
+    String arrayToString(ArrayList<String> array) {
 
         StringBuilder output = new StringBuilder();
 

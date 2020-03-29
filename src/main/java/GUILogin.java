@@ -1,7 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
 
-public class GUILogin extends GUI {
+class GUILogin extends GUI {
 
     private Players players;
 
@@ -15,7 +15,7 @@ public class GUILogin extends GUI {
         this.login();
     }
 
-    void login() {
+    private void login() {
         close(loginFrame);
 
         loginFrame = new JFrame("Cryptograms | Login");
@@ -75,7 +75,7 @@ public class GUILogin extends GUI {
         drawFrame(loginFrame, 200, 200);
     }
 
-    void top10Players() {
+    private void top10Players() {
         top10Frame = new JFrame("Scoreboard");
         Container contentPane = top10Frame.getContentPane();
 
@@ -94,7 +94,7 @@ public class GUILogin extends GUI {
             row = new JPanel(new GridLayout(1, 3));
             row.add(new JLabel(String.valueOf(index), SwingConstants.CENTER));
             row.add(new JLabel(player.getUsername(), SwingConstants.CENTER));
-            row.add(new JLabel(String.valueOf(player.getCryptogramsCompleted()), SwingConstants.CENTER));
+            row.add(new JLabel(player.getAccuracy(), SwingConstants.CENTER));
             top10Pnl.add(row);
             index++;
         }

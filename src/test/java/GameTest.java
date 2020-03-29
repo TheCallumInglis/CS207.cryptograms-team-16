@@ -1,3 +1,4 @@
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -32,7 +33,7 @@ class GameTest {
         // PLAYER HAS WON AT THIS POINT //
 
         String shouldBeNull = game.getHint();
-        assertEquals(shouldBeNull,null);
+        assertNull(shouldBeNull);
     }
 
     @Test
@@ -68,7 +69,7 @@ class GameTest {
     }
 
     @Test
-    void canUndoHint() throws CharacterNotFoundException {
+    void canUndoHint() {
         ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
         HashMap<String, Character> map = game.getPlayerGameMapping();
 
@@ -108,8 +109,8 @@ class GameTest {
         array.add("2");
         array.add("A");
 
-        assertTrue(game.isNumeric(array.get(0)));
-        assertFalse(game.isNumeric(array.get(2)));
+        assertTrue(Game.isNumeric(array.get(0)));
+        assertFalse(Game.isNumeric(array.get(2)));
 
     }
 
@@ -123,7 +124,7 @@ class GameTest {
     }
 
     @Test
-    void canUndoLetterHint() throws CharacterNotFoundException{
+    void canUndoLetterHint() {
         ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
         HashMap<String, Character> map = game.getPlayerGameMapping();
 
@@ -180,6 +181,17 @@ class GameTest {
     void hasGuessBeenUsed() {
         game.addPlayerGameMapping("i", 'g');
         assertTrue(game.hasGuessBeenUsed('g'));
+    }
+
+    @Test
+    void showLetterFrequencyString() {
+        Assertions.assertFalse(game.showLetterFrequency());
+        Assertions.assertEquals("Off", game.showLetterFrequencyString());
+
+        game.toggleShowLetterFrequency();
+
+        Assertions.assertTrue(game.showLetterFrequency());
+        Assertions.assertEquals("On", game.showLetterFrequencyString());
     }
 
 
