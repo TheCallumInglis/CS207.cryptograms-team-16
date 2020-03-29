@@ -380,7 +380,7 @@ public class Game {
         correctGuesses = 0;
         incorrectGuesses = charactersPlayed.size();
 
-        // Delete saved game file if one exists
+        // Delete saved game file if one exists.
         player.deleteSavedGame();
 
         // Update the saved players file.
