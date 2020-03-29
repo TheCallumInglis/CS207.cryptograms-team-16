@@ -147,4 +147,20 @@ public class Players {
 
         return usernames.toArray(new String[0]);
     }
+
+    ArrayList<Player> top10Scores(){
+        ArrayList<Player> top10 = new ArrayList<>();
+        Collections.sort(allPlayers, new Player("",0,0,0,0,0));
+        int topNum=0;
+        if(allPlayers.size()>=10){
+            topNum=10;
+        }
+        else{
+            topNum= allPlayers.size();
+        }
+        for(int i=1; i<=topNum; i++){
+            top10.add(allPlayers.get(topNum-i));
+        }
+        return top10;
+    }
 }

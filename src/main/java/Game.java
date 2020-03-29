@@ -1,3 +1,5 @@
+import javax.swing.*;
+import java.awt.*;
 import java.io.FileNotFoundException;
 import java.lang.reflect.Array;
 import java.text.DecimalFormat;
@@ -8,14 +10,12 @@ public class Game {
     private Cryptogram cryptogram;
     private String filepath;
 
-    private boolean playing = true;
     private boolean showLetterFrequency = false;
 
     private HashMap<String, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
     private int correctGuesses;
     private int incorrectGuesses;
-    private ArrayList<String> charactersPlayed = new ArrayList<>();     // enciphered!
-
+    private ArrayList<String> charactersPlayed = new ArrayList<>();
 
     final static String ESCAPE_DELIMITER = "\\|";
     final static String DELIMITER = "|";
@@ -91,18 +91,6 @@ public class Game {
      */
     private Cryptogram generateCryptogram(ArrayList<String> game) {
 
-        /*
-        File Format will be:
-        [Line 0] {Username}
-        [Line 1] Cryptogram Type {Class name}
-        [Line 2] Number of {correct guesses}
-        [Line 3] Number of {incorrect guesses}
-        [Line 4] Enciphered {phrase}, pipe separated
-        [Line 5] {Enciphered} > {Deciphered} Mapping, pipe separated. Actual Mapping
-        [Line 6] {Enciphered} > {Guess} Mapping, pipe separated. Player Guesses
-        [Line 7] {charactersPlayed} by the player, pipe separated. Used to undo a move
-         */
-
         // Populate player guesses (Line 2 & 3)
         correctGuesses = Integer.parseInt(game.get(2));
         incorrectGuesses = Integer.parseInt(game.get(3));
@@ -139,8 +127,6 @@ public class Game {
     ArrayList<String> getEncipheredPhrase() {
         return cryptogram.getPhrase();
     }
-
-
 
     ArrayList<GameGuess> getGuesses() {
         ArrayList<GameGuess> guesses = new ArrayList<>();
@@ -182,9 +168,9 @@ public class Game {
                     }
                 }
 
-            // Should never end up here
+                // Should never end up here
             } catch (CharacterNotFoundException e) {
-                System.out.println("That's odd, you shouldn't have ended up here!"); // @TODO Replace with GUI element
+                System.out.println("That's odd, you shouldn't have ended up here!");
             }
         }
         // The player has won the game
@@ -193,18 +179,7 @@ public class Game {
         player.incrementCryptogramsCompleted();
         player.updateAccuracy();
 
-        System.out.println("\nCongrats! You've won\n" + // @TODO REPLACE WITH GUI ELEMENT
-                correctGuesses + " Correct guesses\n" +
-                incorrectGuesses + " Incorrect Guesses");
-
-        int totalGuesses = correctGuesses + incorrectGuesses;
-        DecimalFormat decimalFormat = new DecimalFormat("#.00");
-        String guessAccuracy = decimalFormat.format(((double) correctGuesses/ (double) totalGuesses)*100);
-
-        System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy for this cryptogram: " + guessAccuracy + "%\n"); // @TODO REPLACE WITH GUI ELEMENT
-
-        player.displayStatistics(); // @TODO REPLACE WITH GUI ELEMENT
-
+        // Update the saved players file
         Players p = new Players();
         p.updatePlayer(player);
 
@@ -288,7 +263,6 @@ public class Game {
             player.updateAccuracy();
         }
     }
-
 
 
     /**
@@ -375,6 +349,33 @@ public class Game {
         return this.showLetterFrequency;
     }
 
+    /**
+     * Player has given up on the game
+     * We will complete the game for them
+     */
+    void forfeit() throws CharacterNotFoundException {
+        playerGameMapping = new HashMap<>(); // Reset player guesses
+        charactersPlayed = new ArrayList<>(); // Reset characters guessed
+
+        for (String s:cryptogram.getPhrase()) {
+            if (!playerGameMapping.containsKey(s) && !charactersPlayed.contains(s)) {
+                playerGameMapping.put(s, cryptogram.getPlainLetter(s));
+                charactersPlayed.add(s);
+                player.incrementTotalGuesses();
+            }
+        }
+
+        correctGuesses = 0;
+        incorrectGuesses = charactersPlayed.size();
+
+        // Delete saved game file if one exists
+        player.deleteSavedGame();
+
+        // Update the saved players file
+        Players p = new Players();
+        p.updatePlayer(player);
+    }
+
     String showLetterFrequencyString() {
         if (showLetterFrequency) { return "On"; }
         return "Off";
@@ -391,8 +392,6 @@ public class Game {
         p.updatePlayer(player);
     }
 
-
-    public void showSolution() {}
 
     void addPlayerGameMapping(String input, Character guess) {
         playerGameMapping.put(input, guess);
@@ -412,6 +411,36 @@ public class Game {
 
     ArrayList<String> getCharactersPlayed() {
         return this.charactersPlayed;
+    }
+
+    // Return current stats for this game
+    JPanel getGameStatsPnl() {
+        JPanel playerStatsPnl = new JPanel(new GridLayout(5, 2));
+
+        playerStatsPnl.add(new JLabel("Correct Guesses: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(String.valueOf(correctGuesses), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel("Incorrect Guesses: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(String.valueOf(incorrectGuesses), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel("Total Guesses: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(String.valueOf(correctGuesses + incorrectGuesses), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel("Accuracy: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(getAccuracy(), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel(""));
+        playerStatsPnl.add(new JLabel(""));
+
+        return playerStatsPnl;
+    }
+
+    private int getTotalGuesses() {
+        return incorrectGuesses + correctGuesses;
+    }
+    private String getAccuracy() {
+        DecimalFormat decimalFormat = new DecimalFormat("#.00");
+        return decimalFormat.format(((double) correctGuesses/ (double) getTotalGuesses())*100) + "%";
     }
 }
 

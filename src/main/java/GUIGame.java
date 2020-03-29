@@ -14,14 +14,11 @@ public class GUIGame extends GUI implements ActionListener {
 
     private final static Integer CHARACTERS_PER_LINE = 25;
 
-    private JFrame resumeGameFrame, currentGameStateFrame, makeGuessFrame, gameWonFrame, hintHelp;
-    JButton resumeGameBtn, newGameBtn, playBtn, undoBtn;
+    JButton resumeGameBtn, newGameBtn, playBtn;
     private JRadioButton datasetTest, datasetDemo, cryptogramLetter, cryptogramNumber;
 
     public GUIGame(Player player) {
         this.player = player;
-//        new GUIPlayer(player);
-
         this.resumeGame();
     }
 
@@ -40,30 +37,21 @@ public class GUIGame extends GUI implements ActionListener {
             newGameBtn.addActionListener(this);
 
             // Build Layout
-            JPanel resumeGamePnl = new JPanel(new GridLayout(2, 3));
+            JPanel resumeGamePnl = new JPanel(new GridLayout(3, 1));
+            resumeGamePnl.add(new JLabel("Resume From Saved Game, or Create New Game?"));
             resumeGamePnl.add(resumeGameBtn);
             resumeGamePnl.add(newGameBtn);
 
             contentPane.add(resumeGamePnl);
 
-            resumeGameFrame.pack();
-            resumeGameFrame.setLocation(200, 200);
-            resumeGameFrame.setVisible(true);
+            drawFrame(resumeGameFrame, 200, 200);
         } else {
             this.newGame();
         }
     }
 
-    void resumeFromSavedGame() {
-        try {
-            this.game = new Game(player);
-
-        } catch (FileNotFoundException e) {
-            // @TODO Replace with GUI element
-            System.out.println("Error: Could not resume a game; We will now create a new game: " + e.getMessage() + "\n");
-            this.newGame();
-        }
-
+    void resumeFromSavedGame() throws FileNotFoundException {
+        this.game = new Game(player);
         close(resumeGameFrame);
         this.playing();
     }
@@ -77,7 +65,7 @@ public class GUIGame extends GUI implements ActionListener {
 
 
         // DATASET
-        JLabel datasetLbl = new JLabel("Choose Dataset: ");
+        JLabel datasetLbl = new JLabel("Choose Dataset: ", SwingConstants.RIGHT);
 
         datasetTest = new JRadioButton("Test");
         datasetDemo = new JRadioButton("Demo");
@@ -88,7 +76,7 @@ public class GUIGame extends GUI implements ActionListener {
 
 
         // CRYPTOGRAM TYPE
-        JLabel cryprogramTypeLbl = new JLabel("Cryptogram Type: ");
+        JLabel cryprogramTypeLbl = new JLabel("Cryptogram Type: ", SwingConstants.RIGHT);
 
         cryptogramLetter = new JRadioButton("Letter");
         cryptogramNumber = new JRadioButton("Number");
@@ -117,9 +105,7 @@ public class GUIGame extends GUI implements ActionListener {
 
         contentPane.add(newGamePnl);
 
-        resumeGameFrame.pack();
-        resumeGameFrame.setLocation(200, 200);
-        resumeGameFrame.setVisible(true);
+        drawFrame(resumeGameFrame, 200, 200);
     }
 
 
@@ -146,9 +132,7 @@ public class GUIGame extends GUI implements ActionListener {
         int cols = min(encipheredPhrase.size(), CHARACTERS_PER_LINE);
         int rows = encipheredPhrase.size() / cols;
 
-        while (cols * rows < encipheredPhrase.size()) {
-            rows ++;
-        }
+        while (cols * rows < encipheredPhrase.size()) { rows ++; }
 
         JPanel playingPnl = new JPanel(new GridLayout(rows + 1, 1)); // +1 For action buttons at bottom
 
@@ -182,6 +166,7 @@ public class GUIGame extends GUI implements ActionListener {
                     // Record letter frequency
                     frequenciesPnl.add(new JLabel(String.valueOf(frequencies.get(guess.getEnciphered())), SwingConstants.CENTER));
 
+                // Record answer
                 } else {
                     guessesPnl.add(new JLabel(guess.getGuess(), SwingConstants.CENTER));
                     frequenciesPnl.add(new JLabel());
@@ -196,68 +181,12 @@ public class GUIGame extends GUI implements ActionListener {
             playingPnl.add(rowPnl);
         }
 
-
-        // Help Buttons
-        JPanel helpBtnsPnl = new JPanel(new GridLayout(1, 3));
-
-        JButton undoBtn = new JButton("Undo Move");
-        undoBtn.addActionListener(e -> {
-            close(currentGameStateFrame);
-            game.undo();
-            currentGameStateGUI();
-        });
-        undoBtn.setEnabled(game.canUndo());
-        helpBtnsPnl.add(undoBtn);
-
-        JButton freqBtn = new JButton("Letter Frequency: " + game.showLetterFrequencyString());
-        freqBtn.addActionListener(e -> {
-            close(currentGameStateFrame);
-            game.toggleShowLetterFrequency();
-            currentGameStateGUI();
-        });
-        helpBtnsPnl.add(freqBtn);
-
-        JButton saveGameBtn = new JButton("Save");
-        saveGameBtn.addActionListener(e -> {
-            close(currentGameStateFrame);
-            game.saveGame();
-            new GUILogin(); // Save Game
-        });
-        helpBtnsPnl.add(saveGameBtn);
-
-        JButton quitGameBtn = new JButton("Quit");
-        quitGameBtn.addActionListener(e -> {
-            close(currentGameStateFrame);
-            new GUILogin(); // Begin a new game
-        });
-        helpBtnsPnl.add(quitGameBtn);
-
-        JButton hintBtn = new JButton("Hint");
-        hintBtn.addActionListener(e -> {
-            close(currentGameStateFrame);
-            try {
-                String z = game.getHint();
-                if (z == null){
-                    hintHelpGUI();                 // Cannot understand why this does not work.
-                }
-            } catch (CharacterNotFoundException ex) {
-                ex.printStackTrace();
-            }
-            playing();
-        });
-        helpBtnsPnl.add(hintBtn);
-
         // Build Layout
-        playingPnl.add(helpBtnsPnl);
-
+        playingPnl.add(getGameHelpButtons());
         contentPane.add(playingPnl, BorderLayout.NORTH);
 
-        currentGameStateFrame.pack();
-        currentGameStateFrame.setLocation(200, 200);
-        currentGameStateFrame.setVisible(true);
+        drawFrame(currentGameStateFrame, 200, 200);
     }
-
-
 
     // Display an alphabet from which to make the guess
     private void makeGuessGUI(GameGuess guess) {
@@ -293,56 +222,109 @@ public class GUIGame extends GUI implements ActionListener {
         makeGuessPnl.add(alphabetPnl);
         contentPane.add(makeGuessPnl, BorderLayout.NORTH);
 
-        makeGuessFrame.pack();
-        makeGuessFrame.setLocation(200, 400);
-        makeGuessFrame.setVisible(true);
-    }
-
-
-    private void hintHelpGUI(){
-        close(hintHelp);
-
-        hintHelp = new JFrame("Remove a guess first!");
-        Container contentPane = hintHelp.getContentPane();
-
-        JButton closeGameBtn = new JButton("Close");
-        closeGameBtn.addActionListener(e -> {
-            close(hintHelp);
-        });
-
-        JPanel hintHelpPn1 = new JPanel(new GridLayout(2, 1));
-        hintHelpPn1.add(new JLabel("Remove a guess to get a hint!"));
-        hintHelpPn1.add(closeGameBtn);
-        contentPane.add(hintHelpPn1, BorderLayout.NORTH);
-
-        hintHelp.pack();
-        hintHelp.setLocation(400, 600);
-        hintHelp.setVisible(true);
-
+        drawFrame(makeGuessFrame, 200, 400);
     }
 
     private void gameWonGUI() {
         close(currentGameStateFrame);
         close(gameWonFrame); // Close frame if already open
 
-        gameWonFrame = new JFrame("Cryptograms | Game Won!");
+        gameWonFrame = new JFrame("Game Won!");
         Container contentPane = gameWonFrame.getContentPane();
+
+        // Build layout
+        JPanel gameWonPnl = new JPanel(new GridLayout(3, 1));
+        gameWonPnl.add(new JLabel("Game Statistics", SwingConstants.CENTER));
+        gameWonPnl.add(game.getGameStatsPnl());
+        gameWonPnl.add(closeBtn(gameWonFrame, "Back To Menu", true));
+        contentPane.add(gameWonPnl, BorderLayout.NORTH);
+
+        drawFrame(gameWonFrame, 200, 200);
+
+        // Display player stats
+        GUIPlayer guiPlayer = new GUIPlayer(player);
+        guiPlayer.displayPlayerStats();
+    }
+
+    private void gameForfeit() {
+
+        try {
+            game.forfeit();
+        } catch (CharacterNotFoundException e) {
+            close(gameForfeitFrame);
+            close(currentGameStateFrame);
+        }
+
+        currentGameStateGUI();
+
+        close(gameForfeitFrame); // Close if already open
+
+        gameForfeitFrame = new JFrame("Cryptograms | Forfeit!");
+        Container contentPane = gameForfeitFrame.getContentPane();
 
         JButton closeGameBtn = new JButton("Close");
         closeGameBtn.addActionListener(e -> {
-            close(gameWonFrame);
+            close(gameForfeitFrame);
+            close(currentGameStateFrame);
             new GUILogin(); // Begin a new game
         });
 
         // Build layout
-        JPanel gameWonPnl = new JPanel(new GridLayout(2, 1));
-        gameWonPnl.add(new JLabel("You Won!")); // @TODO Display game stats here
+        JPanel gameWonPnl = new JPanel(new GridLayout(3, 1));
+        gameWonPnl.add(new JLabel("You gave up :("));
+        gameWonPnl.add(new JLabel("Better Luck Next Time"));
         gameWonPnl.add(closeGameBtn);
         contentPane.add(gameWonPnl, BorderLayout.NORTH);
 
-        gameWonFrame.pack();
-        gameWonFrame.setLocation(200, 400);
-        gameWonFrame.setVisible(true);
+        drawFrame(gameForfeitFrame, 200, 200);
+        currentGameStateFrame.setEnabled(false); // Disable main game window
+    }
+
+    private JPanel getGameHelpButtons() {
+        JPanel helpBtnsPnl = new JPanel(new GridLayout(1, 6));
+
+        JButton undoBtn = new JButton("Undo Move");
+        undoBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            game.undo();
+            currentGameStateGUI();
+        });
+        undoBtn.setEnabled(game.canUndo());
+        helpBtnsPnl.add(undoBtn);
+
+        JButton freqBtn = new JButton("Letter Frequency: " + game.showLetterFrequencyString());
+        freqBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            game.toggleShowLetterFrequency();
+            currentGameStateGUI();
+        });
+        helpBtnsPnl.add(freqBtn);
+
+        JButton answerBtn = new JButton("Show Solution (forfeit)");
+        answerBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            gameForfeit();
+        });
+        helpBtnsPnl.add(answerBtn);
+
+        JButton playerStatsBtn = new JButton("Player Stats");
+        playerStatsBtn.addActionListener(e -> {
+            GUIPlayer guiPlayer = new GUIPlayer(player);
+            guiPlayer.displayPlayerStats();
+        });
+        helpBtnsPnl.add(playerStatsBtn);
+
+        JButton saveGameBtn = new JButton("Save");
+        saveGameBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            game.saveGame();
+            new GUILogin(); // Save Game
+        });
+        helpBtnsPnl.add(saveGameBtn);
+
+        helpBtnsPnl.add(closeBtn(currentGameStateFrame, "Quit", true));
+
+        return helpBtnsPnl;
     }
 
 
@@ -350,7 +332,14 @@ public class GUIGame extends GUI implements ActionListener {
     public void actionPerformed(ActionEvent event) {
 
         if (event.getSource() == resumeGameBtn) {
-            this.resumeFromSavedGame();
+            try {
+                this.resumeFromSavedGame();
+
+            } catch (FileNotFoundException e) {
+                JOptionPane.showMessageDialog(null, "Error: Could not resume a game; We will now create a new game: " + e.getMessage());
+                close(resumeGameFrame);
+                this.newGame();
+            }
         }
 
         if (event.getSource() == newGameBtn) {

@@ -1,6 +1,9 @@
+import javax.swing.*;
+import java.awt.*;
 import java.text.DecimalFormat;
+import java.util.Comparator;
 
-public class Player implements Comparable<Player> {
+public class Player implements Comparator<Player>, Comparable<Player> {
 
     private String username;
     private int accuracy;
@@ -78,23 +81,37 @@ public class Player implements Comparable<Player> {
         return fileService.exists();
     }
 
-    String getStatistics() {
-        return "Cryptograms played: " + this.getCryptogramsPlayed() + "\n" +
-                "Cryptograms completed: " + this.getCryptogramsCompleted() + "\n" +
-                "Correct guesses: " + this.getCorrectGuesses() + "\n" +
-                "Total Guesses: " + this.getTotalGuesses() + "\n" +
-                "Accuracy (collective): " + this.getAccuracy() + "\n" +
-                "Has Saved Game: " + this.hasSavedGame() + "\n";
-    }
-
-
-    void displayStatistics() { // @TODO REPLACE WITH GUI ELEMENT
-        System.out.println(this.getStatistics());
-    }
-
     void deleteSavedGame() {
         FileService fileService = new FileService("stateful/" + username + ".txt");
         fileService.deleteFile();
+    }
+
+    // Return current stats for this player
+    JPanel getPlayerStatsPnl() {
+        JPanel playerStatsPnl = new JPanel(new GridLayout(7, 2));
+
+        playerStatsPnl.add(new JLabel("Username: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(username, SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel("Total Guesses: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(String.valueOf(totalGuesses), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel("Correct Guesses: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(String.valueOf(correctGuesses), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel("Accuracy: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(getAccuracy(), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel("Games Played: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(String.valueOf(cryptogramsPlayed), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel("Games Completed: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(String.valueOf(cryptogramsCompleted), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel(""));
+        playerStatsPnl.add(new JLabel(""));
+
+        return playerStatsPnl;
     }
 
     @Override
@@ -110,5 +127,10 @@ public class Player implements Comparable<Player> {
     @Override
     public int compareTo(Player o) {
         return this.getUsername().compareTo(o.getUsername());
+    }
+
+    @Override
+    public int compare(Player o1, Player o2) {
+        return Integer.compare(o1.getCryptogramsCompleted(), o2.getCryptogramsCompleted());
     }
 }

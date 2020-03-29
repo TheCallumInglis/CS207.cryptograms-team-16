@@ -75,7 +75,7 @@ class GameTest {
 
     @Test
     void generateCryptogram() throws IllegalAccessException {
-        assertEquals(7, game.generateCryptogram("letter").getNumberEncipheredChars());
+        assertEquals(6, game.generateCryptogram("letter").getNumberEncipheredChars());
     }
 
     @Test
