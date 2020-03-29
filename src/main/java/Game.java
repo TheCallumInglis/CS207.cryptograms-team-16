@@ -400,6 +400,7 @@ public class Game {
     void saveGame() {
         cryptogram.saveCryptogram(this.player, this);
 
+        //Saves players progress.
         Players p = new Players();
         p.updatePlayer(player);
     }
