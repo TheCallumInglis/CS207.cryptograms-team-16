@@ -114,6 +114,15 @@ class GameTest {
     }
 
     @Test
+    void getAccuracyWhenHinting() throws CharacterNotFoundException {
+
+        for(int i = 0;i<6;i++)
+            game.getHint();
+
+        assertEquals(game.getAccuracy(),"No Guesses");
+    }
+
+    @Test
     void canUndoLetterHint() throws CharacterNotFoundException{
         ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
         HashMap<String, Character> map = game.getPlayerGameMapping();
@@ -123,6 +132,13 @@ class GameTest {
         assertEquals(map.size(),0);
     }
 
+    @Test
+    void canUndo(){
+        ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
+        game.enterLetter(encipheredPhrase.get(0), 'T');
+
+        assertTrue(game.canUndo());
+    }
 
     @Test
     void getHintReplace() throws CharacterNotFoundException {
