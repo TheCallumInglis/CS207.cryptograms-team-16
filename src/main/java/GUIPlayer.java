@@ -34,9 +34,7 @@ public class GUIPlayer extends GUI {
 
         contentPane.add(statsPnl);
 
-        playerStats.pack();
-        playerStats.setLocation(500, 200);
-        playerStats.setVisible(true);
+        drawFrame(playerStats, 500, 200);
     }
 
 }

@@ -9,15 +9,12 @@ public class Game {
     private Cryptogram cryptogram;
     private String filepath;
 
-    private boolean playing = true;
     private boolean showLetterFrequency = false;
-    private boolean showAnswer = false;
 
     private HashMap<String, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
     private int correctGuesses;
     private int incorrectGuesses;
     private ArrayList<String> charactersPlayed = new ArrayList<>();
-    String answer;
 
     final static String ESCAPE_DELIMITER = "\\|";
     final static String DELIMITER = "|";
@@ -93,18 +90,6 @@ public class Game {
      */
     private Cryptogram generateCryptogram(ArrayList<String> game) {
 
-        /*
-        File Format will be:
-        [Line 0] {Username}
-        [Line 1] Cryptogram Type {Class name}
-        [Line 2] Number of {correct guesses}
-        [Line 3] Number of {incorrect guesses}
-        [Line 4] Enciphered {phrase}, pipe separated
-        [Line 5] {Enciphered} > {Deciphered} Mapping, pipe separated. Actual Mapping
-        [Line 6] {Enciphered} > {Guess} Mapping, pipe separated. Player Guesses
-        [Line 7] {charactersPlayed} by the player, pipe separated. Used to undo a move
-         */
-
         // Populate player guesses (Line 2 & 3)
         correctGuesses = Integer.parseInt(game.get(2));
         incorrectGuesses = Integer.parseInt(game.get(3));
@@ -141,8 +126,6 @@ public class Game {
     ArrayList<String> getEncipheredPhrase() {
         return cryptogram.getPhrase();
     }
-
-
 
     ArrayList<GameGuess> getGuesses() {
         ArrayList<GameGuess> guesses = new ArrayList<>();
@@ -291,10 +274,6 @@ public class Game {
         return (playerGameMapping.containsValue(guess.toString().charAt(0)));
     }
 
-
-    // @TODO Future sprints
-    String getHint() {return "";}
-
     public Cryptogram getCryptogram() {
         return cryptogram;
     }
@@ -303,12 +282,26 @@ public class Game {
         return this.showLetterFrequency;
     }
 
-    public boolean showAnswer() { return this.showAnswer; }
+    /**
+     * Player has given up on the game
+     * We will complete the game for them
+     */
+    void forfeit() throws CharacterNotFoundException {
+        playerGameMapping = new HashMap<>(); // Reset player guesses
+        charactersPlayed = new ArrayList<>(); // Reset characters guessed
 
-    void toggleAnswer() {
-        this.showAnswer = true;
-        this.correctGuesses = 0;
-        this.incorrectGuesses = cryptogram.getPhrase().size();
+        for (String s:cryptogram.getPhrase()) {
+            if (!playerGameMapping.containsKey(s) && !charactersPlayed.contains(s)) {
+                playerGameMapping.put(s, cryptogram.getPlainLetter(s));
+                charactersPlayed.add(s);
+                player.incrementTotalGuesses();
+            }
+        }
+
+        // Delete saved game file
+        player.deleteSavedGame();
+
+        // @TODO End game statistics
     }
 
     String showLetterFrequencyString() {

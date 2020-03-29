@@ -14,11 +14,6 @@ class GameTest {
     }
 
     @Test
-    void getHint() {
-        assertEquals("", game.getHint());
-    }
-
-    @Test
     void generateCryptogram() throws IllegalAccessException {
         assertEquals(7, game.generateCryptogram("letter").getNumberEncipheredChars());
     }

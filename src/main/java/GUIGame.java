@@ -14,13 +14,13 @@ public class GUIGame extends GUI implements ActionListener {
 
     private final static Integer CHARACTERS_PER_LINE = 25;
 
-    private JFrame resumeGameFrame, currentGameStateFrame, makeGuessFrame, gameWonFrame;
-    JButton resumeGameBtn, newGameBtn, playBtn, undoBtn;
+    private JFrame resumeGameFrame, currentGameStateFrame, makeGuessFrame, gameWonFrame, gameForfeitFrame;
+    JButton resumeGameBtn, newGameBtn, playBtn;
     private JRadioButton datasetTest, datasetDemo, cryptogramLetter, cryptogramNumber;
 
     public GUIGame(Player player) {
         this.player = player;
-//        new GUIPlayer(player);
+//        new GUIPlayer(player); // @TODO Finish
 
         this.resumeGame();
     }
@@ -46,9 +46,7 @@ public class GUIGame extends GUI implements ActionListener {
 
             contentPane.add(resumeGamePnl);
 
-            resumeGameFrame.pack();
-            resumeGameFrame.setLocation(200, 200);
-            resumeGameFrame.setVisible(true);
+            drawFrame(resumeGameFrame, 200, 400);
         } else {
             this.newGame();
         }
@@ -117,9 +115,7 @@ public class GUIGame extends GUI implements ActionListener {
 
         contentPane.add(newGamePnl);
 
-        resumeGameFrame.pack();
-        resumeGameFrame.setLocation(200, 200);
-        resumeGameFrame.setVisible(true);
+        drawFrame(resumeGameFrame, 200, 400);
     }
 
 
@@ -142,18 +138,13 @@ public class GUIGame extends GUI implements ActionListener {
         ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
         HashMap<String, Integer> frequencies = game.getCryptogram().getFrequencies();
         ArrayList<GameGuess> guesses = game.getGuesses();
-        String answer = game.getCryptogram().showSolution();
 
         int cols = min(encipheredPhrase.size(), CHARACTERS_PER_LINE);
         int rows = encipheredPhrase.size() / cols;
 
-        while (cols * rows < encipheredPhrase.size()) {
-            rows ++;
-        }
+        while (cols * rows < encipheredPhrase.size()) { rows ++; }
 
         JPanel playingPnl = new JPanel(new GridLayout(rows + 1, 1)); // +1 For action buttons at bottom
-
-
 
         for (int i = 0; i < rows; i++) { // For each row
 
@@ -162,10 +153,7 @@ public class GUIGame extends GUI implements ActionListener {
             JPanel encipheredPnl = new JPanel(new GridLayout(1, cols));
             JPanel frequenciesPnl = new JPanel(new GridLayout(1, cols));
             JPanel guessesPnl = new JPanel(new GridLayout(1, cols));
-            JPanel answerPnl = new JPanel(new GridLayout(1, cols));
 
-            if (game.showAnswer()) { rowPnl.add(answerPnl); }
-            answerPnl.add(new JLabel("Solution: " + answer), SwingConstants.CENTER);
             for (int j = 0; j < cols; j++) { // For each col in row
                 int index = (i * cols) + j;
 
@@ -173,11 +161,8 @@ public class GUIGame extends GUI implements ActionListener {
                     encipheredPnl.add(new JLabel());
                     guessesPnl.add(new JLabel());
                     frequenciesPnl.add(new JLabel());
-                    answerPnl.add(new JLabel());
                     continue;
                 }
-
-
 
                 encipheredPnl.add(new JLabel(encipheredPhrase.get(index), SwingConstants.CENTER)); // Enciphered Chars
 
@@ -191,7 +176,7 @@ public class GUIGame extends GUI implements ActionListener {
                     // Record letter frequency
                     frequenciesPnl.add(new JLabel(String.valueOf(frequencies.get(guess.getEnciphered())), SwingConstants.CENTER));
 
-                    //record answer
+                // Record answer
                 } else {
                     guessesPnl.add(new JLabel(guess.getGuess(), SwingConstants.CENTER));
                     frequenciesPnl.add(new JLabel());
@@ -231,8 +216,7 @@ public class GUIGame extends GUI implements ActionListener {
         JButton answerBtn = new JButton("Show Solution (forfeit)");
         answerBtn.addActionListener(e -> {
             close(currentGameStateFrame);
-            game.toggleAnswer();
-            currentGameStateGUI();
+            gameForfeit();
         });
         helpBtnsPnl.add(answerBtn);
 
@@ -254,12 +238,9 @@ public class GUIGame extends GUI implements ActionListener {
 
         // Build Layout
         playingPnl.add(helpBtnsPnl);
-
         contentPane.add(playingPnl, BorderLayout.NORTH);
 
-        currentGameStateFrame.pack();
-        currentGameStateFrame.setLocation(200, 200);
-        currentGameStateFrame.setVisible(true);
+        drawFrame(currentGameStateFrame, 200, 400);
     }
 
     // Display an alphabet from which to make the guess
@@ -296,9 +277,7 @@ public class GUIGame extends GUI implements ActionListener {
         makeGuessPnl.add(alphabetPnl);
         contentPane.add(makeGuessPnl, BorderLayout.NORTH);
 
-        makeGuessFrame.pack();
-        makeGuessFrame.setLocation(200, 400);
-        makeGuessFrame.setVisible(true);
+        drawFrame(makeGuessFrame, 200, 400);
     }
 
     private void gameWonGUI() {
@@ -320,9 +299,41 @@ public class GUIGame extends GUI implements ActionListener {
         gameWonPnl.add(closeGameBtn);
         contentPane.add(gameWonPnl, BorderLayout.NORTH);
 
-        gameWonFrame.pack();
-        gameWonFrame.setLocation(200, 400);
-        gameWonFrame.setVisible(true);
+        drawFrame(gameWonFrame, 200, 400);
+    }
+
+    private void gameForfeit() {
+
+        try {
+            game.forfeit();
+        } catch (CharacterNotFoundException e) {
+            close(gameForfeitFrame);
+            close(currentGameStateFrame);
+            new GUILogin(); // Begin a new game
+        }
+
+        currentGameStateGUI();
+
+        close(gameForfeitFrame); // Close if already open
+
+        gameForfeitFrame = new JFrame("Cryptograms | Forfeit!");
+        Container contentPane = gameForfeitFrame.getContentPane();
+
+        JButton closeGameBtn = new JButton("Close");
+        closeGameBtn.addActionListener(e -> {
+            close(gameForfeitFrame);
+            close(currentGameStateFrame);
+            new GUILogin(); // Begin a new game
+        });
+
+        // Build layout
+        JPanel gameWonPnl = new JPanel(new GridLayout(2, 1));
+        gameWonPnl.add(new JLabel("You gave up :("));
+        gameWonPnl.add(closeGameBtn);
+        contentPane.add(gameWonPnl, BorderLayout.NORTH);
+
+        drawFrame(gameForfeitFrame, 200, 400);
+        currentGameStateFrame.setEnabled(false); // Disable main game window
     }
 
 

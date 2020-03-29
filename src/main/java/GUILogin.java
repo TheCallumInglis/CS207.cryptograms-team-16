@@ -31,13 +31,13 @@ public class GUILogin extends GUI {
         usernameDropdown.setSelectedIndex(0);
 
         loginBtn = new JButton("Login");
-        loginBtn.addActionListener(e -> {new GUIGame(players.isPlayer((String) usernameDropdown.getSelectedItem())); close();});
+        loginBtn.addActionListener(e -> {new GUIGame(players.isPlayer((String) usernameDropdown.getSelectedItem())); close(frame);});
 
         JLabel usernameLabelNew = new JLabel("New Account");
         usernameTxt = new JTextField(20);
 
         newAccountBtn = new JButton("Create");
-        newAccountBtn.addActionListener(e -> {if (usernameTxt.getText().length() != 0) {new GUIGame(players.isPlayer(usernameTxt.getText())); close();}});
+        newAccountBtn.addActionListener(e -> {if (usernameTxt.getText().length() != 0) {new GUIGame(players.isPlayer(usernameTxt.getText())); close(frame);}});
 
         // Build Layout
         JPanel loginPnl = new JPanel(new GridLayout(2, 3));
@@ -56,7 +56,7 @@ public class GUILogin extends GUI {
 
         // Quit
         quit = new JButton("Quit");
-        quit.addActionListener(e -> {close(); System.exit(0);} );
+        quit.addActionListener(e -> {close(frame); System.exit(0);} );
 
         JPanel quitPnl = new JPanel(new GridLayout(2, 1));
         quitPnl.add(top10Btn);
@@ -68,9 +68,7 @@ public class GUILogin extends GUI {
 
         top10Btn.addActionListener(e -> this.top10Players());
 
-        frame.pack();
-        frame.setLocation(200, 200);
-        frame.setVisible(true);
+        drawFrame(frame, 200, 200);
     }
 
     void top10Players() {
@@ -110,14 +108,6 @@ public class GUILogin extends GUI {
 
         contentPane.add(top10Pnl);
 
-        top10Frame.pack();
-        top10Frame.setLocation(500, 200);
-        top10Frame.setVisible(true);
-    }
-
-
-
-    void close() {
-        frame.dispose();
+        drawFrame(top10Frame, 500, 200);
     }
 }
