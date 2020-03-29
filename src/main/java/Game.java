@@ -376,6 +376,7 @@ public class Game {
             }
         }
 
+        //Updates score when user forfeits.
         correctGuesses = 0;
         incorrectGuesses = charactersPlayed.size();
 
