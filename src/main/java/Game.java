@@ -1,7 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
 import java.io.FileNotFoundException;
-import java.lang.reflect.Array;
 import java.text.DecimalFormat;
 import java.util.*;
 
@@ -367,6 +366,8 @@ public class Game {
         playerGameMapping = new HashMap<>(); // Reset player guesses
         charactersPlayed = new ArrayList<>(); // Reset characters guessed
 
+
+        //Decipher phrase.
         for (String s:cryptogram.getPhrase()) {
             if (!playerGameMapping.containsKey(s) && !charactersPlayed.contains(s)) {
                 playerGameMapping.put(s, cryptogram.getPlainLetter(s));
