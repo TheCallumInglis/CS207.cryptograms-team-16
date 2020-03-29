@@ -154,7 +154,7 @@ public class Game {
      * Check each guess, if any guess is wrong, the user has not yet won the game
      */
     boolean hasWon() {
-        // Check user has entered all letters
+        // Check user has entered all letters.
         if (playerGameMapping.size() != cryptogram.getNumberEncipheredChars()) {
             return false;
         }
