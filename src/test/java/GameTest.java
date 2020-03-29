@@ -51,6 +51,14 @@ class GameTest {
     }
 
     @Test
+    void getHintNoCorrectGuesses() throws CharacterNotFoundException {
+        for(int i = 0;i<6;i++)
+            game.getHint();
+
+        assertEquals(game.getCorrectGuesses(),0);
+    }
+
+    @Test
     void getHintReplace() throws CharacterNotFoundException {
 
         ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
