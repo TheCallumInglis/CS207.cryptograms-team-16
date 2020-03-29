@@ -172,7 +172,7 @@ public class Game {
                 System.out.println("That's odd, you shouldn't have ended up here!");
             }
         }
-        // The player has won the game
+        // The player has won the game.
         player.deleteSavedGame();
 
         player.incrementCryptogramsCompleted();
