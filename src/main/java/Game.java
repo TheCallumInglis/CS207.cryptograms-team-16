@@ -364,7 +364,7 @@ public class Game {
      */
     void forfeit() throws CharacterNotFoundException {
         playerGameMapping = new HashMap<>(); // Reset player guesses.
-        charactersPlayed = new ArrayList<>(); // Reset characters guessed
+        charactersPlayed = new ArrayList<>(); // Reset characters guessed.
 
 
         //Decipher phrase.
