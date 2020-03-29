@@ -167,7 +167,7 @@ public class Game {
                     }
                 }
 
-                // Should never end up here
+                // Should never end up here.
             } catch (CharacterNotFoundException e) {
                 System.out.println("That's odd, you shouldn't have ended up here!");
             }
