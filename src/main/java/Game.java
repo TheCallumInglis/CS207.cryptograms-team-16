@@ -1,3 +1,5 @@
+import javax.swing.*;
+import java.awt.*;
 import java.io.FileNotFoundException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -172,7 +174,7 @@ public class Game {
 
                 // Should never end up here
             } catch (CharacterNotFoundException e) {
-                System.out.println("That's odd, you shouldn't have ended up here!"); // @TODO Replace with GUI element
+                System.out.println("That's odd, you shouldn't have ended up here!");
             }
         }
 
@@ -182,18 +184,7 @@ public class Game {
         player.incrementCryptogramsCompleted();
         player.updateAccuracy();
 
-        System.out.println("\nCongrats! You've won\n" + // @TODO REPLACE WITH GUI ELEMENT
-                correctGuesses + " Correct guesses\n" +
-                incorrectGuesses + " Incorrect Guesses");
-
-        int totalGuesses = correctGuesses + incorrectGuesses;
-        DecimalFormat decimalFormat = new DecimalFormat("#.00");
-        String guessAccuracy = decimalFormat.format(((double) correctGuesses/ (double) totalGuesses)*100);
-
-        System.out.println("Total Guesses: " + totalGuesses + "\nAccuracy for this cryptogram: " + guessAccuracy + "%\n"); // @TODO REPLACE WITH GUI ELEMENT
-
-        player.displayStatistics(); // @TODO REPLACE WITH GUI ELEMENT
-
+        // Update the saved players file
         Players p = new Players();
         p.updatePlayer(player);
 
@@ -298,10 +289,8 @@ public class Game {
             }
         }
 
-        // Delete saved game file
+        // Delete saved game file if one exists
         player.deleteSavedGame();
-
-        // @TODO End game statistics
     }
 
     String showLetterFrequencyString() {
@@ -339,6 +328,36 @@ public class Game {
 
     ArrayList<String> getCharactersPlayed() {
         return this.charactersPlayed;
+    }
+
+    // Return current stats for this game
+    JPanel getGameStatsPnl() {
+        JPanel playerStatsPnl = new JPanel(new GridLayout(5, 2));
+
+        playerStatsPnl.add(new JLabel("Correct Guesses: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(String.valueOf(correctGuesses), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel("Incorrect Guesses: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(String.valueOf(incorrectGuesses), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel("Total Guesses: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(String.valueOf(correctGuesses + incorrectGuesses), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel("Accuracy: ", SwingConstants.RIGHT));
+        playerStatsPnl.add(new JLabel(getAccuracy(), SwingConstants.LEFT));
+
+        playerStatsPnl.add(new JLabel(""));
+        playerStatsPnl.add(new JLabel(""));
+
+        return playerStatsPnl;
+    }
+
+    private int getTotalGuesses() {
+        return incorrectGuesses + correctGuesses;
+    }
+    private String getAccuracy() {
+        DecimalFormat decimalFormat = new DecimalFormat("#.00");
+        return decimalFormat.format(((double) correctGuesses/ (double) getTotalGuesses())*100) + "%";
     }
 }
 

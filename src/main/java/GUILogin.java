@@ -4,9 +4,7 @@ import java.awt.*;
 public class GUILogin extends GUI {
 
     private Players players;
-    private Player player;
 
-    private JFrame frame, top10Frame;
     private JButton loginBtn, newAccountBtn;
     private JButton quit;
     private JComboBox<String> usernameDropdown;
@@ -18,57 +16,63 @@ public class GUILogin extends GUI {
     }
 
     void login() {
-        close(frame);
+        close(loginFrame);
 
-        frame = new JFrame("Cryptograms | Login");
-        Container contentPane = frame.getContentPane();
+        loginFrame = new JFrame("Cryptograms | Login");
+        Container contentPane = loginFrame.getContentPane();
 
 
         // Let user login or create new account
-        JLabel usernameLabelLogin = new JLabel("Login");
+        JLabel usernameLabelLogin = new JLabel("Login As: ", SwingConstants.RIGHT);
         Players players = new Players();
         usernameDropdown = new JComboBox<>(players.getAllUsernames());
         usernameDropdown.setSelectedIndex(0);
 
         loginBtn = new JButton("Login");
-        loginBtn.addActionListener(e -> {new GUIGame(players.isPlayer((String) usernameDropdown.getSelectedItem())); close(frame);});
+        loginBtn.addActionListener(e -> {new GUIGame(players.isPlayer((String) usernameDropdown.getSelectedItem())); close(loginFrame);});
 
-        JLabel usernameLabelNew = new JLabel("New Account");
+        JLabel usernameLabelNew = new JLabel("New Account: ", SwingConstants.RIGHT);
         usernameTxt = new JTextField(20);
 
         newAccountBtn = new JButton("Create");
-        newAccountBtn.addActionListener(e -> {if (usernameTxt.getText().length() != 0) {new GUIGame(players.isPlayer(usernameTxt.getText())); close(frame);}});
+        newAccountBtn.addActionListener(e -> {if (usernameTxt.getText().length() != 0) {new GUIGame(players.isPlayer(usernameTxt.getText())); close(loginFrame);}});
 
-        // Build Layout
-        JPanel loginPnl = new JPanel(new GridLayout(2, 3));
+        // Existing account
+        JPanel existingAccount = new JPanel(new GridLayout(1, 3));
+        existingAccount.add(usernameLabelLogin);
+        existingAccount.add(usernameDropdown);
+        existingAccount.add(loginBtn);
 
-        loginPnl.add(usernameLabelLogin); // Existing account
-        loginPnl.add(usernameDropdown);
-        loginPnl.add(loginBtn);
+        // New Account
+        JPanel newAccount = new JPanel(new GridLayout(1, 3));
+        newAccount.add(usernameLabelNew);
+        newAccount.add(usernameTxt);
+        newAccount.add(newAccountBtn);
 
-        loginPnl.add(usernameLabelNew); // New Account
-        loginPnl.add(usernameTxt);
-        loginPnl.add(newAccountBtn);
 
-        //Display top 10
+        JPanel actionButtons = new JPanel(new GridLayout(1, 2));
 
+        // Display top 10
         JButton top10Btn = new JButton("Display Scoreboard");
+        top10Btn.addActionListener(e -> this.top10Players());
 
         // Quit
         quit = new JButton("Quit");
-        quit.addActionListener(e -> {close(frame); System.exit(0);} );
+        quit.addActionListener(e -> {close(loginFrame); System.exit(0);} );
 
-        JPanel quitPnl = new JPanel(new GridLayout(2, 1));
-        quitPnl.add(top10Btn);
-        quitPnl.add(quit);
+        actionButtons.add(top10Btn);
+        actionButtons.add(quit);
 
+        // Build Layout
+        JPanel loginPnl = new JPanel(new GridLayout(3, 1));
+        loginPnl.add(existingAccount);
+        loginPnl.add(newAccount);
+        loginPnl.add(actionButtons);
 
         contentPane.add(loginPnl, BorderLayout.NORTH);
-        contentPane.add(quitPnl, BorderLayout.SOUTH);
+        contentPane.add(actionButtons, BorderLayout.SOUTH);
 
-        top10Btn.addActionListener(e -> this.top10Players());
-
-        drawFrame(frame, 200, 200);
+        drawFrame(loginFrame, 200, 200);
     }
 
     void top10Players() {
@@ -95,19 +99,14 @@ public class GUILogin extends GUI {
             index++;
         }
 
-        while (index < 10) {
+        while (index < 11) {
             top10Pnl.add(new JPanel());
             index++;
         }
 
-        JButton closeBtn = new JButton("Close");
-        closeBtn.addActionListener(e -> close(top10Frame));
-
-        top10Pnl.add(closeBtn);
-
+        top10Pnl.add(closeBtn(top10Frame, "Close", false));
 
         contentPane.add(top10Pnl);
-
-        drawFrame(top10Frame, 500, 200);
+        drawFrame(top10Frame, 900, 200);
     }
 }
