@@ -229,6 +229,7 @@ public class GUIGame extends GUI implements ActionListener {
     private void gameWonGUI() {
         close(currentGameStateFrame);
         close(gameWonFrame); // Close frame if already open
+        close(hintHelp);
 
         gameWonFrame = new JFrame("Game Won!");
         Container contentPane = gameWonFrame.getContentPane();
