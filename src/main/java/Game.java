@@ -131,7 +131,7 @@ public class Game {
         ArrayList<GameGuess> guesses = new ArrayList<>();
 
         for (String character : cryptogram.getPhrase()) {
-            // Is this a character that could have been enciphered? If not, then just display its normal value
+            // Is this a character that could have been enciphered? If not, then just display its normal value.
             if (!cryptogram.getAlphabet().contains(character)) {
                 guesses.add(new GameGuess(false, null, character));
                 continue;
