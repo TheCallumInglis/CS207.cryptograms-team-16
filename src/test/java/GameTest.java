@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -57,6 +58,71 @@ class GameTest {
 
         assertEquals(game.getCorrectGuesses(),0);
     }
+
+    @Test
+    void getHintNoIncorrectGuesses() throws CharacterNotFoundException {
+        for(int i = 0;i<6;i++)
+            game.getHint();
+
+        assertEquals(game.getIncorrectGuesses(),0);
+    }
+
+    @Test
+    void canUndoHint() throws CharacterNotFoundException {
+        ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
+        HashMap<String, Character> map = game.getPlayerGameMapping();
+
+        game.enterLetter(encipheredPhrase.get(0), 'T');
+        game.undo();
+        assertEquals(map.size(),0);
+    }
+
+    @Test
+    void dupsRemoved() {
+
+        ArrayList<String> array = new ArrayList<>();
+        array.add("A");
+        array.add("A");
+        array.add("B");
+
+        array = game.removeDups(array);
+        assertEquals(array.size(), 2);
+
+    }
+
+    @Test
+    void numDupsRemoved() {
+        ArrayList<String> array = new ArrayList<>();
+        array.add("1");
+        array.add("1");
+        array.add("2");
+
+        array = game.removeDupNumbers(array);
+        assertEquals(array.size(), 2);
+    }
+
+    @Test
+    void isNumerical(){
+        ArrayList<String> array = new ArrayList<>();
+        array.add("1");
+        array.add("2");
+        array.add("A");
+
+        assertTrue(game.isNumeric(array.get(0)));
+        assertFalse(game.isNumeric(array.get(2)));
+
+    }
+
+    @Test
+    void canUndoLetterHint() throws CharacterNotFoundException{
+        ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
+        HashMap<String, Character> map = game.getPlayerGameMapping();
+
+        game.enterLetter(encipheredPhrase.get(0), 'T');
+        game.undoLetter(encipheredPhrase.get(0), 'T');
+        assertEquals(map.size(),0);
+    }
+
 
     @Test
     void getHintReplace() throws CharacterNotFoundException {
