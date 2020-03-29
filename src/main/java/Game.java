@@ -1,7 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
 import java.io.FileNotFoundException;
-import java.lang.reflect.Array;
 import java.text.DecimalFormat;
 import java.util.*;
 
@@ -47,7 +46,7 @@ public class Game {
     Game(Player player) throws FileNotFoundException {
         this.player = player;
 
-        // Filepath for this users' saved game
+        // Filepath for this users' saved game.
         String savedGameFilepath = "stateful/" + player.getUsername() + ".txt";
 
         // Try and load the game
@@ -132,17 +131,17 @@ public class Game {
         ArrayList<GameGuess> guesses = new ArrayList<>();
 
         for (String character : cryptogram.getPhrase()) {
-            // Is this a character that could have been enciphered? If not, then just display its normal value
+            // Is this a character that could have been enciphered? If not, then just display its normal value.
             if (!cryptogram.getAlphabet().contains(character)) {
                 guesses.add(new GameGuess(false, null, character));
                 continue;
             }
 
-            // Has the user already made a guess for this character? If so, display their guess
+            // Has the user already made a guess for this character? If so, display their guess.
             if (playerGameMapping.containsKey(character)) {
                 guesses.add(new GameGuess(true, character, playerGameMapping.get(character).toString()));
 
-            } else { // They've not yet made a guess
+            } else { // They've not yet made a guess.
                 guesses.add(new GameGuess(true, character, "-"));
             }
         }
@@ -155,11 +154,11 @@ public class Game {
      * Check each guess, if any guess is wrong, the user has not yet won the game
      */
     boolean hasWon() {
-        // Check user has entered all letters
+        // Check user has entered all letters.
         if (playerGameMapping.size() != cryptogram.getNumberEncipheredChars()) {
             return false;
         }
-        // Check if the user has won the game
+        // Check if the user has won the game.
         for (String c : cryptogram.getPhrase()) {
             try {
                 if (playerGameMapping.containsKey(c)) {
@@ -168,18 +167,18 @@ public class Game {
                     }
                 }
 
-                // Should never end up here
+                // Should never end up here.
             } catch (CharacterNotFoundException e) {
                 System.out.println("That's odd, you shouldn't have ended up here!");
             }
         }
-        // The player has won the game
+        // The player has won the game.
         player.deleteSavedGame();
 
         player.incrementCryptogramsCompleted();
         player.updateAccuracy();
 
-        // Update the saved players file
+        // Update the saved players file.
         Players p = new Players();
         p.updatePlayer(player);
 
@@ -364,9 +363,11 @@ public class Game {
      * We will complete the game for them
      */
     void forfeit() throws CharacterNotFoundException {
-        playerGameMapping = new HashMap<>(); // Reset player guesses
-        charactersPlayed = new ArrayList<>(); // Reset characters guessed
+        playerGameMapping = new HashMap<>(); // Reset player guesses.
+        charactersPlayed = new ArrayList<>(); // Reset characters guessed.
 
+
+        //Decipher phrase.
         for (String s:cryptogram.getPhrase()) {
             if (!playerGameMapping.containsKey(s) && !charactersPlayed.contains(s)) {
                 playerGameMapping.put(s, cryptogram.getPlainLetter(s));
@@ -375,13 +376,14 @@ public class Game {
             }
         }
 
+        //Updates score when user forfeits.
         correctGuesses = 0;
         incorrectGuesses = charactersPlayed.size();
 
-        // Delete saved game file if one exists
+        // Delete saved game file if one exists.
         player.deleteSavedGame();
 
-        // Update the saved players file
+        // Update the saved players file.
         Players p = new Players();
         p.updatePlayer(player);
     }
@@ -398,6 +400,7 @@ public class Game {
     void saveGame() {
         cryptogram.saveCryptogram(this.player, this);
 
+        //Saves players progress.
         Players p = new Players();
         p.updatePlayer(player);
     }
@@ -423,7 +426,7 @@ public class Game {
         return this.charactersPlayed;
     }
 
-    // Return current stats for this game
+    // Return current stats for this game.
     JPanel getGameStatsPnl() {
         JPanel playerStatsPnl = new JPanel(new GridLayout(5, 2));
 
