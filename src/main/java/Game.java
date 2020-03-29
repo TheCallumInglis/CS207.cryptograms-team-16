@@ -137,7 +137,7 @@ public class Game {
                 continue;
             }
 
-            // Has the user already made a guess for this character? If so, display their guess
+            // Has the user already made a guess for this character? If so, display their guess.
             if (playerGameMapping.containsKey(character)) {
                 guesses.add(new GameGuess(true, character, playerGameMapping.get(character).toString()));
 
