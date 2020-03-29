@@ -340,6 +340,7 @@ public class Game {
                     return null;
         }
 
+        correctGuesses--;
         // If the user has already entered a letter it will be undone and later replaced.
         // eg    LE--O WOR-D    --> getHint() -->    -ELLO WORLD
         if(playerGameMapping.containsValue(decryptedLetter)){
