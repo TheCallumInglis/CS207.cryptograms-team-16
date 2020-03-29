@@ -178,7 +178,7 @@ public class Game {
         player.incrementCryptogramsCompleted();
         player.updateAccuracy();
 
-        // Update the saved players file
+        // Update the saved players file.
         Players p = new Players();
         p.updatePlayer(player);
 
