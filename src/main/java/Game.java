@@ -46,7 +46,7 @@ public class Game {
     Game(Player player) throws FileNotFoundException {
         this.player = player;
 
-        // Filepath for this users' saved game
+        // Filepath for this users' saved game.
         String savedGameFilepath = "stateful/" + player.getUsername() + ".txt";
 
         // Try and load the game
