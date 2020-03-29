@@ -11,11 +11,13 @@ public class Game {
 
     private boolean playing = true;
     private boolean showLetterFrequency = false;
+    private boolean showAnswer = false;
 
     private HashMap<String, Character> playerGameMapping = new HashMap<>(); // Cipher, Guess
     private int correctGuesses;
     private int incorrectGuesses;
     private ArrayList<String> charactersPlayed = new ArrayList<>();
+    String answer;
 
     final static String ESCAPE_DELIMITER = "\\|";
     final static String DELIMITER = "|";
@@ -185,7 +187,7 @@ public class Game {
                     }
                 }
 
-            // Should never end up here
+                // Should never end up here
             } catch (CharacterNotFoundException e) {
                 System.out.println("That's odd, you shouldn't have ended up here!"); // @TODO Replace with GUI element
             }
@@ -301,6 +303,14 @@ public class Game {
         return this.showLetterFrequency;
     }
 
+    public boolean showAnswer() { return this.showAnswer; }
+
+    void toggleAnswer() {
+        this.showAnswer = true;
+        this.correctGuesses = 0;
+        this.incorrectGuesses = cryptogram.getPhrase().size();
+    }
+
     String showLetterFrequencyString() {
         if (showLetterFrequency) { return "On"; }
         return "Off";
@@ -317,8 +327,6 @@ public class Game {
         p.updatePlayer(player);
     }
 
-
-    public void showSolution() {}
 
     void addPlayerGameMapping(String input, Character guess) {
         playerGameMapping.put(input, guess);

@@ -142,6 +142,7 @@ public class GUIGame extends GUI implements ActionListener {
         ArrayList<String> encipheredPhrase = game.getEncipheredPhrase();
         HashMap<String, Integer> frequencies = game.getCryptogram().getFrequencies();
         ArrayList<GameGuess> guesses = game.getGuesses();
+        String answer = game.getCryptogram().showSolution();
 
         int cols = min(encipheredPhrase.size(), CHARACTERS_PER_LINE);
         int rows = encipheredPhrase.size() / cols;
@@ -152,6 +153,8 @@ public class GUIGame extends GUI implements ActionListener {
 
         JPanel playingPnl = new JPanel(new GridLayout(rows + 1, 1)); // +1 For action buttons at bottom
 
+
+
         for (int i = 0; i < rows; i++) { // For each row
 
             JPanel rowPnl = new JPanel(new GridLayout(4, 1));
@@ -159,7 +162,10 @@ public class GUIGame extends GUI implements ActionListener {
             JPanel encipheredPnl = new JPanel(new GridLayout(1, cols));
             JPanel frequenciesPnl = new JPanel(new GridLayout(1, cols));
             JPanel guessesPnl = new JPanel(new GridLayout(1, cols));
+            JPanel answerPnl = new JPanel(new GridLayout(1, cols));
 
+            if (game.showAnswer()) { rowPnl.add(answerPnl); }
+            answerPnl.add(new JLabel("Solution: " + answer), SwingConstants.CENTER);
             for (int j = 0; j < cols; j++) { // For each col in row
                 int index = (i * cols) + j;
 
@@ -167,8 +173,11 @@ public class GUIGame extends GUI implements ActionListener {
                     encipheredPnl.add(new JLabel());
                     guessesPnl.add(new JLabel());
                     frequenciesPnl.add(new JLabel());
+                    answerPnl.add(new JLabel());
                     continue;
                 }
+
+
 
                 encipheredPnl.add(new JLabel(encipheredPhrase.get(index), SwingConstants.CENTER)); // Enciphered Chars
 
@@ -182,6 +191,7 @@ public class GUIGame extends GUI implements ActionListener {
                     // Record letter frequency
                     frequenciesPnl.add(new JLabel(String.valueOf(frequencies.get(guess.getEnciphered())), SwingConstants.CENTER));
 
+                    //record answer
                 } else {
                     guessesPnl.add(new JLabel(guess.getGuess(), SwingConstants.CENTER));
                     frequenciesPnl.add(new JLabel());
@@ -195,6 +205,7 @@ public class GUIGame extends GUI implements ActionListener {
 
             playingPnl.add(rowPnl);
         }
+
 
 
         // Help Buttons
@@ -216,6 +227,14 @@ public class GUIGame extends GUI implements ActionListener {
             currentGameStateGUI();
         });
         helpBtnsPnl.add(freqBtn);
+
+        JButton answerBtn = new JButton("Show Solution (forfeit)");
+        answerBtn.addActionListener(e -> {
+            close(currentGameStateFrame);
+            game.toggleAnswer();
+            currentGameStateGUI();
+        });
+        helpBtnsPnl.add(answerBtn);
 
         JButton saveGameBtn = new JButton("Save");
         saveGameBtn.addActionListener(e -> {
