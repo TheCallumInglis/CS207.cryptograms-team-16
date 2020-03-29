@@ -4,9 +4,6 @@ import java.util.Collections;
 public class Players {
 
     private ArrayList<Player> allPlayers;
-    private ArrayList<Integer> allPlayersAccuracy;
-    private ArrayList<Integer> allPlayersCryptogramsPlayed;
-    private ArrayList<Integer> allPlayersCryptogramsCompleted;
 
     /**
      * Load all players from file
@@ -15,61 +12,20 @@ public class Players {
         loadPlayers();
     }
 
-    public Players(ArrayList<Player> allPlayers, ArrayList<Integer> allPlayersAccuracy, ArrayList<Integer> allPlayersCryptogramsPlayed, ArrayList<Integer> allPlayersCryptogramsCompleted) {
+    public Players(ArrayList<Player> allPlayers) {
         this.allPlayers = allPlayers;
-        this.allPlayersAccuracy = allPlayersAccuracy;
-        this.allPlayersCryptogramsPlayed = allPlayersCryptogramsPlayed;
-        this.allPlayersCryptogramsCompleted = allPlayersCryptogramsCompleted;
+
     }
 
     ArrayList<Player> getAllPlayers() {
         return allPlayers;
     }
 
-    public void setAllPlayers(ArrayList<Player> allPlayers) {
-        this.allPlayers = allPlayers;
-    }
 
-    public ArrayList<Integer> getAllPlayersAccuracy() {
-        return allPlayersAccuracy;
-    }
-
-    public void setAllPlayersAccuracy(ArrayList<Integer> allPlayersAccuracy) {
-        this.allPlayersAccuracy = allPlayersAccuracy;
-    }
-
-    public ArrayList<Integer> getAllPlayersCryptogramsPlayed() {
-        return allPlayersCryptogramsPlayed;
-    }
-
-    public void setAllPlayersCryptogramsPlayed(ArrayList<Integer> allPlayersCryptogramsPlayed) {
-        this.allPlayersCryptogramsPlayed = allPlayersCryptogramsPlayed;
-    }
-
-    public ArrayList<Integer> getAllPlayersCryptogramsCompleted() {
-        return allPlayersCryptogramsCompleted;
-    }
-
-    public void setAllPlayersCryptogramsCompleted(ArrayList<Integer> allPlayersCryptogramsCompleted) {
-        this.allPlayersCryptogramsCompleted = allPlayersCryptogramsCompleted;
-    }
 
     void addPlayer(Player p) {
         allPlayers.add(p);
     }
-
-    public void savePlayers(ArrayList<Player> allPlayers) {
-        String filename = "stateful/players.txt";
-
-        // Save object to file
-        FileService fileService = new FileService(filename);
-        System.out.println("Saving to file: " + fileService.savePlayers(allPlayers));
-    }
-
-    public boolean findPlayer(Player p) {
-        return allPlayers.contains(p);
-    }
-
 
     /**
      * Provided a username, return the player that matches that username. If player does not exist, create a new player
