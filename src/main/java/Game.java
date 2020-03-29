@@ -426,7 +426,7 @@ public class Game {
         return this.charactersPlayed;
     }
 
-    // Return current stats for this game
+    // Return current stats for this game.
     JPanel getGameStatsPnl() {
         JPanel playerStatsPnl = new JPanel(new GridLayout(5, 2));
 
