@@ -306,7 +306,10 @@ public class Game {
     public boolean showAnswer() { return this.showAnswer; }
 
     void toggleAnswer() {
-        this.showAnswer = true; }
+        this.showAnswer = true;
+        this.correctGuesses = 0;
+        this.incorrectGuesses = cryptogram.getPhrase().size();
+    }
 
     String showLetterFrequencyString() {
         if (showLetterFrequency) { return "On"; }
