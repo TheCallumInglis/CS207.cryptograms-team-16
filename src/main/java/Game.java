@@ -158,7 +158,7 @@ public class Game {
         if (playerGameMapping.size() != cryptogram.getNumberEncipheredChars()) {
             return false;
         }
-        // Check if the user has won the game
+        // Check if the user has won the game.
         for (String c : cryptogram.getPhrase()) {
             try {
                 if (playerGameMapping.containsKey(c)) {
