@@ -1,6 +1,9 @@
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+
+import static org.junit.Assert.assertEquals;
 
 public class PlayersTest {
 
@@ -11,9 +14,23 @@ public class PlayersTest {
 
     @BeforeEach
     void setUp() {
-         players = new Players();
+
          allPlayers = new ArrayList<>();
+        players = new Players(allPlayers);
     }
+
+
+
+    @Test
+    public void setAllPlayers() {
+        player = new Player("Test Player", 50, 20, 10, 1, 1);
+        allPlayers.add(player);
+        players.setAllPlayers(allPlayers);
+        assertEquals(allPlayers, players.getAllPlayers());
+    }
+
+
+
 
 
 }
