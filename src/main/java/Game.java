@@ -281,13 +281,11 @@ public class Game {
 
         ArrayList<String> arrayList= new ArrayList<>();
         for(String s : phrase){
-            if(!cryptogram.ALPHABET.contains(s)){
+
+            if(!cryptogram.getAlphabet().contains(s)){
                 continue;
             }
-            if(arrayList.contains(s)){
-                continue;
-            }
-              else {
+            if(!arrayList.contains(s)){
                 arrayList.add(s);
             }
         }
@@ -298,10 +296,7 @@ public class Game {
 
         ArrayList<String> arrayList= new ArrayList<>();
         for(String s : phrase){
-            if(arrayList.contains(s)){
-                continue;
-            }
-            else {
+            if(!arrayList.contains(s)){
                 arrayList.add(s);
             }
         }
@@ -354,11 +349,6 @@ public class Game {
         enterLetter(encryptedLetter, decryptedLetter);
         return encryptedLetter + decryptedLetter;
     }
-
-
-
-
-
 
 
     public Cryptogram getCryptogram() {
@@ -459,6 +449,7 @@ public class Game {
         return incorrectGuesses + correctGuesses;
     }
     private String getAccuracy() {
+        if (getTotalGuesses() == 0) { return "No Guesses"; }
         DecimalFormat decimalFormat = new DecimalFormat("#.00");
         return decimalFormat.format(((double) correctGuesses/ (double) getTotalGuesses())*100) + "%";
     }
